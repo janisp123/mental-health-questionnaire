@@ -9,3 +9,5 @@ Only record explicitly approved decisions, their dates and superseding history; 
 | PRO-003 | 2026-11-18 | Owner | Read current remote TD before project-specific action, use verified PR/handoff procedure and a reusable new-project template. | Active |
 
 Current questionnaire-specific product, safety, translation, privacy and publication decisions are retained in `AGENTS.md`, `docs/RELEASE_POLICY.md`, `docs/LANGUAGE_STYLE_GUIDE.md` and other existing documentation. **Do not silently migrate or reinterpret them.** This protocol migration changes no questionnaire behavior.
+
+**MEMORY-001 (Owner, 2026-11-30):** shared Git-first memory, exact repository/ref verification and compact current checkpoint; history retained. Existing medical, privacy, release and approval gates unchanged.
