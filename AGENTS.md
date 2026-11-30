@@ -1,5 +1,10 @@
 # Project working rules for AI development
 
+## MEMORY-001 — shared durable project memory
+
+Identity: `janisp123/mental-health-questionnaire`; canonical backlog on remote `main`, never historical develop. Questionnaire and its GitHub Pages routes, not the language app. Read [docs/MEMORY_PROTOCOL.md](docs/MEMORY_PROTOCOL.md); use the compact TD index and current checkpoint, verify actual active branch/PR/head before acting, retrieve relevant evidence only, and save verified progress during work. This supersedes older exhaustive-reading instructions only; all medical, privacy, safety, review, authorization, pause, deployment and project-specific gates remain binding.
+
+
 ## Project protocol v1.0 — read before any project action
 
 For every project-specific request **fetch the current remote `main:docs/TD_LIST.md` first**. Then read this file, `docs/WORK_CHECKPOINT.md`, applicable `docs/DECISIONS.md`, latest `main` and overlapping open PRs before acting. Labels: **chat** = regular ChatGPT, **cw** = ChatGPT Work, **codex** = Codex; **Owner** approves scope. Follow the shared convention in `docs/AGENT_PROTOCOL.md` and run `python tools/check_project_protocol.py`. Existing medical/privacy/release safeguards below take precedence for this questionnaire.

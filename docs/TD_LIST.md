@@ -1,5 +1,12 @@
 # TD list — pending tasks for Codex
 
+## Current index — 2026-11-30
+
+- Source: `janisp123/mental-health-questionnaire`, canonical `main` (not develop); website https://janisp123.github.io/mental-health-questionnaire/. Verify hosted and distributed package evidence separately.
+- v0.2.19 delivery #74/#76 merged; last checkpoint records verified publication. No current implementation task identified by the prior checkpoint. Open PRs #78 (completion-screen proposal), #47 (symptom audit proposal), #30 (evaluation draft), #81 (command convention), #82 (security tooling) are not integrated; inspect exact scope/authorization before action.
+- MEMORY-001 (Owner approved, added by chat; implementation pending checked merge): compact current checkpoint, exact identity and revisions; [memory protocol](MEMORY_PROTOCOL.md). Read [current checkpoint](WORK_CHECKPOINT.md) before selecting any task. Preserve clinical and privacy safeguards.
+
+
 **Project protocol v1.0 (2026-11-18):** This file remains the sole active backlog on `main`. Every project-specific agent (`chat`, `cw`, `codex`) checks it first, then `AGENTS.md` and the checkpoint. New `Added by` labels use these exact actor names; historical attributions stay unchanged. Task presence does not authorize implementation.
 
 **Single source of truth:** `docs/TD_LIST.md` on `main`. Add approved tasks here when the project owner asks; Codex may implement them when explicitly instructed. The list is **not** a changelog or a record of completed work.
