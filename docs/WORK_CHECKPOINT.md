@@ -2,6 +2,8 @@
 
 ## Current state (replace, do not append)
 
+- Current delivery: v0.2.20 technical review candidate; source [#87](https://github.com/janisp123/mental-health-questionnaire/pull/87), exact tested merge tree, existing HTML/PDF IDs and permissions preserved. Contact-only; no answer, question, report logic, or translation changes. [Drive readback](review/checks/2026-12-07-feedback-contact-drive-sync.json). Verify GitHub Pages independently.
+
 - MEMORY-001 documentation verification: [PR #84](https://github.com/janisp123/mental-health-questionnaire/pull/84) merged at `1ff87e8d26d97c9915eaef536577ca329e654b74`; remote main readback verified. Existing clinical/privacy gates unchanged.
 
 - Repository: `janisp123/mental-health-questionnaire`; canonical `main:docs/TD_LIST.md`; base read `05826964c935718f4ddcb9c75e9bf935878b5954`. Historical develop is not the active backlog. Source website: https://janisp123.github.io/mental-health-questionnaire/ and /questionnaire/; language-specific links in README. Current hosted/Drive bytes not rechecked by this migration.

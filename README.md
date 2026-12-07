@@ -6,7 +6,7 @@ A free, multilanguage questionnaire for adults preparing for a mental-health app
 
 This is a hobby project by Janis Paegle, developed with ChatGPT and Codex assistance while exploring what AI can help build. It is available to try, with its review limitations described below.
 
-**Current version: v0.2.19.** The browser version and offline download use the same questionnaire. Save a progress file manually before closing or reloading if you want to continue later.
+**Current version: v0.2.20.** The browser version and offline download use the same questionnaire. Save a progress file manually before closing or reloading if you want to continue later.
 
 [![Multilanguage checks](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml/badge.svg?branch=main)](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml)
 
@@ -70,7 +70,7 @@ Another experiment: [Language Learning App](https://github.com/janisp123/languag
 
 - [Browse the application source](src/app/)
 - [Current package files, source revision and checksums](MH_Public_version/manifest.json)
-- [Version snapshot](https://github.com/janisp123/mental-health-questionnaire/tree/review/v0.2.19)
+- [Version source snapshot](https://github.com/janisp123/mental-health-questionnaire/tree/fca33beba5c1f78222d18d6d73bab723539a58f0)
 
 ## Development
 
@@ -81,8 +81,8 @@ python -m pip install -r tools/review-requirements.txt playwright
 python -m playwright install chromium
 python tools/run_checks.py
 python tools/build_questionnaire.py
-python tools/build_review_package.py --output-dir dist/review-0.2.19
-python tools/verify_review_package.py dist/review-0.2.19 --with-zip
+python tools/build_review_package.py --output-dir dist/review-0.2.20
+python tools/verify_review_package.py dist/review-0.2.20 --with-zip
 ```
 
 The normal HTML output is `dist/QUESTIONNAIRE_LV_EN_RU_UK_NOT_RELEASED.html`. Package destinations are never overwritten. CI runs the same checks on PRs to main and on main, then uploads the matching multilanguage package.
