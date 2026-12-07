@@ -93,7 +93,7 @@ Read [feature/module contracts](docs/FEATURE_DEVELOPMENT.md), [architecture](doc
 
 This is a technical-review project. Human language review, clinical review and physical-device verification remain separate requirements. Main adoption does not establish clinical validation. Anyone may use the questionnaire for free, including clinicians during appointments. Source/content reuse terms are separate: no general license has been granted.
 
-Use synthetic data in public issues/tests; never post patient answers or recovery files. Project feedback: janis.paegle.email@gmail.com. See [contribution guidance](CONTRIBUTING.md) and the [future-ideas parking lot](docs/FUTURE_IDEAS.md), which is not an approved feature roadmap.
+Use synthetic data in public issues/tests; never post patient answers or recovery files. Project feedback: janis@paegle.dev. See [contribution guidance](CONTRIBUTING.md) and the [future-ideas parking lot](docs/FUTURE_IDEAS.md), which is not an approved feature roadmap.
 
 ## Developer coordination
 

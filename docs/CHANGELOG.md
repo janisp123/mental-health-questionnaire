@@ -1,3 +1,7 @@
+### 2026-12-07 · v0.2.20 candidate: project contact
+
+Use the work mailbox for project feedback in all questionnaire languages. The email action still opens a draft for separate project feedback only; questions, answers, reports for clinicians and progress files are unchanged. The public browser and Drive packages remain v0.2.19 until the verified release is promoted.
+
 ## 2026-11-18 — Shared AI project protocol v1.0 (chat; documentation/CI only)
 
 Owner-requested canonical TD preflight, chat/cw/codex vocabulary, separate decision/playbook files, PR checklist, automated structural check and future-project setup guidance. Preserved all pending TD items and questionnaire-specific privacy/clinical/release gates. This update does not modify questionnaire code, medical text, translations, reports, review package or public release. GitHub PR and CI determine integration status; no publication claimed.
