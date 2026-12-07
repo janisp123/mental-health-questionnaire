@@ -1,8 +1,8 @@
 {
   "schema": "questionnaire-review-package-v1",
-  "version": "0.2.21-review+full-bank",
-  "source_commit": "3f53944026e7c45780d2e22172db7a0bd111ae42",
-  "source_tree": "13e8cbc6b2adad5c51c734bd0d182762b3f87146",
+  "version": "0.2.22-review+full-bank",
+  "source_commit": "59238817a2fe0aeadf4b1341f4a0baa29381dc89",
+  "source_tree": "7a81c50d921281e9417208d247933c4e5b3871ca",
   "source_dirty": false,
   "build_epoch": 1794787200,
   "pdf_timestamp_mode": "reportlab-invariant",
@@ -16,20 +16,20 @@
   "guide_source": "docs/review/GUIDE_LV_EN_RU_UK.md",
   "files": [
     {
-      "name": "Mental_Health_Questionnaire_v0.2.21.html",
-      "bytes": 1641350,
-      "sha256": "a423b2b6898b836188c30f189f863c623bd92696b43e07ed01a996f0fdb69f59"
+      "name": "Mental_Health_Questionnaire_v0.2.22.html",
+      "bytes": 1625693,
+      "sha256": "01968947a505b8c9a48e308a6819186d66d710ef003909be9920009eba53d779"
     },
     {
-      "name": "Mental_Health_Questionnaire_Guide_v0.2.21.pdf",
+      "name": "Mental_Health_Questionnaire_Guide_v0.2.22.pdf",
       "bytes": 50225,
       "sha256": "bd61c8e96638553fb02119047e8d973f373c86f37d624dbca0309af59693f354"
     }
   ],
   "zip": {
-    "name": "Mental_Health_Questionnaire_Package_v0.2.21.zip",
-    "bytes": 344525,
-    "sha256": "66c908c869542fce8da692acc40642bf323819685b4936e543bb1b3729329a76"
+    "name": "Mental_Health_Questionnaire_Package_v0.2.22.zip",
+    "bytes": 340315,
+    "sha256": "790834712a76a6c01d1853db2a5fd361b871d1315378e21d83221e284a274cb8"
   },
   "status": "TECHNICAL_REVIEW_NOT_CLINICALLY_VALIDATED"
 }

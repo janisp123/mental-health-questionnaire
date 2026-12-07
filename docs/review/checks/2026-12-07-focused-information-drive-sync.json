@@ -1,0 +1,39 @@
+{
+  "verified_at": "2026-12-07T18:21:17.464351+00:00",
+  "version": "0.2.22-review+full-bank",
+  "source_commit": "59238817a2fe0aeadf4b1341f4a0baa29381dc89",
+  "source_tree": "7a81c50d921281e9417208d247933c4e5b3871ca",
+  "source_dirty": false,
+  "checked_head": "ff023bea9423c4e23af5276e40a2bc8a573c8e70",
+  "main_merge": "59238817a2fe0aeadf4b1341f4a0baa29381dc89",
+  "merge_tree_matches_checked_head": true,
+  "implementation_pr": 92,
+  "files": [
+    {
+      "id": "1l7d0SQef5RneOCMeXfcsA0czmGzxBlb9",
+      "name": "Mental_Health_Questionnaire_v0.2.22.html",
+      "bytes": 1625693,
+      "sha256": "01968947a505b8c9a48e308a6819186d66d710ef003909be9920009eba53d779",
+      "verified_byte_identical": true,
+      "parents_preserved": true,
+      "permissions_preserved": true
+    },
+    {
+      "id": "1JIpyYvgB5pAJSYc5cHQJa9lDEDlNU3g8",
+      "name": "Mental_Health_Questionnaire_Guide_v0.2.22.pdf",
+      "bytes": 50225,
+      "sha256": "bd61c8e96638553fb02119047e8d973f373c86f37d624dbca0309af59693f354",
+      "verified_byte_identical": true,
+      "parents_preserved": true,
+      "permissions_preserved": true
+    }
+  ],
+  "verification_method": "Public Drive downloads matched checked package bytes; SHA-256, folder and permissions matched. Guide PDF bytes unchanged from v0.2.21.",
+  "ci_runs": [
+    47885263847,
+    47885263945,
+    47885263903,
+    47885263916
+  ],
+  "human_reviews": "pending"
+}
