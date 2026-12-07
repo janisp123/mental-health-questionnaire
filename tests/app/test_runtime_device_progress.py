@@ -58,6 +58,7 @@ with sync_playwright() as pw:
     act(stale,"skip")
     assert stale.evaluate("(key)=>localStorage.getItem(key)",progress) is None
     page.reload()
+    page.select_option("#language","en")
     assert not page.locator('[data-act="continueDevice"]').count()
     assert page.locator('[data-act="toggleDeviceSaving"]').inner_text()=="Turn on autosave"
     act(page,"start")
