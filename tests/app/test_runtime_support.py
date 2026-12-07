@@ -14,9 +14,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   page,errors,network=open_page(browser,path);page.select_option('#language',locale)
   panel=page.locator('#support-details');panel.locator('summary').click()
   ui=data['ui'][locale]
-  assert panel.locator('p').all_inner_texts()==[ui['emergencyBody'],ui['supportBody']]
+  assert panel.locator('p').all_inner_texts()==[ui['supportSummary']]
   assert not re.search(r'\b112\b|\b116\s?123\b',panel.inner_text())
-  assert panel.locator('a[href^="tel:"]').count()==0
+  assert panel.locator('a').count()==0
   act(page,'start');page.locator('[data-module="S01"]').check();act(page,'confirm')
   act(page,'support')
   assert page.locator('#support-message p').all_inner_texts()==[ui['emergencyBody'],ui['supportBody']]

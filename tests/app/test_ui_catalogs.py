@@ -68,13 +68,10 @@ for lang in LOCALES:
     assert all(re.fullmatch(r"\d{2}\.\d{2}\.\d{4} — .{1,65}", note) for note in brief)
     assert not any(key in strings for key in ("projectPlans", "projectPlanReview", "projectPlanLanguages"))
     assert "backupWarning" in strings and "sectionProgress" in strings
-    assert "share it only" in strings["legalBody"] if lang == "en" else True
-    assert "social media" in strings["legalBody"] if lang == "en" else True
-    assert "public" in strings["legalBody"] if lang == "en" else True
-    assert not re.search(r"\b112\b|\b116\s?123\b", " ".join(strings[key] for key in ("help", "supportBody", "supportLink", "emergencyBody")))
+    assert not re.search(r"\b112\b|\b116\s?123\b", " ".join(strings[key] for key in ("help", "supportBody", "supportLink", "emergencyBody", "supportSummary")))
     assert "116 123" not in strings["supportBody"]
     assert all(phrase in strings["supportBody"] for phrase in support_phrases[lang])
-    assert all(phrase in strings["legalBody"] for phrase in privacy_phrases[lang])
+    assert all(phrase.casefold() in strings["legalBody"].casefold() for phrase in privacy_phrases[lang])
     assert all("v0.2" not in note for note in strings["notesHistory"])
     assert "v16" not in strings["statusNote"]
     assert "Nesteidzies" not in strings["intro"]
@@ -82,25 +79,21 @@ for lang in LOCALES:
     assert "Не спешите" not in strings["intro"]
     assert "700" in strings["statusNote"] and "10" in strings["statusNote"]
     assert not any(value in strings["statusNote"] for value in ("712", "718", "48"))
-    if lang == "lv":
-        assert "tikai ar cilvēkiem, kuriem uzticaties" in strings["legalBody"]
-        assert "sociālajos tīklos" in strings["legalBody"]
-    if lang == "ru":
-        assert "только с людьми, которым Вы доверяете" in strings["legalBody"]
-        assert "социальных сетях" in strings["legalBody"]
 assert ui["lv"]["intro"].startswith("Sagatavojieties")
 informal_address = re.compile(r"\b(?:tu|tev|tevi|tevis|tavs|tava|tavam|tavai|vari|vēlies|izvēlies|uzticies)\b", re.IGNORECASE)
 for key, text in ui["lv"].items():
     for value in text if isinstance(text, list) else [text]:
         assert not informal_address.search(value), key
 assert ui["ru"]["intro"].startswith("Подготовьтесь") and "Вы" in ui["ru"]["guideBody"]
-assert "isn’t a diagnosis" in ui["en"]["intro"] and "Skip any question" in ui["en"]["intro"]
+assert "Not a diagnosis" in ui["en"]["intro"] and "Skip any question" in ui["en"]["intro"]
+assert ui["en"]["supportSummary"] == "If you are in danger, call your local emergency service."
 for strings in ui.values():
     assert len(strings["intro"]) <= 170
     assert len(strings["privacy"]) <= 145
     assert len(strings["guideBody"].splitlines()) == 5
     assert len(strings["guideBody"]) <= 420
-    assert len(strings["legalBody"]) <= 550
+    assert len(strings["legalBody"]) <= 250
+    assert len(strings["supportSummary"]) <= 90 and strings["supportSummary"].count(".") == 1
     assert len(strings["supportBody"]) <= 210
     assert len(strings["backupWarning"]) <= 115
 
