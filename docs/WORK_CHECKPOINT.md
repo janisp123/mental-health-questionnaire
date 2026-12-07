@@ -2,7 +2,7 @@
 
 ## Current state (replace, do not append)
 
-- Current delivery: v0.2.21 technical review candidate; source [#90](https://github.com/janisp123/mental-health-questionnaire/pull/90), exact tested merge tree, existing HTML/PDF IDs and permissions preserved. Shorter first screen, visible version, and no on-screen updates list. No answer, question, report logic, or contact changes. [Drive readback](review/checks/2026-12-07-short-start-drive-sync.json). Verify GitHub Pages independently.
+- Current delivery: v0.2.22 technical review candidate; source [#92](https://github.com/janisp123/mental-health-questionnaire/pull/92), exact tested merge tree. Shorter information on the landing page and in the app. No questionnaire content or scoring changes. [Drive readback](review/checks/2026-12-07-focused-information-drive-sync.json). Verify GitHub Pages independently.
 
 - MEMORY-001 documentation verification: [PR #84](https://github.com/janisp123/mental-health-questionnaire/pull/84) merged at `1ff87e8d26d97c9915eaef536577ca329e654b74`; remote main readback verified. Existing clinical/privacy gates unchanged.
 
