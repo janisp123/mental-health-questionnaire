@@ -1,6 +1,6 @@
 {
   "schema": "mental-health-questionnaire-current-index-v2",
-  "updated_date": "2026-11-09",
+  "updated_date": "2026-12-07",
   "repository": "janisp123/mental-health-questionnaire",
   "development_branch": "main",
   "distribution_branch": "main",
@@ -597,21 +597,21 @@
     "folder_url": "https://drive.google.com/drive/folders/1BUlc5W7tRw06JOUE250wCuTe-1ick9xb",
     "purpose": "PROFESSIONAL_TECHNICAL_REVIEW_CANDIDATE_NOT_PUBLIC_RELEASE",
     "reference_language": "lv",
-    "version": "0.2.19",
-    "source_commit": "4960c24cd6c60175124f353ae04cd0cfc3b81f2b",
-    "verified_date": "2026-11-16",
+    "version": "0.2.20",
+    "source_commit": "fca33beba5c1f78222d18d6d73bab723539a58f0",
+    "verified_date": "2026-12-07",
     "auto_sync": false,
-    "synchronization": "VERIFIED: v0.2.19 HTML/PDF read back byte-identical; IDs/folder/sharing preserved.",
+    "synchronization": "VERIFIED: v0.2.20 HTML/PDF read back byte-identical; IDs, folder and sharing preserved.",
     "files": [
       {
         "id": "1l7d0SQef5RneOCMeXfcsA0czmGzxBlb9",
-        "name": "Mental_Health_Questionnaire_v0.2.19.html",
-        "bytes": 1641866,
-        "sha256": "7da39069910957d64cfee923ac18c6eb940ea09d3d510c40bb91140e2c306ce3"
+        "name": "Mental_Health_Questionnaire_v0.2.20.html",
+        "bytes": 1641854,
+        "sha256": "d655eabf2d9688330123902bf144ec11340c374eae6dc147be344783d213011a"
       },
       {
         "id": "1JIpyYvgB5pAJSYc5cHQJa9lDEDlNU3g8",
-        "name": "Mental_Health_Questionnaire_Guide_v0.2.19.pdf",
+        "name": "Mental_Health_Questionnaire_Guide_v0.2.20.pdf",
         "bytes": 50225,
         "sha256": "bd61c8e96638553fb02119047e8d973f373c86f37d624dbca0309af59693f354"
       }
@@ -626,7 +626,7 @@
       "uk"
     ],
     "source_readme": "docs/review/GUIDE_LV_EN_RU_UK.md",
-    "promotion_commit": "75f8a43399579e313f9c0a1e0b885f3caee69db7",
-    "last_built_date": "2026-11-16"
+    "promotion_commit": "fca33beba5c1f78222d18d6d73bab723539a58f0",
+    "last_built_date": "2026-12-07"
   }
 }
