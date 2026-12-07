@@ -41,6 +41,8 @@ class BuildDiscovery(unittest.TestCase):
     self.assertEqual(page.count('data-open-questionnaire'),1)
     self.assertIn('href="https://example.github.io/project/questionnaire/"',page)
     self.assertNotIn('__QUESTIONNAIRE_URL__',page)
+    self.assertRegex(page, r'<footer>[\s\S]*<a href="https://paegle\.dev/"[^>]*>paegle\.dev</a> 2026')
+    self.assertNotIn('Made by Janis Paegle',page)
     self.assertNotIn('<script',page)
     self.assertNotIn('SHARED_STYLE',page)
     self.assertIn('<meta property="og:url" content="'+url+'">',page)
