@@ -11,7 +11,72 @@ let pendingSingleAnswer=null;
 const app=document.getElementById("app");
 const report=window.QuestionnaireReports;
 const languageNames={lv:"Latviešu",en:"English",ru:"Русский",...data.languageNames};
-let state={lang:"lv",screen:"start",currentId:null,answers:{},feedback:{},feedbackOpen:false,selected:[],sectionDraft:[],sectionConfirmed:false,pendingSectionEnd:null,notice:"",draft:null};
+function emptyState(lang="lv"){
+ return {lang,screen:"start",currentId:null,answers:{},feedback:{},feedbackOpen:false,selected:[],sectionDraft:[],sectionConfirmed:false,pendingSectionEnd:null,notice:"",draft:null};
+}
+let state=emptyState();
+// Web storage is origin-wide: never persist health answers on a shared Pages host.
+const isolatedHost=window.location.origin==="https://questionnaire.paegle.dev";
+const progressKey="paegle-questionnaire-progress-v1", preferenceKey="paegle-questionnaire-autosave-v1";
+let deviceStore=null, deviceRaw=null, deviceEnabled=false, deviceNotice="";
+function initDevice(){
+ if(!isolatedHost)return;
+ try{
+  deviceStore=window.localStorage;
+  deviceEnabled=deviceStore.getItem(preferenceKey)!=="off";
+  deviceRaw=deviceStore.getItem(progressKey);
+  if(deviceEnabled&&deviceRaw){
+   state.lang=validateRecovery(JSON.parse(deviceRaw).recovery).lang||state.lang;
+  }
+ }catch(error){deviceEnabled=false;deviceNotice="deviceUnavailable";}
+}
+function matchesDevice(){
+ try{
+  return Boolean(deviceStore&&deviceStore.getItem(preferenceKey)!=="off"&&deviceStore.getItem(progressKey)===deviceRaw);
+ }catch(error){deviceNotice="deviceUnavailable";return false;}
+}
+function persistDevice(){
+ if(!deviceEnabled||!state.sectionConfirmed||!Object.keys(state.answers).length)return;
+ if(!matchesDevice()){deviceEnabled=false;deviceNotice= deviceNotice||"deviceOtherTab";return;}
+ const destination=state.pendingSectionEnd;
+ const recovery=recoveryPayload();
+ delete recovery.feedback;
+ delete recovery.exportedAt;
+ const screen=destination?.screen||state.screen;
+ const finished=screen==="results"||screen==="report";
+ recovery.currentId=destination?.id||recovery.currentId;
+ const serialized=JSON.stringify({recovery,finished});
+ if(serialized===deviceRaw)return;
+ try{deviceStore.setItem(progressKey,serialized);deviceRaw=serialized;deviceNotice="";}
+ catch(error){deviceNotice="deviceUnavailable";}
+}
+function forgetDevice(stopSaving){
+ if(!deviceStore)return false;
+ try{
+  if(stopSaving)deviceStore.setItem(preferenceKey,"off");
+  deviceStore.removeItem(progressKey);
+  deviceRaw=null;
+  if(stopSaving)deviceEnabled=false;
+  deviceNotice="";
+  return true;
+ }catch(error){deviceNotice="deviceUnavailable";deviceEnabled=false;return false;}
+}
+function setDeviceSaving(){
+ if(!deviceStore)return;
+ if(deviceEnabled){forgetDevice(true);return;}
+ try{
+  const actual=deviceStore.getItem(progressKey);
+  if(actual!==deviceRaw){deviceNotice="deviceOtherTab";return;}
+  deviceStore.removeItem(preferenceKey);
+  deviceEnabled=true;deviceNotice="";
+ }catch(error){deviceNotice="deviceUnavailable";}
+}
+function deviceControls(){
+ if(!isolatedHost)return "";
+ return '<div class="device-progress"><p>'+label(deviceEnabled?"devicePrivacy":"deviceOff")+'</p>'+
+ (deviceStore?btn("toggleDeviceSaving",deviceEnabled?"deviceTurnOff":"deviceTurnOn"):"")+
+ (deviceStore&&deviceRaw?btn("deleteDeviceProgress","deviceDelete"):"")+'</div>';
+}
 function ui(){return data.ui[state.lang];}
 function esc(s){return report.esc(s);}
 function label(key){return esc(ui()[key]||key);}
@@ -58,10 +123,10 @@ function footer(){
  const version = String(data.version);
  const number = version.match(/^\d+\.\d+\.\d+/)?.[0];
  const buildLabel = number ? "v"+number : version;
- return '<footer><details><summary>'+label("tools")+'</summary>'+toolbar()+'</details><details id="support-details"><summary>'+label("supportMenu")+'</summary><p>'+label("supportSummary")+'</p>'+'</details><details id="questionnaire-guide"><summary>'+label("guideTitle")+'</summary><ol>'+ui().guideBody.split("\n").map(step=>'<li>'+esc(step)+'</li>').join("")+'</ol><p><a href="https://janisp123.github.io/mental-health-questionnaire/questionnaire/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+label("guideOnline")+'</a> · <a href="https://drive.google.com/drive/folders/1BUlc5W7tRw06JOUE250wCuTe-1ick9xb" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+label("guideDownload")+'</a></p></details><details id="project-information"><summary>'+label("legal")+'</summary>'+ui().legalBody.split("\n\n").map(text=>'<p>'+esc(text)+'</p>').join("")+'</details><details id="project-contributions"><summary>'+label("contributionsTitle")+'</summary><p>'+label("projectContributors")+'</p><p>'+label("contributionsInvitation")+'</p></details><p class="muted">'+(state.screen==="start"?"":label("statusNote")+' · '+label("footer")+' · ')+'<span class="creator-credit" lang="en">made by Janis Paegle <a data-project-source href="https://github.com/janisp123/mental-health-questionnaire" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="'+label("projectSource")+'" lang="'+esc(state.lang)+'">GitHub</a> 2026</span> · <span id="app-version" title="'+esc(version)+'">'+esc(buildLabel)+'</span>'+(state.screen==="start"?"":' · '+label("freeUse"))+'</p></footer>';
+ return '<footer><details><summary>'+label("tools")+'</summary>'+toolbar()+(state.screen==="start"?"":deviceControls())+'</details><details id="support-details"><summary>'+label("supportMenu")+'</summary><p>'+label("supportSummary")+'</p>'+'</details><details id="questionnaire-guide"><summary>'+label("guideTitle")+'</summary><ol>'+ui().guideBody.split("\n").map(step=>'<li>'+esc(step)+'</li>').join("")+'</ol><p><a href="https://questionnaire.paegle.dev/questionnaire/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+label("guideOnline")+'</a> · <a href="https://drive.google.com/drive/folders/1BUlc5W7tRw06JOUE250wCuTe-1ick9xb" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+label("guideDownload")+'</a></p></details><details id="project-information"><summary>'+label("legal")+'</summary>'+ui().legalBody.split("\n\n").map(text=>'<p>'+esc(text)+'</p>').join("")+'</details><details id="project-contributions"><summary>'+label("contributionsTitle")+'</summary><p>'+label("projectContributors")+'</p><p>'+label("contributionsInvitation")+'</p></details><p class="muted">'+(state.screen==="start"?"":label("statusNote")+' · '+label("footer")+' · ')+'<span class="creator-credit" lang="en">made by Janis Paegle <a data-project-source href="https://github.com/janisp123/mental-health-questionnaire" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="'+label("projectSource")+'" lang="'+esc(state.lang)+'">GitHub</a> 2026</span> · <span id="app-version" title="'+esc(version)+'">'+esc(buildLabel)+'</span>'+(state.screen==="start"?"":' · '+label("freeUse"))+'</p></footer>';
 }
 function renderStart(){
- return window.QuestionnaireScreens.start({label,btn});
+ return window.QuestionnaireScreens.start({label,btn,deviceControls:deviceControls(),canContinue:deviceEnabled&&Boolean(deviceRaw)&&!deviceNotice});
 }
 function renderSelector(){
  return window.QuestionnaireScreens.sectionSelector({state,data,countGroup,active,groups,escape:esc,label,btn});
@@ -142,13 +207,14 @@ function renderSectionComplete(){
  return '<section class="card"><h2>'+label("sectionCompleteTitle")+'</h2><p>'+label("sectionCompleteBody")+'</p>'+btn("saveAndContinue","saveAndContinue","primary")+btn("continueWithoutSaving","continueWithoutSaving")+'</section>';
 }
 function render(){
+ persistDevice();
  const keepSupportFocus=document.activeElement?.id==="support-message";
  document.documentElement.lang=state.lang;
  if(state.screen==="report"){
   document.title=state.reportView==="feedback"?ui().feedbackProjectHeading:data.ui[state.reportLang??state.lang].doctorHeading;
  }else document.title=ui().project;
  const body=state.screen==="start"?renderStart():state.screen==="selector"?renderSelector():state.screen==="question"?renderQuestion():state.screen==="sectionComplete"?renderSectionComplete():state.screen==="report"?renderReport():renderResults();
- app.innerHTML='<main>'+(state.screen==="report"?"":header()+supportCard())+(state.notice?'<p role="status" class="notice">'+esc(state.notice)+'</p>':"")+body+(state.screen==="sectionComplete"||state.screen==="report"?"":footer())+navigation()+'</main>';
+ app.innerHTML='<main>'+(state.screen==="report"?"":header()+supportCard())+(state.notice?'<p role="status" class="notice">'+esc(state.notice)+'</p>':"")+(deviceNotice?'<p role="status" class="notice">'+label(deviceNotice)+'</p>':"")+body+(state.screen==="sectionComplete"||state.screen==="report"?"":footer())+navigation()+'</main>';
  if(state.focusSupport||keepSupportFocus){document.getElementById('support-message')?.focus({preventScroll:true});state.focusSupport=false;}
 }
 function clearPendingSingleAnswer(){if(pendingSingleAnswer)clearTimeout(pendingSingleAnswer.timer);pendingSingleAnswer=null;}
@@ -248,9 +314,11 @@ function downloadFile(name,contents,mime){
  const blob=new Blob([contents],{type:mime||"text/plain;charset=utf-8"});
  const href=URL.createObjectURL(blob),link=document.createElement("a");link.href=href;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),1500);
 }
+function recoveryPayload(){
+ return {schema:"mental-pilot-recovery-v1",version:data.version,layoutVersion:data.layout_version,lang:state.lang,selected:[...state.selected],sectionConfirmed:state.sectionConfirmed,currentId:state.currentId,answers:state.answers,feedback:state.feedback,reviewQueue:state.reviewQueue||null,reviewReturn:state.reviewReturn||null,exportedAt:new Date().toISOString()};
+}
 function downloadBackup(){
- const payload={schema:"mental-pilot-recovery-v1",version:data.version,layoutVersion:data.layout_version,lang:state.lang,selected:[...state.selected],sectionConfirmed:state.sectionConfirmed,currentId:state.currentId,answers:state.answers,feedback:state.feedback,reviewQueue:state.reviewQueue||null,reviewReturn:state.reviewReturn||null,exportedAt:new Date().toISOString()};
- downloadFile("questionnaire-recovery.json",JSON.stringify(payload,null,2),"application/json");
+ downloadFile("questionnaire-recovery.json",JSON.stringify(recoveryPayload(),null,2),"application/json");
 }
 function continueAfterSection(shouldSave){
  const destination=state.pendingSectionEnd;if(!destination)return;
@@ -260,34 +328,38 @@ function continueAfterSection(shouldSave){
  if(destination.id){state.currentId=destination.id;state.draft=null;state.feedbackOpen=false;state.screen="question";render();window.scrollTo(0,0);return;}
  state.currentId=destination.currentId??state.currentId;state.screen=destination.screen||"results";state.draft=null;render();window.scrollTo(0,0);
 }
+function validateRecovery(x){
+ return window.QuestionnaireRecovery.validate(x,{byId,optionalIds,legacyOpeningGroups:data.legacy_opening_groups,
+  layoutVersion:data.layout_version,previousLayoutVersions:data.previous_layout_versions,
+  selectedModuleMap:data.source_module_to_section,medicineFields,choiceStatus,incompatiblePair,isSafety,
+  languages:Object.keys(languageNames)});
+}
+function applyRecovery(restored,finished=false){
+ clearPendingSingleAnswer();
+ state=emptyState(restored.lang||state.lang);
+ state.reviewQueue=restored.reviewQueue;
+ state.reviewReturn=restored.reviewReturn;
+ state.answers=restored.answers;
+ state.feedback=restored.feedback;
+ state.selected=restored.selected;
+ state.sectionConfirmed=restored.sectionConfirmed;
+ state.currentId=state.reviewQueue?.[0]||restored.currentId;
+ const pending=active().find(q=>groups.get(q.module).required&&!state.answers[q.id]);
+ if(pending&&state.currentId&&!groups.get(byId[state.currentId].module).required)state.currentId=pending.id;
+ if(!active().some(q=>q.id===state.currentId))state.currentId=active().find(q=>!state.answers[q.id])?.id||null;
+ state.screen=finished?"results":state.currentId?"question":"start";
+}
 function restore(file){
  if(!file)return;
  const reader=new FileReader();
  reader.onload=function(){
   try{
-   const x=JSON.parse(String(reader.result));
-   const restored=window.QuestionnaireRecovery.validate(x,{byId,optionalIds,legacyOpeningGroups:data.legacy_opening_groups,
-    layoutVersion:data.layout_version,previousLayoutVersions:data.previous_layout_versions,
-    selectedModuleMap:data.source_module_to_section,medicineFields,choiceStatus,incompatiblePair,isSafety,
-    languages:Object.keys(languageNames)});
-   if((Object.keys(state.answers).length||Object.keys(state.feedback).length)&&!window.confirm(ui().replaceSession))return;
-   state.reviewQueue=restored.reviewQueue;
-   state.reviewReturn=restored.reviewReturn;
-   state.answers=restored.answers;
-   state.feedback=restored.feedback;state.feedbackDraft=null;state.feedbackOpen=false;
-   state.selected=restored.selected;
-   state.sectionConfirmed=restored.sectionConfirmed;
-   state.support=null;state.supportSeen=[];
-   if(restored.lang)state.lang=restored.lang;
-   state.reportLang=null;
-   state.currentId=restored.currentId;
-   if(state.reviewQueue)state.currentId=state.reviewQueue[0];
-   const pending=active().find(q=>groups.get(q.module).required&&!state.answers[q.id]);
-   if(pending&&state.currentId&&!groups.get(byId[state.currentId].module).required)
-     state.currentId=pending.id;
-   if(!active().some(q=>q.id===state.currentId))state.currentId=active().find(q=>!state.answers[q.id])?.id||null;
-   state.screen=state.currentId?"question":"start";state.draft=null;state.notice=ui().restoreOK;render();
-  }catch(err){state.notice=ui().restoreError;render();}
+   const restored=validateRecovery(JSON.parse(String(reader.result)));
+   if((deviceRaw||Object.keys(state.answers).length||Object.keys(state.feedback).length)&&!window.confirm(ui().replaceSession))return;
+   if(deviceEnabled&&deviceRaw&&(!matchesDevice()||!forgetDevice(false))){render();return;}
+   applyRecovery(restored);
+   state.notice=ui().restoreOK;render();
+  }catch(error){state.notice=ui().restoreError;render();}
  };
  reader.onerror=function(){state.notice=ui().restoreError;render();};
  reader.readAsText(file,"utf-8");
@@ -309,7 +381,28 @@ function action(key){
  }
  if(key==="support"){state.support="support";state.focusSupport=true;render();window.scrollTo(0,0);return;}
  if(key==="dismissSupport"){state.support=null;render();return;}
- if(key==="start"){start();return;}
+ if(key==="continueDevice"){
+  try{
+   if(!deviceRaw||!matchesDevice())throw Error("changed");
+   const saved=JSON.parse(deviceRaw);applyRecovery(validateRecovery(saved.recovery),saved.finished===true);
+  }catch(error){deviceNotice="deviceUnavailable";}
+  render();return;
+ }
+ if(key==="toggleDeviceSaving"){setDeviceSaving();render();return;}
+ if(key==="deleteDeviceProgress"){
+  if(window.confirm(u.deviceDeleteConfirm)){
+   clearPendingSingleAnswer();
+   if(forgetDevice(true)){state=emptyState(state.lang);state.notice=ui().deviceDeleted;}
+   render();
+  }
+  return;
+ }
+ if(key==="start"){
+  if(deviceEnabled&&deviceRaw){
+   if(!window.confirm(u.deviceDeleteConfirm)||!matchesDevice()||!forgetDevice(false))return;
+  }
+  start();return;
+ }
  if(key==="all"){state.sectionDraft=[...optionalIds];confirmSections();return;}
  if(key==="confirm"){confirmSections();return;}
  if(key==="cancel"){state.screen=state.currentId?"question":"start";render();return;}
@@ -383,7 +476,8 @@ function action(key){
   }return;}
  if(key==="new"){
    if(window.confirm(u.newConfirm)){
-     const lang=state.lang;state={lang,screen:"start",currentId:null,answers:{},feedback:{},feedbackOpen:false,selected:[],sectionDraft:[],sectionConfirmed:false,notice:"",draft:null};render();window.scrollTo(0,0);
+     if(deviceEnabled&&matchesDevice()&&!forgetDevice(false)){render();return;}
+     state=emptyState(state.lang);render();window.scrollTo(0,0);
    }return;
  }
  if(key==="backup"){downloadBackup();state.notice=u.backupSaved;render();return;}
@@ -429,5 +523,6 @@ window.QuestionnaireEvents.bind(app,{
  shortTextInput:value=>{if(current())state.draft={forId:current().id,value};},
  medicineDiscussionInput:value=>{if(state.draft)state.draft.discussion=value;}
 });
+initDevice();
 render();
 })();

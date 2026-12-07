@@ -92,7 +92,11 @@ with tempfile.TemporaryDirectory() as tmp,origin(tmp) as base,sync_playwright() 
   assert 'SYNTHETIC_HOSTED_MEDICINE' in '\n'.join(p.extract_text() or '' for p in pdf.pages)
   act(page,'shareQuestionnaire');invitation=page.locator('#questionnaire-share-copy').input_value()
   assert 'SYNTHETIC' not in invitation
-  assert 'https://janisp123.github.io/mental-health-questionnaire/' in invitation
+  # This parity test opens the published artifact, not the current source build.
+  expected_link = ('https://janisp123.github.io/mental-health-questionnaire/'
+                   if manifest['version'] == '0.2.23-review+full-bank'
+                   else 'https://questionnaire.paegle.dev/')
+  assert expected_link in invitation
   assert len(requests)==baseline_requests,'Answers/report/sharing must make no HTTP request'
   assert all(method=='GET' and body is None and urlsplit(url).netloc==urlsplit(base).netloc for url,method,body in requests)
   assert not errors and not offline_errors and not offline_network,(errors,offline_errors,offline_network)

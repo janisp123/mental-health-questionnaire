@@ -85,6 +85,16 @@
     "supportBody": "Meklējiet psiholoģiskās palīdzības tālruni, pievienojot savas valsts vai pilsētas nosaukumu. Pārbaudiet, vai tas pieder uzticamam vietējam dienestam. Varat vienkārši teikt: “Man šobrīd ir grūti.”",
     "supportLink": "Vietējā atbalsta meklēšana",
     "supportMenu": "Atbalsts",
+    "deviceContinue": "Turpināt",
+    "devicePrivacy": "Atbildes saglabājas šajā pārlūkā, nevis internetā. Tās var atvērt ikviens, kurš lieto šo pārlūku.",
+    "deviceOff": "Atbildes netiek saglabātas šajā pārlūkā.",
+    "deviceTurnOff": "Izslēgt automātisko saglabāšanu",
+    "deviceTurnOn": "Ieslēgt automātisko saglabāšanu",
+    "deviceDelete": "Dzēst saglabāto progresu",
+    "deviceDeleteConfirm": "Vai dzēst šajā pārlūkā saglabātās atbildes?",
+    "deviceDeleted": "Saglabātais progress ir izdzēsts.",
+    "deviceUnavailable": "Pārlūkā nevar saglabāt vai atvērt progresu. Varat to saglabāt failā.",
+    "deviceOtherTab": "Progress ir mainījies citā cilnē. Pirms turpināt, pārlādējiet lapu.",
     "supportSummary": "Ja esat briesmās, zvaniet vietējam neatliekamās palīdzības dienestam.",
     "emergencyBody": "Ja Jūs vai kāds cits ir tūlītējās briesmās, sazinieties ar vietējiem neatliekamās palīdzības dienestiem. Negaidiet anketas pabeigšanu.",
     "dismissSupport": "Aizvērt ziņu",
@@ -93,6 +103,7 @@
     "guideBody": "Izlaidiet jebkuru jautājumu vai atzīmējiet neskaidru formulējumu.\nTekstam vai vairākām atbildēm spiediet “Saglabāt un tālāk”.\nPirms aizvēršanas saglabājiet failu. Atveriet to, lai turpinātu.\nIzveidojiet PDF sadaļā “Rezultāti”.\nBez interneta: atveriet lejupielādēto HTML pārlūkā.",
     "notesTitle": "Pēdējās 10 izmaiņas",
     "notesHistory": [
+      "07.12.2026 — Anketas vietnē atbildes saglabājas automātiski.",
       "07.12.2026 — Saīsināti norādījumi, privātuma un atbalsta teksts",
       "16.11.2026 — Precizēti anketas atvēršanas norādījumi un saīsināts izmaiņu saraksts. No anketas noņemti turpmākie plāni.",
       "2026. gada 16. novembris · Vispārīgajos aprakstos tagad izmantots aptuvens jautājumu un sadaļu skaits. Jūsu atbildes un progress nav mainīti.",
@@ -101,8 +112,7 @@
       "2026. gada 16. novembris · Varat sagatavot e-pastu vai nokopēt atsauksmi par vienu jautājumu, neiekļaujot medicīniskās atbildes, vai saglabāt atsauksmi nosūtīšanai vēlāk. Pievienoti jautājumi par ikdienas kustību koordināciju, runas skaidrību un retu stostīšanos.",
       "15.11.2026 15:45 Riga — Precizēti norādījumi zāļu informācijas ievadīšanai. Pievienoti piemēri pašsajūtas pārmaiņu aprakstīšanai un norāde uz atsevišķajiem drošības jautājumiem.",
       "15.11.2026 14:35 Riga — Pārskatā saistītās atbildes tiek saglabātas kopā un sakārtotas pēc pārskatīšanas prioritātes. Atbilžu teksts un saglabātais progress nav mainīts.",
-      "15.11.2026 08:56 Riga — Pārskatā tagad var sākt jaunu anketu un kopīgot publisku uzaicinājumu. Tajā ir tikai sniegtās atbildes un īss skaidrojums par izlaisto. Ieguldījuma sadaļa ir redzama arī pirms vārdu pievienošanas.",
-      "15.11.2026 08:00 Rīga — Pēc vienas atbildes izvēles pāreja uz nākamo jautājumu tagad notiek divreiz ātrāk."
+      "15.11.2026 08:56 Riga — Pārskatā tagad var sākt jaunu anketu un kopīgot publisku uzaicinājumu. Tajā ir tikai sniegtās atbildes un īss skaidrojums par izlaisto. Ieguldījuma sadaļa ir redzama arī pirms vārdu pievienošanas."
     ],
     "coverageNote": "Skaitā iekļauti piemērojamie izvēlēto sadaļu jautājumi un agrākās atbildes vai izlaidumi. Paslēptās atbildes paliek failā, bet netiek skaitītas.",
     "autoHint": "Izvēlieties vienu atbildi, lai saglabātu to atvērtajā anketā un turpinātu.",
@@ -164,6 +174,7 @@
     "feedbackNowPrivacy": "Melnrakstā ir tikai šis jautājums un Jūsu atsauksme, nevis atbildes. Nosūtot vēstuli, būs redzama Jūsu e-pasta adrese. Pirms nosūtīšanas pārskatiet tekstu.",
     "feedbackDraftReady": "Melnraksts sagatavots, bet nav nosūtīts. Ja e-pasta lietotne neatveras, nokopējiet atsauksmi.",
     "notesBriefHistory": [
+      "07.12.2026 — Anketas vietnē atbildes saglabājas automātiski.",
       "07.12.2026 — Saīsināti norādījumi, privātuma un atbalsta teksts",
       "16.11.2026 — Precizēti norādījumi un izmaiņu saraksts",
       "16.11.2026 — Atjaunoti apraksti",
@@ -172,8 +183,7 @@
       "16.11.2026 — Papildināti jautājumi un atsauksmju iespējas",
       "15.11.2026 — Precizēti norādījumi",
       "15.11.2026 — Uzlaboti pārskati",
-      "15.11.2026 — Uzlaboti pārskati",
-      "15.11.2026 — Ātrāka pāreja starp jautājumiem"
+      "15.11.2026 — Uzlaboti pārskati"
     ],
     "guideOnline": "Atvērt anketu",
     "guideDownload": "Lejupielādēt lietošanai bez interneta"

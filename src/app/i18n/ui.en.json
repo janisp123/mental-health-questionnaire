@@ -85,6 +85,16 @@
     "supportBody": "Look up a mental health helpline for your country or city. Check that it’s a trusted local service. You can simply say, “I’m having a hard time.”",
     "supportLink": "Finding local support",
     "supportMenu": "Support",
+    "deviceContinue": "Continue",
+    "devicePrivacy": "Answers save in this browser, not online. Anyone using this browser can reopen them.",
+    "deviceOff": "Answers aren’t saved in this browser.",
+    "deviceTurnOff": "Turn off autosave",
+    "deviceTurnOn": "Turn on autosave",
+    "deviceDelete": "Delete saved progress",
+    "deviceDeleteConfirm": "Delete the answers saved in this browser?",
+    "deviceDeleted": "Saved progress deleted.",
+    "deviceUnavailable": "Couldn’t save or open progress in this browser. You can still save a file.",
+    "deviceOtherTab": "Progress changed in another tab. Reload this page before continuing.",
     "supportSummary": "If you are in danger, call your local emergency service.",
     "emergencyBody": "If you or someone else is in immediate danger, contact your local emergency services. Do not wait to finish the questionnaire.",
     "dismissSupport": "Close message",
@@ -93,6 +103,7 @@
     "guideBody": "Skip any question or flag unclear wording.\nUse “Save & Next” for text or multiple answers.\nSave a file before closing; open it to resume.\nMake a PDF from Results.\nOffline: open the downloaded HTML in a browser.",
     "notesTitle": "Last 10 updates",
     "notesHistory": [
+      "07.12.2026 — Answers now save automatically on the questionnaire website.",
       "07.12.2026 — Shortened instructions, privacy and support information",
       "16.11.2026 — Clarified opening instructions and shortened the update list. Removed future plans from the questionnaire.",
       "16 November 2026 · General descriptions now use approximate question and section totals. Your answers and progress are unchanged.",
@@ -101,8 +112,7 @@
       "16 November 2026 · You can prepare an email or copy feedback about one question without including your medical answers, or save feedback to send later. Added questions about everyday coordination, speech clarity and rare stuttering.",
       "15.11.2026 15:45 Riga — Clarified medicine-entry instructions. Added examples for describing changes in wellbeing and guidance locating the separate safety questions.",
       "15.11.2026 14:35 Riga — Reports keep related answers together in review-priority order. Answer wording and saved progress are unchanged.",
-      "15.11.2026 08:56 Riga — The report now has new-questionnaire and public sharing actions, includes only provided answers, and explains omissions briefly. The Contributions section is visible even before names are added.",
-      "15.11.2026 08:00 Riga — After selecting a single answer, moving to the next question now takes half as long."
+      "15.11.2026 08:56 Riga — The report now has new-questionnaire and public sharing actions, includes only provided answers, and explains omissions briefly. The Contributions section is visible even before names are added."
     ],
     "coverageNote": "Counts include applicable questions in selected sections and earlier answers or skips. Hidden answers stay in your file but aren’t counted here.",
     "autoHint": "Choose one answer to save it in the open questionnaire and continue.",
@@ -164,6 +174,7 @@
     "feedbackNowPrivacy": "The draft includes only this question and your feedback, not your answers. Sending reveals your email address. Review it before pressing Send.",
     "feedbackDraftReady": "Draft ready, not sent. If no email app opens, copy the feedback.",
     "notesBriefHistory": [
+      "07.12.2026 — Answers now save automatically on the questionnaire website.",
       "07.12.2026 — Shortened instructions, privacy and support information",
       "16.11.2026 — Clarified instructions and updates",
       "16.11.2026 — Updated descriptions",
@@ -172,8 +183,7 @@
       "16.11.2026 — Updated questions and feedback",
       "15.11.2026 — Clarified instructions",
       "15.11.2026 — Improved reports",
-      "15.11.2026 — Improved reports",
-      "15.11.2026 — Faster question navigation"
+      "15.11.2026 — Improved reports"
     ],
     "guideOnline": "Open questionnaire",
     "guideDownload": "Download for offline use"

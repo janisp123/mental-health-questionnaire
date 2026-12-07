@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         guide = page.locator('#questionnaire-guide')
         guide.locator('summary').click()
         assert guide.locator('a').count() == 2
-        assert guide.locator('a').nth(0).get_attribute('href') == 'https://janisp123.github.io/mental-health-questionnaire/questionnaire/'
+        assert guide.locator('a').nth(0).get_attribute('href') == 'https://questionnaire.paegle.dev/questionnaire/'
         assert guide.locator('a').nth(1).get_attribute('href') == 'https://drive.google.com/drive/folders/1BUlc5W7tRw06JOUE250wCuTe-1ick9xb'
         for width in (320, 390, 1280):
             page.set_viewport_size({'width':width,'height':844})

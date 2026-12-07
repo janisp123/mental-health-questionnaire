@@ -1,6 +1,6 @@
 # Multilanguage mental health questionnaire
 
-**[Open questionnaire in your browser](https://janisp123.github.io/mental-health-questionnaire/questionnaire/)**
+**[Open questionnaire in your browser](https://questionnaire.paegle.dev/questionnaire/)**
 
 A free, multilanguage questionnaire for adults preparing for a mental-health appointment, with **over 700 questions in more than 10 sections**. It helps you organize what you want to discuss with a healthcare professional. **It is not a diagnostic or validated screening tool.** It does not calculate a screening score.
 
@@ -36,7 +36,7 @@ The questionnaire runs offline and sends no answers. Clinician reports and proje
 
 Clinician reports use a draft review order, which is not a clinical risk score. See the [change history](docs/CHANGELOG.md) for individual updates and [release policy](docs/RELEASE_POLICY.md) for verification limits.
 
-Landing page languages: [English](https://janisp123.github.io/mental-health-questionnaire/) · [Latviešu](https://janisp123.github.io/mental-health-questionnaire/lv/) · [Русский](https://janisp123.github.io/mental-health-questionnaire/ru/).
+Landing page languages: [English](https://questionnaire.paegle.dev/) · [Latviešu](https://questionnaire.paegle.dev/lv/) · [Русский](https://questionnaire.paegle.dev/ru/).
 
 ## Questions about depression before an appointment
 
@@ -44,7 +44,7 @@ If you are looking for a free offline questionnaire to help describe low mood be
 
 It is an appointment-preparation aid, **not a validated depression screening test**. It does not diagnose depression, calculate a depression score or rule out a condition. Its diagnostic accuracy has not been established. You can seek professional help without completing it.
 
-**[Read the public questionnaire overview](https://janisp123.github.io/mental-health-questionnaire/)** for depression-related appointment questions, download instructions and privacy details. [Publication/indexing instructions](docs/discovery-preview/LAUNCH.md) record the hosting and search-verification limits.
+**[Read the public questionnaire overview](https://questionnaire.paegle.dev/)** for depression-related appointment questions, download instructions and privacy details. [Publication/indexing instructions](docs/discovery-preview/LAUNCH.md) record the hosting and search-verification limits.
 
 ## Technical overview
 
