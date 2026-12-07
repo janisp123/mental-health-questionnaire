@@ -89,7 +89,7 @@
     "dismissSupport": "Close message",
     "tools": "File and questionnaire actions",
     "guideTitle": "How to use this questionnaire",
-    "guideBody": "Choose sections and skip any question.\nFor multiple answers or text, press “Save & Next”.\nSave a progress file before closing. Use “Resume from file” to continue.\nUse Results to make a clinician PDF.\nOffline: download the HTML and open it in a browser, not in Drive preview.",
+    "guideBody": "Choose sections. Skip any question or flag unclear wording.\nFor multiple answers or text, press “Save & Next”.\nSave a progress file before closing. Use “Resume from file” to continue.\nUse Results to make a clinician PDF.\nOffline: download the HTML and open it in a browser, not in Drive preview.",
     "notesTitle": "Last 10 updates",
     "notesHistory": [
       "07.12.2026 — Shortened instructions, privacy and support information",
