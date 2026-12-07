@@ -4,7 +4,7 @@
 
 [Latviešu](#latviešu) · [English](#english) · [Русский](#русский)
 
-**Projekta atsauksmēm / Project feedback / Обратная связь по проекту:** janis.paegle.email@gmail.com
+**Projekta atsauksmēm / Project feedback / Обратная связь по проекту:** janis@paegle.dev
 
 ## Latviešu
 
