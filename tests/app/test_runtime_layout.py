@@ -18,6 +18,19 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     page, errors, network = open_page(browser, html_path)
     assert not page.locator('[data-act="guide"]').count()
     assert page.locator("[data-act=start]").count() == 1
+    page.set_viewport_size({"width": 320, "height": 844})
+    for locale in LOCALES:
+        page.select_option("#language", locale)
+        guide = page.locator("#questionnaire-guide")
+        privacy = page.locator("#project-information")
+        assert guide.get_attribute("open") is None
+        assert privacy.get_attribute("open") is None
+        guide.locator("summary").click()
+        assert guide.locator("ol > li").count() == 5
+        privacy.locator("summary").click()
+        assert privacy.locator("p").count() == 3
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), locale
+    page.select_option("#language", "en")
     page.locator('[data-act="start"]').click()
     assert page.locator("[data-module]").count() == 2
     assert "3 questions" in page.locator(".card").inner_text()

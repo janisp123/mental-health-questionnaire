@@ -1,3 +1,4 @@
+import re
 """Publication exposes only landing pages, sitemap and the verified questionnaire artifact."""
 import copy,hashlib,json,re,shutil,subprocess,sys,tempfile,unittest
 from unittest.mock import patch
@@ -45,6 +46,14 @@ class BuildDiscovery(unittest.TestCase):
     self.assertIn('<meta property="og:url" content="'+url+'">',page)
     self.assertIn('<meta property="og:title"',page)
     self.assertNotIn('noindex',page.lower())
+    # Keep every landing section compact without removing the essentials.
+    for section in re.findall(r'<section\b[^>]*>(.*?)</section>',page,flags=re.S):
+     self.assertLessEqual(len(re.sub(r'<[^>]+>',' ',section).split()),68)
+    self.assertEqual(len(re.findall(r'<section\b',page)),6)
+    private={'en':'not encrypted','lv':'nav šifrēts','ru':'не зашифрован'}
+    urgent={'en':'local emergency services','lv':'neatliekamās palīdzības dienestiem','ru':'местные экстренные службы'}
+    self.assertIn(private[locale],page)
+    self.assertIn(urgent[locale],page)
     self.assertIn('<loc>'+url+'</loc>',sitemap)
    self.assertIn('depresijas',(out/'lv/index.html').read_text().lower())
    self.assertIn('депресси',(out/'ru/index.html').read_text().lower())

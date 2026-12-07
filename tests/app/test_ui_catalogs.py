@@ -98,5 +98,10 @@ assert "isn’t a diagnosis" in ui["en"]["intro"] and "Skip any question" in ui[
 for strings in ui.values():
     assert len(strings["intro"]) <= 170
     assert len(strings["privacy"]) <= 145
+    assert len(strings["guideBody"].splitlines()) == 5
+    assert len(strings["guideBody"]) <= 420
+    assert len(strings["legalBody"]) <= 550
+    assert len(strings["supportBody"]) <= 210
+    assert len(strings["backupWarning"]) <= 115
 
 print("PASS: all active locale catalogs align; review, privacy, support number, and current-change labels are present.")

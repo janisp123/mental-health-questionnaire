@@ -1,6 +1,6 @@
 ### 2026-12-07 · Questionnaire information sections — STARTED
 
-Shorten the landing page and expandable in-app information, retaining the non-diagnostic, support, consent, and private-file safeguards. Branch `fix/short-questionnaire-information` starts from live v0.2.21 delivery `a392b6d4`. No question, answer, report, or feedback processing changes. Next: shorten four app catalogs and three existing landing-page locales, then check the expanded phone layout and release boundaries.
+Shorten the landing page and expandable in-app information, retaining the non-diagnostic, support, consent, and private-file safeguards. Branch `fix/short-questionnaire-information` starts from live v0.2.21 delivery `a392b6d4`. No question, answer, report, or feedback processing changes. [PR #92](https://github.com/janisp123/mental-health-questionnaire/pull/92) uses a five-step app guide, shorter help/privacy and feedback copy, and six compact landing sections. Version 0.2.22 is a source candidate; the verified app and Drive pair remain v0.2.21. Next: final checked-PR review and explicit publication decision.
 
 ### 2026-12-07 · v0.2.21: shorter first screen
 
