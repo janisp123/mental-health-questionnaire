@@ -88,12 +88,15 @@ for lang in LOCALES:
     if lang == "ru":
         assert "только с людьми, которым Вы доверяете" in strings["legalBody"]
         assert "социальных сетях" in strings["legalBody"]
-assert "palīdzēt Jums" in ui["lv"]["intro"]
+assert ui["lv"]["intro"].startswith("Sagatavojieties")
 informal_address = re.compile(r"\b(?:tu|tev|tevi|tevis|tavs|tava|tavam|tavai|vari|vēlies|izvēlies|uzticies)\b", re.IGNORECASE)
 for key, text in ui["lv"].items():
     for value in text if isinstance(text, list) else [text]:
         assert not informal_address.search(value), key
-assert "Вам" in ui["ru"]["intro"] and "Вы" in ui["ru"]["guideBody"]
-assert "you" in ui["en"]["intro"] and "You" not in ui["en"]["intro"]
+assert ui["ru"]["intro"].startswith("Подготовьтесь") and "Вы" in ui["ru"]["guideBody"]
+assert "isn’t a diagnosis" in ui["en"]["intro"] and "Skip any question" in ui["en"]["intro"]
+for strings in ui.values():
+    assert len(strings["intro"]) <= 170
+    assert len(strings["privacy"]) <= 145
 
 print("PASS: all active locale catalogs align; review, privacy, support number, and current-change labels are present.")

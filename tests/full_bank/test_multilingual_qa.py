@@ -158,6 +158,9 @@ class CandidateQATests(unittest.TestCase):
         for lang, label in labels.items():
             self.page.select_option("#language", lang)
             credit = self.page.locator("footer .creator-credit")
+            version = self.page.locator("#questionnaire-data").evaluate("el => JSON.parse(el.textContent).version")
+            self.assertEqual(self.page.locator("#app-version").inner_text(), "v" + version.split("-")[0])
+            self.assertEqual(self.page.locator("#project-updates").count(), 0)
             self.assertEqual(credit.count(), 1)
             self.assertEqual(credit.inner_text(), "made by Janis Paegle GitHub 2026")
             link = credit.get_by_role("link", name=label, exact=True)
