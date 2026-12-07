@@ -33,7 +33,10 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert page.locator('footer a[href^="mailto:"]').count() == 0
         assert "test@example.invalid" not in page.locator("footer").text_content()
-        assert page.locator('footer [data-project-source]').count() == 1
+        credit = page.locator('footer .creator-credit')
+        assert credit.inner_text() == 'paegle.dev 2026'
+        assert credit.locator('a').get_attribute('href') == 'https://paegle.dev/'
+        assert page.locator('#project-contributions [data-project-source]').count() == 1
     page.select_option("#language", "en")
     page.locator('[data-act="start"]').click()
     page.locator('[data-module="S01"]').check()
