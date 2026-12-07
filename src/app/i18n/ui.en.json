@@ -144,7 +144,7 @@
     "feedbackLongHelp": "This feedback cannot use the email link (it may be too long). Copy the complete text below into an email; nothing has been shortened.",
     "feedbackCopied": "Feedback copied. Review it before sending.",
     "contributionsTitle": "Contributions",
-    "contributionsInvitation": "If you would like to help or be acknowledged for your contribution, use the GitHub link below. Names are added only with permission.",
+    "contributionsInvitation": "If you’d like to help, use the GitHub link below. If you contributed and would like to be listed here, please tell me and say how you’d like to be credited. I won’t publish anyone’s name or organisation’s name without explicit permission.",
     "shareQuestionnaire": "Share questionnaire",
     "shareTitle": "Mental-health appointment questionnaire",
     "shareMessage": "A free multilanguage questionnaire to help prepare for a mental-health appointment. Download it and use it offline to organise what you want to discuss with a specialist.",
