@@ -6,7 +6,7 @@ A free, multilanguage questionnaire for adults preparing for a mental-health app
 
 This is a hobby project by Janis Paegle, developed with ChatGPT and Codex assistance while exploring what AI can help build. It is available to try, with its review limitations described below.
 
-**Current version: v0.2.21.** The browser version and offline download use the same questionnaire. Save a progress file manually before closing or reloading if you want to continue later.
+**Current version: v0.2.23.** The browser version and offline download use the same questionnaire. Save a progress file manually before closing or reloading if you want to continue later.
 
 [![Multilanguage checks](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml/badge.svg?branch=main)](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml)
 
@@ -70,7 +70,7 @@ Another experiment: [Language Learning App](https://github.com/janisp123/languag
 
 - [Browse the application source](src/app/)
 - [Current package files, source revision and checksums](MH_Public_version/manifest.json)
-- [Version source snapshot](https://github.com/janisp123/mental-health-questionnaire/tree/3f53944026e7c45780d2e22172db7a0bd111ae42)
+- [Version source snapshot](https://github.com/janisp123/mental-health-questionnaire/tree/6365349b4817bc33204c2241df79ba92a01b1a5e)
 
 ## Development
 
@@ -81,8 +81,8 @@ python -m pip install -r tools/review-requirements.txt playwright
 python -m playwright install chromium
 python tools/run_checks.py
 python tools/build_questionnaire.py
-python tools/build_review_package.py --output-dir dist/review-0.2.21
-python tools/verify_review_package.py dist/review-0.2.21 --with-zip
+python tools/build_review_package.py --output-dir dist/review-0.2.23
+python tools/verify_review_package.py dist/review-0.2.23 --with-zip
 ```
 
 The normal HTML output is `dist/QUESTIONNAIRE_LV_EN_RU_UK_NOT_RELEASED.html`. Package destinations are never overwritten. CI runs the same checks on PRs to main and on main, then uploads the matching multilanguage package.
