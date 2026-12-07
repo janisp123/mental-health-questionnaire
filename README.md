@@ -10,6 +10,10 @@ This is a hobby project by Janis Paegle, developed with ChatGPT and Codex assist
 
 [![Multilanguage checks](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml/badge.svg?branch=main)](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml)
 
+## Why this hosting
+
+GitHub Pages serves the questionnaire files; no account or application backend is needed. The questionnaire runs in the browser and the offline HTML remains available. The portfolio links to the demo rather than hosting a second copy. [Portfolio hosting choices](https://github.com/janisp123#why-i-host-projects-differently).
+
 ## Download and open
 
 **[Download from Google Drive](https://drive.google.com/drive/folders/1BUlc5W7tRw06JOUE250wCuTe-1ick9xb)**
