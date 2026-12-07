@@ -48,10 +48,10 @@ class BuildDiscovery(unittest.TestCase):
     self.assertNotIn('noindex',page.lower())
     # Keep every landing section compact without removing the essentials.
     for section in re.findall(r'<section\b[^>]*>(.*?)</section>',page,flags=re.S):
-     self.assertLessEqual(len(re.sub(r'<[^>]+>',' ',section).split()),68)
+     self.assertLessEqual(len(re.sub(r'<[^>]+>',' ',section).split()),32)
     self.assertEqual(len(re.findall(r'<section\b',page)),6)
-    private={'en':'not encrypted','lv':'nav šifrēts','ru':'не зашифрован'}
-    urgent={'en':'local emergency services','lv':'neatliekamās palīdzības dienestiem','ru':'местные экстренные службы'}
+    private={'en':'not encrypted','lv':'nav šifrēti','ru':'не зашифрованы'}
+    urgent={'en':'local emergency service','lv':'neatliekamās palīdzības dienestam','ru':'местную экстренную службу'}
     self.assertIn(private[locale],page)
     self.assertIn(urgent[locale],page)
     self.assertIn('<loc>'+url+'</loc>',sitemap)
