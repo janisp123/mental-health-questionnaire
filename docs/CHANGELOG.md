@@ -1,3 +1,7 @@
+### 2026-12-07 · v0.2.21: shorter first screen
+
+Shortened the opening in all four languages, removed the updates list from the UI, and displayed the current app version. Support, instructions, file actions, question bank, clinical report logic, feedback contact and contributor wording remain unchanged. The Drive pair was verified; Pages is checked separately.
+
 ### 2026-12-07 · v0.2.20: project contact
 
 Use the work mailbox for project feedback in all questionnaire languages. The email action still opens a draft for separate project feedback only; questions, answers, reports for clinicians and progress files are unchanged. The Drive copy was replaced and verified; GitHub Pages publication is checked separately.
