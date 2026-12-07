@@ -1,3 +1,7 @@
+### 2026-12-07 · Questionnaire information sections — STARTED
+
+Shorten the landing page and expandable in-app information, retaining the non-diagnostic, support, consent, and private-file safeguards. Branch `fix/short-questionnaire-information` starts from live v0.2.21 delivery `a392b6d4`. No question, answer, report, or feedback processing changes. Next: shorten four app catalogs and three existing landing-page locales, then check the expanded phone layout and release boundaries.
+
 ### 2026-12-07 · v0.2.21: shorter first screen
 
 Shortened the opening in all four languages, removed the updates list from the UI, and displayed the current app version. Support, instructions, file actions, question bank, clinical report logic, feedback contact and contributor wording remain unchanged. The Drive pair was verified; Pages is checked separately.
