@@ -4,8 +4,8 @@
   "strings": {
     "project": "Sagatavošanās vizītei pie psihiskās veselības speciālista",
     "statusNote": "Vairāk nekā 700 jautājumu vairāk nekā 10 sadaļās",
-    "intro": "Laipni lūdzam! Šī bezmaksas anketa var palīdzēt Jums sagatavoties sarunai ar psihiskās veselības speciālistu. Atbildiet tikai uz jautājumiem, uz kuriem vēlaties atbildēt. Jebkuru jautājumu varat izlaist. Anketa nenosaka diagnozi.",
-    "privacy": "Atbildes ir pieejamas atvērtajā anketā. Lai turpinātu vēlāk, saglabājiet progresu failā.",
+    "intro": "Sagatavojieties sarunai ar psihiskās veselības speciālistu. Anketa nenosaka diagnozi. Jebkuru jautājumu var izlaist.",
+    "privacy": "Atbildes netiek nosūtītas automātiski. Saglabājiet progresu failā, lai turpinātu vēlāk.",
     "start": "Sākt",
     "selectIntro": "Atzīmējiet sadaļas, kuras vēlaties aizpildīt. Varat atbildēt tikai uz daļu jautājumu vai jebkuru jautājumu izlaist. Daži papildjautājumi parādās atkarībā no iepriekšējām atbildēm.",
     "selector": "Izvēlieties sadaļas",

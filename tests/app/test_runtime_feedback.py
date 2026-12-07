@@ -16,14 +16,13 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     browser = launch(pw)
     page, errors, network = open_page(browser, html_path)
     ui = page.locator("#questionnaire-data").evaluate("el => JSON.parse(el.textContent).ui")
-    notes = page.locator("#project-updates")
     for locale in LOCALES:
         page.select_option("#language", locale)
-        notes.locator("summary").click()
-        assert notes.locator("ol li").count() == 10
-        assert notes.locator("ol li").all_inner_texts() == ui[locale]["notesBriefHistory"]
-        assert notes.locator("ul, h3").count() == 0
-        assert page.locator('footer details').count() == 6
+        assert page.locator("#project-updates").count() == 0
+        assert page.locator("#app-version").inner_text() == "synthetic-test"
+        assert page.get_by_text(ui[locale]["privacy"], exact=True).is_visible()
+        assert page.locator('[data-act="start"]').is_visible()
+        assert page.locator('footer details').count() == 5
         guide = page.locator('#questionnaire-guide')
         guide.locator('summary').click()
         assert guide.locator('a').count() == 2

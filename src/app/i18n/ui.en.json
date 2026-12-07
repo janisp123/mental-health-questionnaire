@@ -4,8 +4,8 @@
   "strings": {
     "project": "Preparing for a mental health professional appointment",
     "statusNote": "Over 700 questions in more than 10 sections",
-    "intro": "Welcome. This free questionnaire can help you prepare to speak with a mental health professional. Answer only what you want to answer; you can skip any question. It does not provide a diagnosis.",
-    "privacy": "Answers remain available in the open questionnaire. Save progress to a file to continue later.",
+    "intro": "Prepare for a mental health appointment. This questionnaire isn’t a diagnosis. Skip any question.",
+    "privacy": "Answers aren’t sent automatically. Save a progress file to resume later.",
     "start": "Start",
     "selectIntro": "Select the sections you want to complete. You can answer only some questions or skip any of them. Some follow-up questions appear only when relevant.",
     "selector": "Choose sections",
