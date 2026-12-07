@@ -1,4 +1,4 @@
-### 2026-12-07 · v0.2.24 candidate: Account-free browser autosave
+### 2026-12-07 · v0.2.25 candidate: Account-free browser autosave
 
 Save committed answers and resume locally on a dedicated HTTPS origin. Default on with first-screen notice, controls to disable or delete, and manual files retained. Do not enable on a shared origin; other same-origin applications can access browser storage. No network or data collection is added.
 

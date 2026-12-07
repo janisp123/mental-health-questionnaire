@@ -1,12 +1,12 @@
 # Multilanguage mental health questionnaire
 
-**[Open questionnaire in your browser](https://janisp123.github.io/mental-health-questionnaire/questionnaire/)**
+**[Open questionnaire in your browser](https://questionnaire.paegle.dev/questionnaire/)**
 
 A free, multilanguage questionnaire for adults preparing for a mental-health appointment, with **over 700 questions in more than 10 sections**. It helps you organize what you want to discuss with a healthcare professional. **It is not a diagnostic or validated screening tool.** It does not calculate a screening score.
 
 This is a hobby project by Janis Paegle, developed with ChatGPT and Codex assistance while exploring what AI can help build. It is available to try, with its review limitations described below.
 
-**Current version: v0.2.21.** The browser version and offline download use the same questionnaire. Save a progress file manually before closing or reloading if you want to continue later.
+**Current version: v0.2.23.** The browser version and offline download use the same questionnaire. Save a progress file manually before closing or reloading if you want to continue later.
 
 [![Multilanguage checks](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml/badge.svg?branch=main)](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml)
 
@@ -36,7 +36,7 @@ The questionnaire runs offline and sends no answers. Clinician reports and proje
 
 Clinician reports use a draft review order, which is not a clinical risk score. See the [change history](docs/CHANGELOG.md) for individual updates and [release policy](docs/RELEASE_POLICY.md) for verification limits.
 
-Landing page languages: [English](https://janisp123.github.io/mental-health-questionnaire/) · [Latviešu](https://janisp123.github.io/mental-health-questionnaire/lv/) · [Русский](https://janisp123.github.io/mental-health-questionnaire/ru/).
+Landing page languages: [English](https://questionnaire.paegle.dev/) · [Latviešu](https://questionnaire.paegle.dev/lv/) · [Русский](https://questionnaire.paegle.dev/ru/).
 
 ## Questions about depression before an appointment
 
@@ -44,7 +44,7 @@ If you are looking for a free offline questionnaire to help describe low mood be
 
 It is an appointment-preparation aid, **not a validated depression screening test**. It does not diagnose depression, calculate a depression score or rule out a condition. Its diagnostic accuracy has not been established. You can seek professional help without completing it.
 
-**[Read the public questionnaire overview](https://janisp123.github.io/mental-health-questionnaire/)** for depression-related appointment questions, download instructions and privacy details. [Publication/indexing instructions](docs/discovery-preview/LAUNCH.md) record the hosting and search-verification limits.
+**[Read the public questionnaire overview](https://questionnaire.paegle.dev/)** for depression-related appointment questions, download instructions and privacy details. [Publication/indexing instructions](docs/discovery-preview/LAUNCH.md) record the hosting and search-verification limits.
 
 ## Technical overview
 
@@ -70,7 +70,7 @@ Another experiment: [Language Learning App](https://github.com/janisp123/languag
 
 - [Browse the application source](src/app/)
 - [Current package files, source revision and checksums](MH_Public_version/manifest.json)
-- [Version source snapshot](https://github.com/janisp123/mental-health-questionnaire/tree/3f53944026e7c45780d2e22172db7a0bd111ae42)
+- [Version source snapshot](https://github.com/janisp123/mental-health-questionnaire/tree/6365349b4817bc33204c2241df79ba92a01b1a5e)
 
 ## Development
 
@@ -81,8 +81,8 @@ python -m pip install -r tools/review-requirements.txt playwright
 python -m playwright install chromium
 python tools/run_checks.py
 python tools/build_questionnaire.py
-python tools/build_review_package.py --output-dir dist/review-0.2.21
-python tools/verify_review_package.py dist/review-0.2.21 --with-zip
+python tools/build_review_package.py --output-dir dist/review-0.2.23
+python tools/verify_review_package.py dist/review-0.2.23 --with-zip
 ```
 
 The normal HTML output is `dist/QUESTIONNAIRE_LV_EN_RU_UK_NOT_RELEASED.html`. Package destinations are never overwritten. CI runs the same checks on PRs to main and on main, then uploads the matching multilanguage package.

@@ -6,7 +6,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'full_bank'))
 from browser_helpers import act,backup,launch,open_page,restore
 from runtime_fixture import write_fixture,LOCALES
 
-URL='https://janisp123.github.io/mental-health-questionnaire/'
+URL='https://questionnaire.paegle.dev/'
 with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  path=Path(tmp)/'sharing.html';write_fixture(path);browser=launch(pw)
  for locale in LOCALES:

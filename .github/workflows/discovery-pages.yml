@@ -35,7 +35,7 @@ jobs:
           enablement: false
       - name: Stage landing pages and the verified questionnaire
         env:
-          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+          PAGES_BASE_URL: https://questionnaire.paegle.dev/
         run: python tools/build_discovery.py --base-url "$PAGES_BASE_URL" --output dist/discovery-site --require-verified-distribution
       - uses: actions/upload-pages-artifact@v3
         with:
