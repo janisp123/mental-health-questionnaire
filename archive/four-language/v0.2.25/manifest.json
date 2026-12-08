@@ -1,0 +1,35 @@
+{
+  "schema": "questionnaire-review-package-v1",
+  "version": "0.2.25-review+full-bank",
+  "source_commit": "d210e51560ac5a6db98fcfb79c220fedaa1a2cfe",
+  "source_tree": "d19e2d7058bc01a0823a71211a269848467f08de",
+  "source_dirty": false,
+  "build_epoch": 1794787200,
+  "pdf_timestamp_mode": "reportlab-invariant",
+  "languages": [
+    "lv",
+    "en",
+    "ru",
+    "uk"
+  ],
+  "question_count": 718,
+  "guide_source": "docs/review/GUIDE_LV_EN_RU_UK.md",
+  "files": [
+    {
+      "name": "Mental_Health_Questionnaire_v0.2.25.html",
+      "bytes": 1630628,
+      "sha256": "e2ecf1f72bee3bbe0e170250a58f447c01b108dce249830fd148a9b391410a4e"
+    },
+    {
+      "name": "Mental_Health_Questionnaire_Guide_v0.2.25.pdf",
+      "bytes": 50225,
+      "sha256": "bd61c8e96638553fb02119047e8d973f373c86f37d624dbca0309af59693f354"
+    }
+  ],
+  "zip": {
+    "name": "Mental_Health_Questionnaire_Package_v0.2.25.zip",
+    "bytes": 341316,
+    "sha256": "8194948dfdc3ab7765987557e2742df74dbefe8d7dd6f29f3489442e9cac022d"
+  },
+  "status": "TECHNICAL_REVIEW_NOT_CLINICALLY_VALIDATED"
+}

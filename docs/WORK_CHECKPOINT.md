@@ -2,7 +2,7 @@
 
 ## Current state (replace, do not append)
 
-- Current delivery: v0.2.25 technical review candidate; source [#95](https://github.com/janisp123/mental-health-questionnaire/pull/95), exact tested merge tree. Browser autosave is limited to the dedicated HTTPS origin. [Drive readback](review/checks/2026-12-07-browser-autosave-drive-sync.json). Verify GitHub Pages independently.
+- Current delivery: v0.2.26 technical review candidate; [favicon source #99](https://github.com/janisp123/mental-health-questionnaire/pull/99) and [version #100](https://github.com/janisp123/mental-health-questionnaire/pull/100). Only the tab icon and build version changed. [Drive readback](review/checks/2026-12-08-favicon-drive-sync.json). Verify GitHub Pages independently.
 
 - MEMORY-001 documentation verification: [PR #84](https://github.com/janisp123/mental-health-questionnaire/pull/84) merged at `1ff87e8d26d97c9915eaef536577ca329e654b74`; remote main readback verified. Existing clinical/privacy gates unchanged.
 

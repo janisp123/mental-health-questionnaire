@@ -1,3 +1,7 @@
+### 2026-12-08 · v0.2.26: Browser-tab icon
+
+Add an embedded light/dark-aware icon. Questions, guide content, and autosave are unchanged.
+
 ### 2026-12-07 · v0.2.25: Account-free browser autosave
 
 Save committed answers and resume locally on a dedicated HTTPS origin. Default on with first-screen notice, controls to disable or delete, and manual files retained. Do not enable on a shared origin; other same-origin applications can access browser storage. No network or data collection is added.
