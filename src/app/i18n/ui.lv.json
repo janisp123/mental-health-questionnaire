@@ -13,6 +13,12 @@
     "next": "Saglabāt un tālāk",
     "multiHint": "Varat izvēlēties vairākas atbildes.",
     "multiMaxHint": "Varat izvēlēties ne vairāk kā {count} atbildes.",
+    "frequencyEstimate": "Padomājiet par ierasto ritmu. Pietiek ar aptuvenu atbildi; dienas nav jāskaita.",
+    "frequencyOriginalRanges": "Precīzi diapazoni (nav obligāti)",
+    "frequency28": ["Nevienā dienā", "Reti · dažas dienas visā periodā", "Dažreiz · apmēram vienu vai divas dienas parastā nedēļā", "Bieži · aptuveni pusē dienu", "Lielākajā daļā dienu"],
+    "frequency14": ["Nevienā dienā", "Reti · dažas dienas divu nedēļu laikā", "Dažreiz · līdz aptuveni pusei dienu", "Bieži · vairāk nekā pusē dienu", "Gandrīz katru dienu"],
+    "frequency7": ["Nevienā dienā", "Vienā vai divās dienās", "Aptuveni pusē dienu", "Lielākajā daļā dienu", "Katru dienu"],
+    "frequencyWeek": ["Nevienā dienā šajā periodā", "Retāk nekā reizi nedēļā", "Vienu vai divas dienas nedēļā", "Aptuveni pusē nedēļas dienu", "Lielākajā daļā nedēļas dienu"],
     "skipQuestion": "Izlaist",
     "prev": "Atpakaļ",
     "skipSection": "Izlaist atlikušos sadaļas jautājumus",
@@ -103,6 +109,7 @@
     "guideBody": "Izlaidiet jebkuru jautājumu vai atzīmējiet neskaidru formulējumu.\nTekstam vai vairākām atbildēm spiediet “Saglabāt un tālāk”.\nPirms aizvēršanas saglabājiet failu. Atveriet to, lai turpinātu.\nIzveidojiet PDF sadaļā “Rezultāti”.\nBez interneta: atveriet lejupielādēto HTML pārlūkā.",
     "notesTitle": "Pēdējās 10 izmaiņas",
     "notesHistory": [
+      "09.12.2026 — Skaidrākas biežuma atbildes; precīzie diapazoni saglabāti.",
       "07.12.2026 — Anketas vietnē atbildes saglabājas automātiski.",
       "07.12.2026 — Saīsināti norādījumi, privātuma un atbalsta teksts",
       "16.11.2026 — Precizēti anketas atvēršanas norādījumi un saīsināts izmaiņu saraksts. No anketas noņemti turpmākie plāni.",
@@ -111,8 +118,7 @@
       "2026. gada 16. novembris · Pievienots izvēles jautājums par to, kā pienākumi un cilvēki, kuri ir no Jums atkarīgi, varētu ietekmēt domas par savas dzīves izbeigšanu.",
       "2026. gada 16. novembris · Varat sagatavot e-pastu vai nokopēt atsauksmi par vienu jautājumu, neiekļaujot medicīniskās atbildes, vai saglabāt atsauksmi nosūtīšanai vēlāk. Pievienoti jautājumi par ikdienas kustību koordināciju, runas skaidrību un retu stostīšanos.",
       "15.11.2026 15:45 Riga — Precizēti norādījumi zāļu informācijas ievadīšanai. Pievienoti piemēri pašsajūtas pārmaiņu aprakstīšanai un norāde uz atsevišķajiem drošības jautājumiem.",
-      "15.11.2026 14:35 Riga — Pārskatā saistītās atbildes tiek saglabātas kopā un sakārtotas pēc pārskatīšanas prioritātes. Atbilžu teksts un saglabātais progress nav mainīts.",
-      "15.11.2026 08:56 Riga — Pārskatā tagad var sākt jaunu anketu un kopīgot publisku uzaicinājumu. Tajā ir tikai sniegtās atbildes un īss skaidrojums par izlaisto. Ieguldījuma sadaļa ir redzama arī pirms vārdu pievienošanas."
+      "15.11.2026 14:35 Riga — Pārskatā saistītās atbildes tiek saglabātas kopā un sakārtotas pēc pārskatīšanas prioritātes. Atbilžu teksts un saglabātais progress nav mainīts."
     ],
     "coverageNote": "Skaitā iekļauti piemērojamie izvēlēto sadaļu jautājumi un agrākās atbildes vai izlaidumi. Paslēptās atbildes paliek failā, bet netiek skaitītas.",
     "autoHint": "Izvēlieties vienu atbildi, lai saglabātu to atvērtajā anketā un turpinātu.",
@@ -174,6 +180,7 @@
     "feedbackNowPrivacy": "Melnrakstā ir tikai šis jautājums un Jūsu atsauksme, nevis atbildes. Nosūtot vēstuli, būs redzama Jūsu e-pasta adrese. Pirms nosūtīšanas pārskatiet tekstu.",
     "feedbackDraftReady": "Melnraksts sagatavots, bet nav nosūtīts. Ja e-pasta lietotne neatveras, nokopējiet atsauksmi.",
     "notesBriefHistory": [
+      "09.12.2026 — Skaidrākas biežuma atbildes; precīzie diapazoni saglabāti.",
       "07.12.2026 — Anketas vietnē atbildes saglabājas automātiski.",
       "07.12.2026 — Saīsināti norādījumi, privātuma un atbalsta teksts",
       "16.11.2026 — Precizēti norādījumi un izmaiņu saraksts",
@@ -182,7 +189,6 @@
       "16.11.2026 — Papildināti jautājumi",
       "16.11.2026 — Papildināti jautājumi un atsauksmju iespējas",
       "15.11.2026 — Precizēti norādījumi",
-      "15.11.2026 — Uzlaboti pārskati",
       "15.11.2026 — Uzlaboti pārskati"
     ],
     "guideOnline": "Atvērt anketu",
