@@ -18,3 +18,7 @@ The four-language renderer test walks all 718 questions per locale. The source b
 - **Before public use:** Check the new wording with readers in each language, including irregular patterns and the boundary between the two middle anchors. If a reader interprets a display label differently from the original interval, revise or withdraw the label, not the underlying response code. Source review and software tests do not establish clinical reliability.
 
 The renderer uses an allowlist and checks the expected English recall window and bins, translated numbers, field type and locale strings. Reports and saved files still use the original answers. The test verifies all render paths and fails if a changed item loses its original range or its answer code.
+
+## Follow-up: month and scale anchors
+
+Use full sentences beside the existing short category name. For compatible 28-day scales the rendered time line reads “Over the past month (the last 28 days).” Twelve reviewed interference questions have separate effect descriptions, not frequency units. No threshold, item, report or storage rule was added; non-applicability, uncertainty and refusal are not scored as absence. The original frequency intervals remain available. Other intensity and unanchored frequency items need item-specific review.
