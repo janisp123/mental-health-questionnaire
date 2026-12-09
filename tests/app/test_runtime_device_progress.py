@@ -66,6 +66,11 @@ with sync_playwright() as pw:
     act(page,"confirm")
     choose(page,"A")
     assert page.evaluate("(key)=>localStorage.getItem(key)",progress) is None
+    page.locator('[data-act="skip"]').click()
+    assert page.locator('[data-act="continueSection"]').is_visible()
+    assert not page.locator('[data-act="saveAndContinue"]').count()
+    assert page.get_by_text("Answers aren’t saved in this browser.", exact=True).is_visible()
+    assert page.evaluate("(key)=>localStorage.getItem(key)", progress) is None
     other=visit(shared)
     assert not other.locator(".device-progress").count()
     act(other,"start")

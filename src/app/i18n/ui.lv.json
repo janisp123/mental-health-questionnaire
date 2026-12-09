@@ -45,6 +45,7 @@
     "hidden": "Nosacīti paslēpts",
     "backupSaved": "Progresa fails ir lejupielādēts. Saglabājiet to, lai vēlāk varētu turpināt.",
     "sectionCompleteTitle": "Sadaļa pabeigta",
+    "sectionBrowserSaved": "Progress ir saglabāts šajā pārlūkā.",
     "sectionCompleteBody": "Pirms turpināšanas ieteicams saglabāt progresu failā.",
     "saveAndContinue": "Saglabāt un turpināt",
     "continueWithoutSaving": "Turpināt nesaglabājot",
@@ -100,9 +101,11 @@
     "dismissSupport": "Aizvērt ziņu",
     "tools": "Faila un anketas darbības",
     "guideTitle": "Kā lietot anketu",
+    "guideBrowserSave": "Ja automātiskā saglabāšana ir ieslēgta, turpiniet šajā pašā pārlūkā. Rezerves fails nav obligāts.",
     "guideBody": "Izlaidiet jebkuru jautājumu vai atzīmējiet neskaidru formulējumu.\nTekstam vai vairākām atbildēm spiediet “Saglabāt un tālāk”.\nPirms aizvēršanas saglabājiet failu. Atveriet to, lai turpinātu.\nIzveidojiet PDF sadaļā “Rezultāti”.\nBez interneta: atveriet lejupielādēto HTML pārlūkā.",
     "notesTitle": "Pēdējās 10 izmaiņas",
     "notesHistory": [
+      "09.12.2026 — Vietnē pēc sadaļas vairs nav jāizvēlas, vai saglabāt progresu failā.",
       "07.12.2026 — Anketas vietnē atbildes saglabājas automātiski.",
       "07.12.2026 — Saīsināti norādījumi, privātuma un atbalsta teksts",
       "16.11.2026 — Precizēti anketas atvēršanas norādījumi un saīsināts izmaiņu saraksts. No anketas noņemti turpmākie plāni.",
@@ -111,8 +114,7 @@
       "2026. gada 16. novembris · Pievienots izvēles jautājums par to, kā pienākumi un cilvēki, kuri ir no Jums atkarīgi, varētu ietekmēt domas par savas dzīves izbeigšanu.",
       "2026. gada 16. novembris · Varat sagatavot e-pastu vai nokopēt atsauksmi par vienu jautājumu, neiekļaujot medicīniskās atbildes, vai saglabāt atsauksmi nosūtīšanai vēlāk. Pievienoti jautājumi par ikdienas kustību koordināciju, runas skaidrību un retu stostīšanos.",
       "15.11.2026 15:45 Riga — Precizēti norādījumi zāļu informācijas ievadīšanai. Pievienoti piemēri pašsajūtas pārmaiņu aprakstīšanai un norāde uz atsevišķajiem drošības jautājumiem.",
-      "15.11.2026 14:35 Riga — Pārskatā saistītās atbildes tiek saglabātas kopā un sakārtotas pēc pārskatīšanas prioritātes. Atbilžu teksts un saglabātais progress nav mainīts.",
-      "15.11.2026 08:56 Riga — Pārskatā tagad var sākt jaunu anketu un kopīgot publisku uzaicinājumu. Tajā ir tikai sniegtās atbildes un īss skaidrojums par izlaisto. Ieguldījuma sadaļa ir redzama arī pirms vārdu pievienošanas."
+      "15.11.2026 14:35 Riga — Pārskatā saistītās atbildes tiek saglabātas kopā un sakārtotas pēc pārskatīšanas prioritātes. Atbilžu teksts un saglabātais progress nav mainīts."
     ],
     "coverageNote": "Skaitā iekļauti piemērojamie izvēlēto sadaļu jautājumi un agrākās atbildes vai izlaidumi. Paslēptās atbildes paliek failā, bet netiek skaitītas.",
     "autoHint": "Izvēlieties vienu atbildi, lai saglabātu to atvērtajā anketā un turpinātu.",
@@ -138,6 +140,7 @@
     "legalBody": "Bez konta un analītikas. Atbildes paliek pārlūkā.\n\nSaglabātais fails nav šifrēts. Nepublicējiet to.\n\nAnketa nav klīniski validēta. Atsauksmēs neiekļaujiet personas datus.",
     "chooseAllAndContinue": "Atlasīt visas sadaļas un turpināt",
     "continueSelected": "Turpināt ar atlasītajām sadaļām",
+    "backupOptional": "Rezerves fails nav obligāts un netiek šifrēts.",
     "backupWarning": "Pirms aizvēršanas vai pārlādes saglabājiet progresu failā. Tas nav šifrēts.",
     "sectionProgress": "Līdz {total} jautājumiem · atbildēti: {completed} · izlaisti: {skipped}",
     "noSectionsSelected": "Atzīmējiet vismaz vienu sadaļu vai izvēlieties visas sadaļas.",
@@ -174,6 +177,7 @@
     "feedbackNowPrivacy": "Melnrakstā ir tikai šis jautājums un Jūsu atsauksme, nevis atbildes. Nosūtot vēstuli, būs redzama Jūsu e-pasta adrese. Pirms nosūtīšanas pārskatiet tekstu.",
     "feedbackDraftReady": "Melnraksts sagatavots, bet nav nosūtīts. Ja e-pasta lietotne neatveras, nokopējiet atsauksmi.",
     "notesBriefHistory": [
+      "09.12.2026 — Vietnē pēc sadaļām vairs neprasa saglabāt failu",
       "07.12.2026 — Anketas vietnē atbildes saglabājas automātiski.",
       "07.12.2026 — Saīsināti norādījumi, privātuma un atbalsta teksts",
       "16.11.2026 — Precizēti norādījumi un izmaiņu saraksts",
@@ -182,7 +186,6 @@
       "16.11.2026 — Papildināti jautājumi",
       "16.11.2026 — Papildināti jautājumi un atsauksmju iespējas",
       "15.11.2026 — Precizēti norādījumi",
-      "15.11.2026 — Uzlaboti pārskati",
       "15.11.2026 — Uzlaboti pārskati"
     ],
     "guideOnline": "Atvērt anketu",

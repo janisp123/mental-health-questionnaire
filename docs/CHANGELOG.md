@@ -1,3 +1,7 @@
+### 2026-12-09 · v0.2.27: Clear website section endings
+
+Source candidate: show one Continue action at hosted section endings, with accurate browser-save status. Keep manual backups in the tools and preserve the downloaded app’s file workflow. No question, recovery format, reporting, or network changes.
+
 ### 2026-12-08 · v0.2.26: Browser-tab icon
 
 Add an embedded light/dark-aware icon. Questions, guide content, and autosave are unchanged.

@@ -117,13 +117,18 @@ function navigation(){
  return state.screen==="question"?'<nav class="question-nav" aria-label="'+label("progress")+'">'+btn("previous","prev")+btn("skip","skipQuestion")+btn("support","supportMenu")+'</nav>':"";
 }
 function toolbar(){
- return '<nav class="toolbar" aria-label="'+label("tools")+'">'+btn("backup","saveBackup")+'<small class="backup-note">'+label("backupWarning")+'</small><label class="file-label">'+label("restoreBackup")+'<input id="restore" type="file" accept=".json,application/json" aria-label="'+label("restoreBackup")+'"></label>'+btn("results","results")+btn("sections","editSections")+'</nav>';
+ return '<nav class="toolbar" aria-label="'+label("tools")+'">'+btn("backup","saveBackup")+'<small class="backup-note">'+label(isolatedHost?"backupOptional":"backupWarning")+'</small><label class="file-label">'+label("restoreBackup")+'<input id="restore" type="file" accept=".json,application/json" aria-label="'+label("restoreBackup")+'"></label>'+btn("results","results")+btn("sections","editSections")+'</nav>';
+}
+function guideSteps(){
+ const steps=ui().guideBody.split("\n");
+ if(isolatedHost)steps[2]=ui().guideBrowserSave;
+ return steps;
 }
 function footer(){
  const version = String(data.version);
  const number = version.match(/^\d+\.\d+\.\d+/)?.[0];
  const buildLabel = number ? "v"+number : version;
- return '<footer><details><summary>'+label("tools")+'</summary>'+toolbar()+(state.screen==="start"?"":deviceControls())+'</details><details id="support-details"><summary>'+label("supportMenu")+'</summary><p>'+label("supportSummary")+'</p>'+'</details><details id="questionnaire-guide"><summary>'+label("guideTitle")+'</summary><ol>'+ui().guideBody.split("\n").map(step=>'<li>'+esc(step)+'</li>').join("")+'</ol><p><a href="https://questionnaire.paegle.dev/questionnaire/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+label("guideOnline")+'</a> · <a href="https://drive.google.com/drive/folders/1BUlc5W7tRw06JOUE250wCuTe-1ick9xb" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+label("guideDownload")+'</a></p></details><details id="project-information"><summary>'+label("legal")+'</summary>'+ui().legalBody.split("\n\n").map(text=>'<p>'+esc(text)+'</p>').join("")+'</details><details id="project-contributions"><summary>'+label("contributionsTitle")+'</summary><p>'+label("projectContributors")+'</p><p>'+label("contributionsInvitation")+'</p></details><p class="muted">'+(state.screen==="start"?"":label("statusNote")+' · '+label("footer")+' · ')+'<span class="creator-credit" lang="en">made by Janis Paegle <a data-project-source href="https://github.com/janisp123/mental-health-questionnaire" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="'+label("projectSource")+'" lang="'+esc(state.lang)+'">GitHub</a> 2026</span> · <span id="app-version" title="'+esc(version)+'">'+esc(buildLabel)+'</span>'+(state.screen==="start"?"":' · '+label("freeUse"))+'</p></footer>';
+ return '<footer><details><summary>'+label("tools")+'</summary>'+toolbar()+(state.screen==="start"?"":deviceControls())+'</details><details id="support-details"><summary>'+label("supportMenu")+'</summary><p>'+label("supportSummary")+'</p>'+'</details><details id="questionnaire-guide"><summary>'+label("guideTitle")+'</summary><ol>'+guideSteps().map(step=>'<li>'+esc(step)+'</li>').join("")+'</ol><p><a href="https://questionnaire.paegle.dev/questionnaire/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+label("guideOnline")+'</a> · <a href="https://drive.google.com/drive/folders/1BUlc5W7tRw06JOUE250wCuTe-1ick9xb" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+label("guideDownload")+'</a></p></details><details id="project-information"><summary>'+label("legal")+'</summary>'+ui().legalBody.split("\n\n").map(text=>'<p>'+esc(text)+'</p>').join("")+'</details><details id="project-contributions"><summary>'+label("contributionsTitle")+'</summary><p>'+label("projectContributors")+'</p><p>'+label("contributionsInvitation")+'</p></details><p class="muted">'+(state.screen==="start"?"":label("statusNote")+' · '+label("footer")+' · ')+'<span class="creator-credit" lang="en">made by Janis Paegle <a data-project-source href="https://github.com/janisp123/mental-health-questionnaire" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="'+label("projectSource")+'" lang="'+esc(state.lang)+'">GitHub</a> 2026</span> · <span id="app-version" title="'+esc(version)+'">'+esc(buildLabel)+'</span>'+(state.screen==="start"?"":' · '+label("freeUse"))+'</p></footer>';
 }
 function renderStart(){
  return window.QuestionnaireScreens.start({label,btn,deviceControls:deviceControls(),canContinue:deviceEnabled&&Boolean(deviceRaw)&&!deviceNotice});
@@ -204,6 +209,11 @@ function renderReport(){
   sharing:state.shareOpen?window.QuestionnaireScreens.sharing({text:window.QuestionnaireSharing.copyText(ui()),canShare:typeof navigator.share==="function",label,btn,escape:esc}):""});
 }
 function renderSectionComplete(){
+ if(isolatedHost){
+  const progress=deviceEnabled&&!deviceNotice&&deviceRaw?'<p>'+label("sectionBrowserSaved")+'</p>':
+    !deviceNotice?'<p>'+label("deviceOff")+'</p>':"";
+  return '<section class="card"><h2>'+label("sectionCompleteTitle")+'</h2>'+progress+btn("continueSection","deviceContinue","primary")+'</section>';
+ }
  return '<section class="card"><h2>'+label("sectionCompleteTitle")+'</h2><p>'+label("sectionCompleteBody")+'</p>'+btn("saveAndContinue","saveAndContinue","primary")+btn("continueWithoutSaving","continueWithoutSaving")+'</section>';
 }
 function render(){
@@ -408,7 +418,7 @@ function action(key){
  if(key==="cancel"){state.screen=state.currentId?"question":"start";render();return;}
  if(key==="save"){save();return;}
  if(key==="saveAndContinue"){continueAfterSection(true);return;}
- if(key==="continueWithoutSaving"){continueAfterSection(false);return;}
+ if(key==="continueWithoutSaving"||key==="continueSection"){continueAfterSection(false);return;}
  if(key==="feedback"){state.feedbackOpen=!state.feedbackOpen;state.notice="";render();return;}
  if((key==="emailQuestionFeedback"||key==="copyQuestionFeedback")&&state.screen==="question"&&state.feedbackOpen){
   const delivery=questionFeedbackDelivery();
