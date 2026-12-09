@@ -15,10 +15,12 @@
     "multiMaxHint": "Varat izvēlēties ne vairāk kā {count} atbildes.",
     "frequencyEstimate": "Padomājiet par ierasto ritmu. Pietiek ar aptuvenu atbildi; dienas nav jāskaita.",
     "frequencyOriginalRanges": "Precīzi diapazoni (nav obligāti)",
-    "frequency28": ["Nevienā dienā", "Reti · dažas dienas visā periodā", "Dažreiz · apmēram vienu vai divas dienas parastā nedēļā", "Bieži · aptuveni pusē dienu", "Lielākajā daļā dienu"],
-    "frequency14": ["Nevienā dienā", "Reti · dažas dienas divu nedēļu laikā", "Dažreiz · līdz aptuveni pusei dienu", "Bieži · vairāk nekā pusē dienu", "Gandrīz katru dienu"],
-    "frequency7": ["Nevienā dienā", "Vienā vai divās dienās", "Aptuveni pusē dienu", "Lielākajā daļā dienu", "Katru dienu"],
-    "frequencyWeek": ["Nevienā dienā šajā periodā", "Retāk nekā reizi nedēļā", "Vienu vai divas dienas nedēļā", "Aptuveni pusē nedēļas dienu", "Lielākajā daļā nedēļas dienu"],
+    "recallMonth28": "Pēdējā mēneša laikā (pēdējās 28 dienās).",
+    "impactExamples": ["Tas man neko neapgrūtināja.", "Tas bija nedaudz grūtāk, bet tiku galā kā parasti.", "Tas bija jūtami grūtāk, bet vēl tiku galā.", "Ar to bija grūti tikt galā.", "Ar to bija ļoti grūti tikt galā."],
+    "frequency28": ["Nekad. Šajā laikā tas nenotika.", "Reti. Pēdējā mēneša laikā tas notika dažās dienās.", "Dažreiz. Tas notika aptuveni vienā vai divās dienās nedēļā.", "Bieži. Tas notika aptuveni trīs līdz piecās dienās nedēļā.", "Lielākajā daļā dienu. Tas notika lielākajā daļā dienu vai katru dienu."],
+    "frequency14": ["Nekad. Šajās divās nedēļās tas nenotika.", "Reti. Šajās divās nedēļās tas notika dažās dienās.", "Dažreiz. Tas notika aptuveni trešdaļā līdz pusē dienu.", "Bieži. Tas notika vairāk nekā pusē dienu.", "Gandrīz katru dienu. Tas notika gandrīz visās dienās vai visās dienās."],
+    "frequency7": ["Nekad. Šajā nedēļā tas nenotika.", "Reti. Tas notika vienā vai divās dienās.", "Dažreiz. Tas notika aptuveni pusē dienu.", "Bieži. Tas notika lielākajā daļā dienu, bet ne katru dienu.", "Katru dienu. Tas notika visās šīs nedēļas dienās."],
+    "frequencyWeek": ["Nekad. Šajos trīs mēnešos tas nenotika.", "Reti. Tas notika retāk nekā vienu dienu nedēļā.", "Dažreiz. Parastā nedēļā tas notika vienā vai divās dienās.", "Bieži. Parastā nedēļā tas notika trīs vai četrās dienās.", "Lielākajā daļā dienu. Parastā nedēļā tas notika piecās līdz septiņās dienās."],
     "skipQuestion": "Izlaist",
     "prev": "Atpakaļ",
     "skipSection": "Izlaist atlikušos sadaļas jautājumus",
@@ -109,6 +111,7 @@
     "guideBody": "Izlaidiet jebkuru jautājumu vai atzīmējiet neskaidru formulējumu.\nTekstam vai vairākām atbildēm spiediet “Saglabāt un tālāk”.\nPirms aizvēršanas saglabājiet failu. Atveriet to, lai turpinātu.\nIzveidojiet PDF sadaļā “Rezultāti”.\nBez interneta: atveriet lejupielādēto HTML pārlūkā.",
     "notesTitle": "Pēdējās 10 izmaiņas",
     "notesHistory": [
+      "09.12.2026 — Skaidrāki laika periodi un pilni skaidrojumi atbilžu izvēlēs.",
       "09.12.2026 — Skaidrākas biežuma atbildes; precīzie diapazoni saglabāti.",
       "07.12.2026 — Anketas vietnē atbildes saglabājas automātiski.",
       "07.12.2026 — Saīsināti norādījumi, privātuma un atbalsta teksts",
@@ -117,8 +120,7 @@
       "2026. gada 16. novembris · Pievienots izvēles jautājums par rīcību, zinot, ka tā var izraisīt Jūsu nāvi, ar atsevišķām atbildēm par izjūtām tajā brīdī un jautājumu par notikuma laiku.",
       "2026. gada 16. novembris · Pievienots izvēles jautājums par to, kā pienākumi un cilvēki, kuri ir no Jums atkarīgi, varētu ietekmēt domas par savas dzīves izbeigšanu.",
       "2026. gada 16. novembris · Varat sagatavot e-pastu vai nokopēt atsauksmi par vienu jautājumu, neiekļaujot medicīniskās atbildes, vai saglabāt atsauksmi nosūtīšanai vēlāk. Pievienoti jautājumi par ikdienas kustību koordināciju, runas skaidrību un retu stostīšanos.",
-      "15.11.2026 15:45 Riga — Precizēti norādījumi zāļu informācijas ievadīšanai. Pievienoti piemēri pašsajūtas pārmaiņu aprakstīšanai un norāde uz atsevišķajiem drošības jautājumiem.",
-      "15.11.2026 14:35 Riga — Pārskatā saistītās atbildes tiek saglabātas kopā un sakārtotas pēc pārskatīšanas prioritātes. Atbilžu teksts un saglabātais progress nav mainīts."
+      "15.11.2026 15:45 Riga — Precizēti norādījumi zāļu informācijas ievadīšanai. Pievienoti piemēri pašsajūtas pārmaiņu aprakstīšanai un norāde uz atsevišķajiem drošības jautājumiem."
     ],
     "coverageNote": "Skaitā iekļauti piemērojamie izvēlēto sadaļu jautājumi un agrākās atbildes vai izlaidumi. Paslēptās atbildes paliek failā, bet netiek skaitītas.",
     "autoHint": "Izvēlieties vienu atbildi, lai saglabātu to atvērtajā anketā un turpinātu.",
@@ -180,6 +182,7 @@
     "feedbackNowPrivacy": "Melnrakstā ir tikai šis jautājums un Jūsu atsauksme, nevis atbildes. Nosūtot vēstuli, būs redzama Jūsu e-pasta adrese. Pirms nosūtīšanas pārskatiet tekstu.",
     "feedbackDraftReady": "Melnraksts sagatavots, bet nav nosūtīts. Ja e-pasta lietotne neatveras, nokopējiet atsauksmi.",
     "notesBriefHistory": [
+      "09.12.2026 — Skaidrāki laika periodi un pilni skaidrojumi atbilžu izvēlēs.",
       "09.12.2026 — Skaidrākas biežuma atbildes; precīzie diapazoni saglabāti.",
       "07.12.2026 — Anketas vietnē atbildes saglabājas automātiski.",
       "07.12.2026 — Saīsināti norādījumi, privātuma un atbalsta teksts",
@@ -188,8 +191,7 @@
       "16.11.2026 — Papildināti jautājumi",
       "16.11.2026 — Papildināti jautājumi",
       "16.11.2026 — Papildināti jautājumi un atsauksmju iespējas",
-      "15.11.2026 — Precizēti norādījumi",
-      "15.11.2026 — Uzlaboti pārskati"
+      "15.11.2026 — Precizēti norādījumi"
     ],
     "guideOnline": "Atvērt anketu",
     "guideDownload": "Lejupielādēt lietošanai bez interneta"

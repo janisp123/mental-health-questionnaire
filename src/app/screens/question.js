@@ -25,12 +25,26 @@ function frequencyAids(q,t,ui){
  }))return null;
  return {family:family.id,codes,labels};
 }
+const impactItems=new Set(["M23_01","M23_02","M23_03","M23_04","M23_05","M16_12","M11_14","M12_12","M46_06","M22_12","M21_12","M18_12"]);
+const impactCodes=["A","B","C","D","E"];
+const impactOriginal=["not at all","a little","moderately","severely","very severely"];
+const month28Windows=new Set(["the past 28 days","pēdējās 28 dienas","pēdējās 28 dienās","последние 28 дней","за последние 28 дней","за останні 28 днів"]);
+function impactAids(q,t,ui){
+ if(!impactItems.has(q.id)||q.type!=="choice"||q.multi||q.safetyRequired||q.translations.en?.time!=="The past 28 days."||!month28Windows.has(normalized(t.time)))return null;
+ const examples=ui.impactExamples;
+ if(!Array.isArray(examples)||examples.length!==impactCodes.length||!impactCodes.every((code,i)=>
+   q.choiceCodes[i]===code && normalized(q.translations.en?.choices?.[code])===impactOriginal[i] &&
+   typeof t.choices?.[code]==="string" && t.choices[code].trim() && typeof examples[i]==="string" && examples[i].trim()
+ ))return null;
+ return {codes:impactCodes,labels:impactCodes.map((code,i)=>t.choices[code].trim().replace(/\.$/,"")+". "+examples[i])};
+}
 screens.question = function ({q,state,ui,queue,group,escape,label,btn,renderFeedback,renderMedicine}) {
  const t=q.translations[state.lang],idx=queue.findIndex(x=>x.id===q.id);
- const scale=frequencyAids(q,t,ui);
+ const scale=frequencyAids(q,t,ui),impact=impactAids(q,t,ui),answerAid=scale??impact;
  const scaleHint=scale?'<p class="muted" data-frequency-estimate="'+scale.family+'">'+escape(ui.frequencyEstimate)+'</p>':"";
- const exactRanges=scale?'<details class="frequency-ranges"><summary>'+escape(ui.frequencyOriginalRanges)+'</summary><ul>'+scale.codes.map((code,i)=>'<li>'+escape(scale.labels[i])+': '+escape(t.choices[code])+'</li>').join("")+'</ul></details>':"";
- const time=t.time?'<p class="muted">'+escape(t.time)+'</p>':"";
+ const exactRanges=scale?'<details class="frequency-ranges"><summary>'+escape(ui.frequencyOriginalRanges)+'</summary><ul>'+scale.codes.map(code=>'<li>'+escape(t.choices[code])+'</li>').join("")+'</ul></details>':"";
+ const showMonth=(scale?.family==="28"||impact)&&month28Windows.has(normalized(t.time))&&ui.recallMonth28;
+ const time=t.time?'<p class="muted">'+escape(showMonth?ui.recallMonth28:t.time)+'</p>':"";
  const help=t.help?'<p class="help">'+escape(t.help)+'</p>':"";
  const selectionHint=q.multi?'<p class="muted selection-hint">'+label(q.maxChoices?"multiMaxHint":"multiHint").replace("{count}",escape(q.maxChoices))+'</p>':"";
  let options="";
@@ -39,7 +53,7 @@ screens.question = function ({q,state,ui,queue,group,escape,label,btn,renderFeed
  else options='<fieldset><legend class="sr-only">'+escape(t.title)+'</legend>'+
   q.choiceCodes.map(key=>{
     const checked=(state.draft.codes||[]).includes(key),kind=q.multi?"checkbox":"radio";
-    return '<label class="choice"><input type="'+kind+'" name="answer" value="'+escape(key)+'"'+(checked?" checked":"")+'> <span>'+escape(scale?.labels[scale.codes.indexOf(key)]??t.choices[key]??key)+'</span>'+(checked?'<span class="choice-checkmark" aria-hidden="true">✓</span>':"")+'</label>';
+    return '<label class="choice"><input type="'+kind+'" name="answer" value="'+escape(key)+'"'+(checked?" checked":"")+'> <span>'+escape(answerAid?.labels[answerAid.codes.indexOf(key)]??t.choices[key]??key)+'</span>'+(checked?'<span class="choice-checkmark" aria-hidden="true">✓</span>':"")+'</label>';
   }).join("")+'</fieldset>';
  const flagged=!!state.feedback[q.id];
  const feedbackControl='<div class="question-title-row"><h2 tabindex="-1" id="question-heading">'+escape(t.title)+'</h2><button type="button" class="feedback-flag" data-act="feedback" aria-label="'+label("feedbackFlag")+'" aria-expanded="'+state.feedbackOpen+'" title="'+label("feedbackFlag")+'">⚑</button></div>';

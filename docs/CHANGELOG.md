@@ -1,3 +1,7 @@
+### 2026-12-09 · v0.2.29: Clearer timeframes and answer explanations
+
+Source candidate: put complete explanations directly on 40 frequency scales and 12 compatible interference scales, including the caregiving impact question. On reviewed 28-day scales use “the past month (the last 28 days)” without changing the source recall window. Preserve original frequency ranges, stored codes, reports, support, and saved progress.
+
 ### 2026-12-09 · v0.2.28: Plain-language frequency estimates
 
 Source candidate: add estimation cues and optional original intervals to 40 day-frequency questions in four languages. The question bank, answer meanings, existing reports, safety paths and saved-progress format stay unchanged. See [answer scale review](ANSWER_SCALE_REVIEW.md).

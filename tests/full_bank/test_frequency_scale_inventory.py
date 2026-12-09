@@ -29,9 +29,11 @@ const family=q=>{
   if(t.time==="The last 3 months."&&/^(on )?5-7 days per week$/.test(last))return "Week";
   return null;
 };
+const impactIds=new Set(["M23_01","M23_02","M23_03","M23_04","M23_05","M16_12","M11_14","M12_12","M46_06","M22_12","M21_12","M18_12"]);
 const escape=x=>String(x??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 for(const [lang,ui] of Object.entries(data.ui)){
  const result={28:0,14:0,7:0,Week:0};
+ let impactCount=0;
  for(const q of all){
   const t=q.translations[lang],state={lang,feedback:{},feedbackOpen:false,draft:{codes:[],value:""}};
   const out=globalThis.QuestionnaireScreens.question({q,state,ui,queue:[q],group:"Test",escape,label:x=>escape(ui[x]??x),btn:()=>"",renderFeedback:()=>"",renderMedicine:()=>""});
@@ -40,15 +42,30 @@ for(const [lang,ui] of Object.entries(data.ui)){
   if(q.type==="choice"||!["shortText","medicineList"].includes(q.type)){
     assert.deepEqual([...out.matchAll(/name="answer" value="([^"]+)"/g)].map(m=>m[1]),q.choiceCodes,q.id+" "+lang+" choice codes");
   }
+  const isImpact=impactIds.has(q.id);
+  const marker="<p class=\"muted\">"+escape(ui.recallMonth28)+"</p>";
+  assert.equal(out.includes(marker),tag==="28"||isImpact,q.id+" "+lang+" month label");
+  if(isImpact){
+   impactCount++;
+   assert.equal(tag,null,q.id+" "+lang+" not frequency");
+   assert.ok(!data.presentation.questions[q.id]?.support);
+   for(const [i,key] of codes.entries())assert.ok(out.includes("<span>"+escape(t.choices[key].replace(/\.$/,"")+". "+ui.impactExamples[i])+"</span>"),q.id+" "+lang+" impact "+key);
+   for(const key of q.choiceCodes.slice(5))assert.ok(out.includes("<span>"+escape(t.choices[key])+"</span>"),q.id+" "+lang+" exception "+key);
+  }
   if(!tag)continue;
+  for(const label of ui["frequency"+tag]){
+   assert.match(label,/\. .+\.$/);
+   assert.ok(out.includes("<span>"+escape(label)+"</span>"),q.id+" "+lang+" inline sentence");
+  }
   result[tag]++;
   const details=out.match(/<details class="frequency-ranges">([\s\S]*?)<\/details>/)[1];
   for(const key of codes)assert.ok(details.includes(escape(t.choices[key])),q.id+" "+lang+" original bin "+key);
   for(const key of q.choiceCodes.slice(5))assert.ok(out.includes("<span>"+escape(t.choices[key])+"</span>"),q.id+" "+lang+" exception "+key);
  }
+ assert.equal(impactCount,12);
  assert.deepEqual(result,{28:36,14:1,7:1,Week:2});
 }
 assert.equal(JSON.stringify(all),snapshot,"rendering mutated the question bank");
-console.log("PASS: 718 questions × four locales; 40 plain-language scales, original bins and codes preserved.");
+console.log("PASS: 718 questions × four locales; 40 frequency and 12 impact scales; original bins and codes preserved.");
 """
 subprocess.run(["node","-e",runner],input=json.dumps(d,ensure_ascii=False),text=True,cwd=ROOT,check=True)
