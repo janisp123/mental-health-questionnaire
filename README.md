@@ -6,7 +6,7 @@ A free, multilanguage questionnaire for adults preparing for a mental-health app
 
 This is a hobby project by Janis Paegle, developed with ChatGPT and Codex assistance while exploring what AI can help build. It is available to try, with its review limitations described below.
 
-**Current version: v0.2.26.** The web questionnaire saves completed answers in this browser by default. Choose Continue to resume or turn off autosave on a shared device. The offline download still uses manual progress files.
+**Current version: v0.2.28.** The web questionnaire saves completed answers in this browser by default. Choose Continue to resume or turn off autosave on a shared device. The offline download still uses manual progress files.
 
 [![Multilanguage checks](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml/badge.svg?branch=main)](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml)
 
@@ -81,8 +81,8 @@ python -m pip install -r tools/review-requirements.txt playwright
 python -m playwright install chromium
 python tools/run_checks.py
 python tools/build_questionnaire.py
-python tools/build_review_package.py --output-dir dist/review-0.2.26
-python tools/verify_review_package.py dist/review-0.2.26 --with-zip
+python tools/build_review_package.py --output-dir dist/review-0.2.28
+python tools/verify_review_package.py dist/review-0.2.28 --with-zip
 ```
 
 The normal HTML output is `dist/QUESTIONNAIRE_LV_EN_RU_UK_NOT_RELEASED.html`. Package destinations are never overwritten. CI runs the same checks on PRs to main and on main, then uploads the matching multilanguage package.
