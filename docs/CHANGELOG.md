@@ -1,3 +1,7 @@
+### 2026-12-09 · v0.2.28: Plain-language frequency estimates
+
+Source candidate: add estimation cues and optional original intervals to 40 day-frequency questions in four languages. The question bank, answer meanings, existing reports, safety paths and saved-progress format stay unchanged. See [answer scale review](ANSWER_SCALE_REVIEW.md).
+
 ### 2026-12-08 · v0.2.26: Browser-tab icon
 
 Add an embedded light/dark-aware icon. Questions, guide content, and autosave are unchanged.
