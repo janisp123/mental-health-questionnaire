@@ -2,7 +2,7 @@
 
 ## Current state (replace, do not append)
 
-- Current delivery: v0.2.28 technical review candidate; [frequency-estimates source #104](https://github.com/janisp123/mental-health-questionnaire/pull/104). Original ranges, answer codes, safety wording and saved data are unchanged. [Drive readback](review/checks/2026-12-09-frequency-drive-sync.json). Verify GitHub Pages independently.
+- Current delivery: v0.2.29 technical review candidate; [clearer answer wording #106](https://github.com/janisp123/mental-health-questionnaire/pull/106). The reviewed frequency and interference choices explain what each option means without changing the saved responses or report logic. [Drive readback](review/checks/2026-12-09-clearer-wording-drive-sync.json). Verify GitHub Pages independently.
 
 - MEMORY-001 documentation verification: [PR #84](https://github.com/janisp123/mental-health-questionnaire/pull/84) merged at `1ff87e8d26d97c9915eaef536577ca329e654b74`; remote main readback verified. Existing clinical/privacy gates unchanged.
 
