@@ -45,6 +45,7 @@
     "hidden": "Conditionally hidden",
     "backupSaved": "Progress file downloaded. Keep it to resume later.",
     "sectionCompleteTitle": "Section complete",
+    "sectionBrowserSaved": "Progress saved in this browser.",
     "sectionCompleteBody": "We recommend saving your progress to a file before continuing.",
     "saveAndContinue": "Save and continue",
     "continueWithoutSaving": "Continue without saving",
@@ -100,9 +101,11 @@
     "dismissSupport": "Close message",
     "tools": "File and questionnaire actions",
     "guideTitle": "How to use this questionnaire",
+    "guideBrowserSave": "If autosave is on, continue here in the same browser. File backups are optional.",
     "guideBody": "Skip any question or flag unclear wording.\nUse “Save & Next” for text or multiple answers.\nSave a file before closing; open it to resume.\nMake a PDF from Results.\nOffline: open the downloaded HTML in a browser.",
     "notesTitle": "Last 10 updates",
     "notesHistory": [
+      "09.12.2026 — Section endings no longer ask for a file on the questionnaire website.",
       "07.12.2026 — Answers now save automatically on the questionnaire website.",
       "07.12.2026 — Shortened instructions, privacy and support information",
       "16.11.2026 — Clarified opening instructions and shortened the update list. Removed future plans from the questionnaire.",
@@ -111,8 +114,7 @@
       "16 November 2026 · Added an optional question about how responsibilities and people depending on you might affect thoughts of ending your life.",
       "16 November 2026 · You can prepare an email or copy feedback about one question without including your medical answers, or save feedback to send later. Added questions about everyday coordination, speech clarity and rare stuttering.",
       "15.11.2026 15:45 Riga — Clarified medicine-entry instructions. Added examples for describing changes in wellbeing and guidance locating the separate safety questions.",
-      "15.11.2026 14:35 Riga — Reports keep related answers together in review-priority order. Answer wording and saved progress are unchanged.",
-      "15.11.2026 08:56 Riga — The report now has new-questionnaire and public sharing actions, includes only provided answers, and explains omissions briefly. The Contributions section is visible even before names are added."
+      "15.11.2026 14:35 Riga — Reports keep related answers together in review-priority order. Answer wording and saved progress are unchanged."
     ],
     "coverageNote": "Counts include applicable questions in selected sections and earlier answers or skips. Hidden answers stay in your file but aren’t counted here.",
     "autoHint": "Choose one answer to save it in the open questionnaire and continue.",
@@ -138,6 +140,7 @@
     "legalBody": "No account or analytics. Answers stay in your browser.\n\nSaved files are not encrypted. Don’t share them publicly.\n\nNot clinically validated. Keep personal details out of feedback.",
     "chooseAllAndContinue": "Select all sections and continue",
     "continueSelected": "Continue with selected sections",
+    "backupOptional": "A backup file is optional and isn’t encrypted.",
     "backupWarning": "Save to a file before closing or reloading. The file isn’t encrypted.",
     "sectionProgress": "Up to {total} questions · answered: {completed} · skipped: {skipped}",
     "noSectionsSelected": "Select at least one section, or choose all sections.",
@@ -174,6 +177,7 @@
     "feedbackNowPrivacy": "The draft includes only this question and your feedback, not your answers. Sending reveals your email address. Review it before pressing Send.",
     "feedbackDraftReady": "Draft ready, not sent. If no email app opens, copy the feedback.",
     "notesBriefHistory": [
+      "09.12.2026 — No file prompt after website sections",
       "07.12.2026 — Answers now save automatically on the questionnaire website.",
       "07.12.2026 — Shortened instructions, privacy and support information",
       "16.11.2026 — Clarified instructions and updates",
@@ -182,7 +186,6 @@
       "16.11.2026 — Updated questions",
       "16.11.2026 — Updated questions and feedback",
       "15.11.2026 — Clarified instructions",
-      "15.11.2026 — Improved reports",
       "15.11.2026 — Improved reports"
     ],
     "guideOnline": "Open questionnaire",
