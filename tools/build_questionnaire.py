@@ -23,7 +23,7 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def load_app_sources():
+def load_app_sources(guided=False):
     """Assemble the app's explicit ordered source list without reading question data."""
     manifest = read_json(APP / "build.json")
     if manifest.get("schema") != "questionnaire-app-build-v1":
@@ -40,7 +40,17 @@ def load_app_sources():
             path = (APP / relative_path).resolve()
             if not path.is_relative_to(APP.resolve()) or not path.is_file():
                 raise ValueError("Application source is missing or outside src/app: " + relative_path)
-            sources.append(path.read_text(encoding="utf-8"))
+            source = path.read_text(encoding="utf-8")
+            if guided and relative_path == "screens/question.js":
+                # Expose the existing display-only helpers without changing the default Full build.
+                hook = "screens.question = function"
+                if source.count(hook) != 1:
+                    raise ValueError("Shared question guidance export is unavailable")
+                guidance = ('screens.guidance = (q,t,ui)=>{const f=frequencyAids(q,t,ui),'
+                            'i=impactAids(q,t,ui);return {labels:(f??i)?.labels,exact:!!f,'
+                            'month:(f?.family==="28"||!!i)&&month28Windows.has(normalized(t.time))};};\n')
+                source = source.replace(hook, guidance + hook)
+            sources.append(source)
         return "".join(sources)
 
     return read_sources("styles"), read_sources("scripts")
@@ -356,6 +366,16 @@ def build_bundle(config_path=None):
     apply_m06_action_history(bundle, priority)
     validate_report_priority(priority, [q for group in bundle["groups"] for q in group["questions"]])
     bundle["presentation"]["reportPriority"] = priority
+    if config.get("guidedReview"):
+        if config_path is None or config_path.name != "v0.2.30-guided.json":
+            raise ValueError("Guided is an explicit review candidate, not a distribution build")
+        guided = read_json(APP / "guided" / "routing.json")
+        question_ids = {q["id"] for group in groups for q in group["questions"]}
+        policy = guided["policy"]
+        ids = set(guided["overrides"]) | set(guided["answerMeanings"]) | set(policy["core"]) | set(policy["topicSignals"]) | set(policy["earlySafety"]) | set(policy["support"])
+        if not ids <= question_ids:
+            raise ValueError("Guided metadata references an unknown question")
+        bundle["guided"] = guided
     return bundle
 
 
@@ -562,7 +582,14 @@ def apply_appointment_guidance(bundle):
 
 def make_html(data=None):
     data = build_bundle() if data is None else data
-    style, scripts = load_app_sources()
+    style, scripts = load_app_sources(guided="guided" in data)
+    robots = ""
+    if "guided" in data:
+        guided = APP / "guided"
+        style += (guided / "guided.css").read_text(encoding="utf-8")
+        scripts += "\n;" + "\n;".join((guided / name).read_text(encoding="utf-8")
+                                      for name in ("engine.js", "device.js", "report.js", "view.js"))
+        robots = '<meta name="robots" content="noindex,nofollow">'
     data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     # Never allow JSON values to prematurely terminate their script tag.
     data_json = data_json.replace("<", "\\u003c").replace(">", "\\u003e")
@@ -572,7 +599,7 @@ def make_html(data=None):
             'script-src &#39;unsafe-inline&#39;; style-src &#39;unsafe-inline&#39;; '
             'img-src data:; connect-src &#39;none&#39;; form-action &#39;none&#39;; '
             'base-uri &#39;none&#39;; object-src &#39;none&#39;">'
-            '<meta name="project-status" content="TEST ONLY — not clinically validated">'
+            '<meta name="project-status" content="TEST ONLY — not clinically validated">' + robots +
             '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cstyle%3E.bg%7Bfill%3A%23163f3e%7D.mark%7Bstroke%3A%23e9fffa%7D%40media%28prefers-color-scheme%3Adark%29%7B.bg%7Bfill%3A%23a8e1d4%7D.mark%7Bstroke%3A%23163f3e%7D%7D%3C%2Fstyle%3E%3Crect%20class%3D%22bg%22%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%2F%3E%3Cpath%20class%3D%22mark%22%20d%3D%22M11%207h10l2%203v15H9V7m4-1h6v4h-6m0%205h6m-6%205h6%22%20fill%3D%22none%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">'
             '<title>' + html.escape(data["ui"]["lv"]["project"]) + '</title>'
             '<style>' + style + '</style></head><body><div id="app"></div>'
