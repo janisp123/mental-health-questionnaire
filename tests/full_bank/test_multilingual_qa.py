@@ -151,20 +151,18 @@ class CandidateQATests(unittest.TestCase):
         self.assertEqual(readback["answers"], ukrainian["answers"])
         self.assertEqual(readback["feedback"], ukrainian["feedback"])
 
-    def test_source_link_follows_creator_credit_and_is_absent_from_answer_report_pdf(self):
-        source = "https://github.com/janisp123/mental-health-questionnaire"
-        labels = {"lv": "Pirmkods un izstrāde (GitHub)", "en": "Source code and development (GitHub)",
-                  "ru": "Исходный код и разработка (GitHub)", "uk": "Початковий код і розробка (GitHub)"}
-        for lang, label in labels.items():
+    def test_site_credit_and_no_github_link_in_answer_reports(self):
+        source = "https://paegle.dev/"
+        for lang in ("lv", "en", "ru", "uk"):
             self.page.select_option("#language", lang)
             credit = self.page.locator("footer .creator-credit")
             version = self.page.locator("#questionnaire-data").evaluate("el => JSON.parse(el.textContent).version")
             self.assertEqual(self.page.locator("#app-version").inner_text(), "v" + version.split("-")[0])
             self.assertEqual(self.page.locator("#project-updates").count(), 0)
             self.assertEqual(credit.count(), 1)
-            self.assertEqual(credit.inner_text(), "made by Janis Paegle GitHub 2026")
-            link = credit.get_by_role("link", name=label, exact=True)
-            self.assertEqual(link.inner_text(), "GitHub")
+            self.assertEqual(credit.inner_text(), "paegle.dev · 2026")
+            link = credit.get_by_role("link", name="paegle.dev", exact=True)
+            self.assertEqual(link.inner_text(), "paegle.dev")
             self.assertEqual(self.page.locator("#project-information a[data-project-source]").count(), 0)
             self.page.locator("footer details").evaluate_all("items => items.forEach(item => item.open = true)")
             self.assertNotRegex(self.page.locator("#app").inner_text(), r"(?i)\b(?:AI|Codex)\b|AI-assisted|artificial intelligence")
