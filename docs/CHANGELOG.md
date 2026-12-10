@@ -1150,3 +1150,8 @@ Source checkpoint `af67cf0f5bf13b0fd155cd75232d0e99bce0f467` produced a clean (`
 ## 2026-11-30 — MEMORY-001 STARTED (chat)
 
 Owner approved shared memory upgrade; baseline 05826964c935718f4ddcb9c75e9bf935878b5954. Documentation-only candidate; verified source PR pointers, previous checkpoint retained at exact revision. No questionnaire content, release, data or workflow changes. Tests NOT RUN at start.
+
+### 2026-12-10 · App footer credit — LOCAL VERIFIED (not released)
+
+The app credit uses paegle.dev · 2026. A phone-sized browser verified the link opens separately without a referrer. No publication.
+Source-only branding update; no question content, clinical routing, reports or live review package changed.
