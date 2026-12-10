@@ -1155,3 +1155,9 @@ Owner approved shared memory upgrade; baseline 05826964c935718f4ddcb9c75e9bf9358
 
 The app credit uses paegle.dev · 2026. A phone-sized browser verified the link opens separately without a referrer. No publication.
 Source-only branding update; no question content, clinical routing, reports or live review package changed.
+
+### 2026-12-10 · App footer browser checks — STARTED
+
+Correct the browser-test selectors and expectations for the draft footer. No runtime, distribution package or release changes in this follow-up.
+
+Focused Chromium test verified all four locales and preserved feedback, recovery, and report behavior; no clinical or routing logic changed. GitHub checks pending; draft only.
