@@ -94,13 +94,6 @@ function proceed(answer){
  select(next?.id??null,true);
 }
 function pickDepth(value){const x=path().find(k=>k.id===current);state.depth[x.module]=value;retainHiddenAsDrafts();move(1,true);}
-// Preview-only wording. The current-risk engine still receives the original answer code.
-const thoughtCopy={
- en:["Have you had thoughts of suicide, either now or in the past?","No, never","Not right now, but I’ve had these thoughts before.","Yes, right now"],
- lv:["Vai jums pašlaik vai agrāk ir bijušas domas par pašnāvību?","Nē, nekad","Šobrīd nē, bet agrāk man ir bijušas šādas domas.","Jā, šobrīd"],
- ru:["Возникали ли у вас мысли о самоубийстве сейчас или раньше?","Нет, никогда","Сейчас нет, но раньше у меня были такие мысли.","Да, прямо сейчас"],
- uk:["Чи виникали у вас думки про самогубство зараз або раніше?","Ні, ніколи","Зараз ні, але раніше в мене були такі думки.","Так, просто зараз"]
-};
 const introduction={
  en:["Before you begin","This questionnaire helps you prepare for a conversation with a mental health professional. We start with a direct question about suicide or self-harm because your safety matters. Your answer helps us skip follow-up questions that don’t apply to you. You can skip any question.","I understand"],
  lv:["Pirms sākat","Šī anketa palīdz sagatavoties sarunai ar psihiskās veselības speciālistu. Sākam ar tiešu jautājumu par pašnāvību vai kaitējuma nodarīšanu sev, jo jūsu drošība ir svarīga. Jūsu atbilde palīdz izlaist papildjautājumus, kas uz jums neattiecas. Varat izlaist jebkuru jautājumu.","Es saprotu"],
@@ -178,7 +171,7 @@ function render(){
    head(t(8));section.append(button(t(9),()=>pickDepth(true),true),button(t(10),()=>pickDepth(false)));
   }else{
    const q=x.q,local=q.translations[lang],aid=QuestionnaireScreens.guidance(q,local,ui);
-   const thought=x.id==="M06_01"?thoughtCopy[lang]:null;
+   const thought=x.id==="M06_01"?GuidedReleaseReport.thoughtPrompt(lang):null;
    const questionTitle=thought?.[0]??local.title;
    head(questionTitle);if(state.draftAnswers?.[q.id])section.append(label(reconfirmNote[lang]));
    if(local.time&&!thought)section.append(label(aid.month?ui.recallMonth28:local.time));

@@ -1169,3 +1169,7 @@ Build an explicit, unpublished Guided candidate alongside Full. Preserve the nor
 ### 2026-12-10 · Guided source integration — candidate verified locally
 
 The explicit `v0.2.30-guided` review build reuses the Full question bank, report renderer and answer-label helpers. It adds an optional Guided path with separately stored progress, an opt-out, and reconfirmation of reopened answers. Four-language Firefox/Android or clinical review is not implied. Phone-sized Chromium verified file opening, Full/Guided switching, same-origin storage in an intercepted HTTPS test, reconfirmation, opt-out and report completion. Standard Full HTML is byte-identical to the starting revision. No Drive or Pages update.
+
+### 2026-12-10 · Guided report timeframe correction
+
+Use the same past-or-present question in Guided and its doctor report. The Guided report no longer appends Full’s current-only timeframe. Browser coverage checks the question, answer distinctions and omitted declined response in LV, EN, RU and UK. The original Full build, codes, and routing are unchanged. Draft only.

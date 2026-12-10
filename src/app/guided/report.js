@@ -1,6 +1,14 @@
 /* Candidate integration adapter: project guided answers into the existing official report renderer. */
 (function(root){
 "use strict";
+// Shared question wording for the Guided screen and the report. Codes are unchanged.
+const thoughtCopy={
+ en:["Have you had thoughts of suicide, either now or in the past?","No, never","Not right now, but I’ve had these thoughts before.","Yes, right now"],
+ lv:["Vai jums pašlaik vai agrāk ir bijušas domas par pašnāvību?","Nē, nekad","Šobrīd nē, bet agrāk man ir bijušas šādas domas.","Jā, šobrīd"],
+ ru:["Возникали ли у вас мысли о самоубийстве сейчас или раньше?","Нет, никогда","Сейчас нет, но раньше у меня были такие мысли.","Да, прямо сейчас"],
+ uk:["Чи виникали у вас думки про самогубство зараз або раніше?","Ні, ніколи","Зараз ні, але раніше в мене були такі думки.","Так, просто зараз"]
+};
+const thoughtPrompt=locale=>thoughtCopy[locale];
 const historyLabels={
  en:{never:"No current or past thoughts of suicide reported.", "past-only":"No current thoughts of suicide; reports having had them in the past."},
  lv:{never:"Pašnāvības domas netiek norādītas ne šobrīd, ne pagātnē.", "past-only":"Šobrīd pašnāvības domas netiek norādītas; tās ir bijušas agrāk."},
@@ -17,7 +25,9 @@ function make(engine,bank,official,state,locale){
   const old=officialQ.translations[locale], shown=q.translations[locale];
   const history=id==="M06_01"&&record.codes?.length===1&&record.codes[0]==="A"&&
    historyLabels[locale]?.[record.thoughtHistory];
-  const t={...old,...shown,choices:history?{...shown.choices,A:history}:shown.choices};
+  const prompt=id==="M06_01"?thoughtPrompt(locale):null;
+  const t=prompt?{...old,...shown,title:prompt[0],time:"",
+   choices:{...shown.choices,B:prompt[3],...(history?{A:history}:{})}}:{...old,...shown};
   questions.push({...officialQ,translations:{...officialQ.translations,[locale]:t}});
   if(record.kind==="choice"){
    if(!engine.codesValid(q,record.codes))throw Error("Invalid guided answer: "+id);
@@ -45,5 +55,5 @@ function make(engine,bank,official,state,locale){
  }
  return {questions,answers,presentation,outcomes};
 }
-root.GuidedReleaseReport={make};
+root.GuidedReleaseReport={make,thoughtPrompt};
 })(globalThis);

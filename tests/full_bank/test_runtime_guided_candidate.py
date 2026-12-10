@@ -34,6 +34,28 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         guided.get_by_role("button", name=begin, exact=True).click()
         guided.get_by_role("button", name=notice, exact=True).click()
         assert guided.locator("[data-step]").get_attribute("data-step") == "M06_01"
+        # Check the real report renderer against the text of the Guided question.
+        first_title = guided.locator("main h1").inner_text()
+        report_check = page.evaluate("""({locale})=>{
+          const bank=JSON.parse(document.getElementById("questionnaire-data").textContent);
+          const policy={...bank.guided.policy,groups:bank.groups};
+          return [["A","never"],["A","past-only"],["B"],["C"],["D"]].map(([code,history])=>{
+           const record={kind:"choice",codes:[code],...(history?{thoughtHistory:history}:{})};
+           const result=GuidedReleaseReport.make(GuidedEngine,policy,bank,{mode:"guided",answers:{M06_01:record},depth:{},seen:{M06_01:true}},locale);
+           const q=result.questions.find(x=>x.id==="M06_01")?.translations[locale];
+           const box=document.createElement("div");
+           box.innerHTML=QuestionnaireReports.doctorMarkup(result.questions,result.answers,locale,bank.ui[locale],result.presentation);
+           return {title:q?.title??null,time:q?.time??null,text:box.textContent,label:q?.choices[code]??null,outcome:result.outcomes.M06_01};
+          });
+        }""", {"locale": code})
+        for row in report_check[:4]:
+            assert row["title"] == first_title, (code, row)
+            assert row["time"] == "", (code, row)
+            assert first_title in row["text"] and row["label"] in row["text"], (code, row)
+        assert len({row["label"] for row in report_check[:4]}) == 4
+        refusal = report_check[4]
+        assert refusal["outcome"] == "declined" and refusal["title"] is None
+        assert first_title not in refusal["text"]
         guided.locator('input[value="E"]').check()
         guided.get_by_role("button", name=advance, exact=True).click()
         assert guided.locator("[data-step]").get_attribute("data-step") == "M06_02"
