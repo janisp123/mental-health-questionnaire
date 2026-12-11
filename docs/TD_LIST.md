@@ -1,9 +1,10 @@
 # TD list — pending tasks for Codex
 
-## Current index — 2026-11-30
+## Current index — 2026-12-11
 
 - Source: `janisp123/mental-health-questionnaire`, canonical `main` (not develop); website https://janisp123.github.io/mental-health-questionnaire/. Verify hosted and distributed package evidence separately.
-- v0.2.19 delivery #74/#76 merged; last checkpoint records verified publication. No current implementation task identified by the prior checkpoint. Open PRs #78 (completion-screen proposal), #47 (symptom audit proposal), #30 (evaluation draft), #81 (command convention), #82 (security tooling) are not integrated; inspect exact scope/authorization before action.
+- **Guided: HOLD publication.** [Draft PR #110](https://github.com/janisp123/mental-health-questionnaire/pull/110), work not merged. See [review record](GUIDED_REVIEW_RECORD.md) for the exact revision, Work technical PASS, Codex report HOLD, and next retry gate. This is a status pointer, not authorization to modify or release.
+- Full wording #106 and footer #109 are merged source changes; record publication separately. v0.2.19 delivery #74/#76 is historical. Older draft proposals are not automatic work; see the checkpoint and verify scope before acting.
 - MEMORY-001 (Owner approved, added by chat; documentation merged; cross-client acceptance pending): compact current checkpoint, exact identity and revisions; [memory protocol](MEMORY_PROTOCOL.md). Read [current checkpoint](WORK_CHECKPOINT.md) before selecting any task. Preserve clinical and privacy safeguards.
 
 ## Existing backlog and historical context

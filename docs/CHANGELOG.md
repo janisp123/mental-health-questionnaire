@@ -1161,3 +1161,7 @@ Source-only branding update; no question content, clinical routing, reports or l
 Correct the browser-test selectors and expectations for the draft footer. No runtime, distribution package or release changes in this follow-up.
 
 Focused Chromium test verified all four locales and preserved feedback, recovery, and report behavior; no clinical or routing logic changed. GitHub checks pending; draft only.
+
+### 2026-12-11 — Priority 1 Guided handoff reconciliation (Dot)
+
+STARTED at `c631d7d6bcd3aba9df2ee3da0a5b95dd3e93b650` with owner approval for documentation only. Record the distinct Work/Codex review outcomes at Guided `6705e89070043a4b35c7e4ce66f3cb4b8e2084c2` and keep publication on HOLD. No app, clinical text, distribution or release changes. Pilot/runtime checks were not rerun by this documentation change.
