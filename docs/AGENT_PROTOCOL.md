@@ -1,5 +1,10 @@
 # Shared AI project protocol — v1.0
 
+## Execution focus (Owner, 2026-12-15)
+
+One explicit owner-selected objective per worker. Dot (`dt`), Chat (`chat`), Work (`cw`) and Codex (`codex`) are distinct workers. Owner STOP/PAUSE overrides old approvals and scheduled prompts. A wake is a notification, never task authority. Finish the current authorized objective and in-scope dependency steps; on a genuine blocker record one next action and park, without automatically switching projects or unrelated tasks. Backlog entries and historical evidence are navigation, not authorization. Read the compact current task/checkpoint first; verify exact PR and evidence. Preserve stronger project-specific security, privacy, independent review, CI and release gates.
+
+
 MEMORY-001: follow [MEMORY_PROTOCOL.md](MEMORY_PROTOCOL.md) for compact startup and exact repository/ref/PR recovery. Existing preflight requirements remain logical checks, not full historical reads; resume an existing authorized branch. No gate changes.
 
 
@@ -22,7 +27,7 @@ Before **any project-specific action**, including reading task status, modifying
 1. Identify the repository. **Fetch remote `main:docs/TD_LIST.md` first.** If unavailable, report the limitation and do not act from a stale task list.
 2. Read `AGENTS.md`, the current `WORK_CHECKPOINT.md`, applicable `DECISIONS.md` and relevant rules. Check latest `main` revision, implemented behavior and overlapping open PRs. A task absent from `main` may be **PENDING PR**; it is not yet recorded.
 3. Confirm task ID, dependencies, authorization and conflicts. Adding a task or discussing an idea is **not** authorization to implement it. The owner approves work, sensitive changes, merges and releases.
-4. For authorized writes, use a fresh main-based branch, small testable scope, a checked PR, and explicit evidence. Do not override branch protection or silently resolve conflicts.
+4. For authorized writes, resume the verified existing task branch or, if absent, use a fresh main-based branch, small testable scope, a checked PR, and explicit evidence. Do not override branch protection or silently resolve conflicts.
 5. After verification, record files, commit/PR, checks (PASS / FAIL / NOT RUN), remaining blockers and one exact next step. Remove completed tasks from TD only after checked integration and remote `main` readback. Distinguish local, pushed, PR, merged and deployed.
 
 For read-only requests, do not open unnecessary branches. If an action is unavailable, state so; never assume another agent executed it.

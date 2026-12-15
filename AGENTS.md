@@ -1,5 +1,10 @@
 # Project working rules for AI development
 
+## Execution focus (Owner, 2026-12-15)
+
+One explicit owner-selected objective per worker. Dot (`dt`), Chat (`chat`), Work (`cw`) and Codex (`codex`) are distinct workers. Owner STOP/PAUSE overrides old approvals and scheduled prompts. A wake is a notification, never task authority. Finish the current authorized objective and in-scope dependency steps; on a genuine blocker record one next action and park, without automatically switching projects or unrelated tasks. Backlog entries and historical evidence are navigation, not authorization. Read the compact current task/checkpoint first; verify exact PR and evidence. Preserve stronger project-specific security, privacy, independent review, CI and release gates.
+
+
 ## MEMORY-001 — shared durable project memory
 
 Identity: `janisp123/mental-health-questionnaire`; canonical backlog on remote `main`, never historical develop. Questionnaire and its GitHub Pages routes, not the language app. Read [docs/MEMORY_PROTOCOL.md](docs/MEMORY_PROTOCOL.md); use the compact TD index and current checkpoint, verify actual active branch/PR/head before acting, retrieve relevant evidence only, and save verified progress during work. This supersedes older exhaustive-reading instructions only; all medical, privacy, safety, review, authorization, pause, deployment and project-specific gates remain binding.
@@ -30,7 +35,7 @@ These rules apply to future development work in this repository, particularly lo
 - `docs/TD_LIST.md` on **main** is the sole active backlog of owner-approved tasks for later Codex implementation. `docs/FUTURE_IDEAS.md` is not a task list and `docs/CHANGELOG.md` records completed work. Do not add new tasks to historical `develop`.
 - When explicitly asked to work through TD, first fetch current remote TD, then read `docs/WORK_CHECKPOINT.md` and relevant code/release instructions first. Before implementation, compare each task with active work, latest `main`, existing features, other TD tasks, release gates, privacy/safety rules and any pending unsynchronized changes.
 - **If material conflict, ambiguity or overwrite risk exists, stop that task and explain the precise conflict, impact and safe alternatives to the project owner; wait for a decision before changing implementation or deciding how to reconcile the conflict.** Keep the task pending. Do not silently override the checkpoint, merge/rewrite branches, or publish an unapproved release.
-- If a task is already complete or obsolete, report the evidence and avoid repeating it. Unrelated clearly safe, already authorized tasks can proceed.
+- If a task is already complete or obsolete, report the evidence and avoid repeating it. Do not automatically switch to an unrelated task; continue only in-scope steps or an explicitly selected new objective.
 - For non-conflicting tasks, follow the main-based short-lived branch and checked-PR workflow. Record finished changes in the changelog and remove the corresponding TD task only after verification. TD updates alone do not start background work.
 
 ## Progress updates — visible to the user

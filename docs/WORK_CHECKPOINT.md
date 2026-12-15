@@ -1,5 +1,7 @@
 # Current working checkpoint
 
+- **2026-12-15:** No new product objective selected by governance repair. Recover only the explicit owner objective; do not select a new project or task on a wake or blocker. All existing review, privacy and publication gates remain binding.
+
 ## Current state (replace, do not append)
 
 - **Current next action — Guided review on hold:** verify the exact head of [draft #110](https://github.com/janisp123/mental-health-questionnaire/pull/110) and reconcile the clinician report's declined-vs-unasked behavior before any source or release decision. [Review evidence and limits](GUIDED_REVIEW_RECORD.md). No merge or publication. Prepared as docs-only Priority 1 reconciliation; the Full product and release receipts stay separate.
