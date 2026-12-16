@@ -1,5 +1,9 @@
 # Project working rules for AI development
 
+## Task-specific rule lookup
+
+Before each new or resumed task, fetch the current remote [TD entry](docs/TD_LIST.md) and [checkpoint](docs/WORK_CHECKPOINT.md); read the mandatory authority, STOP, safety and release rules here and in the local project protocol. Verify the exact revision and overlapping PRs. Then read the complete applicable sections, including exceptions and dependencies, from the local [project protocol](docs/AGENT_PROTOCOL.md), [memory protocol](docs/MEMORY_PROTOCOL.md), and [decisions](docs/DECISIONS.md). Skip unrelated history. If a necessary rule is missing or conflicts, hold the affected action. This navigation does not change approvals or local safeguards.
+
 ## MEMORY-001 — shared durable project memory
 
 Identity: `janisp123/mental-health-questionnaire`; canonical backlog on remote `main`, never historical develop. Questionnaire and its GitHub Pages routes, not the language app. Read [docs/MEMORY_PROTOCOL.md](docs/MEMORY_PROTOCOL.md); use the compact TD index and current checkpoint, verify actual active branch/PR/head before acting, retrieve relevant evidence only, and save verified progress during work. This supersedes older exhaustive-reading instructions only; all medical, privacy, safety, review, authorization, pause, deployment and project-specific gates remain binding.
@@ -13,7 +17,7 @@ These rules apply to future development work in this repository, particularly lo
 
 ## Resume before starting
 
-- After the canonical TD preflight, read `docs/WORK_CHECKPOINT.md` when present. It records the last verified section, exact next action, local-versus-remote synchronization state and outstanding blockers. Then consult the referenced section audit/test evidence and `docs/CHANGELOG.md`.
+- After the canonical TD preflight, read `docs/WORK_CHECKPOINT.md` when present. It records the last verified section, exact next action, local-versus-remote synchronization state and outstanding blockers. Then consult the referenced section audit/test evidence and the current relevant `docs/CHANGELOG.md` entry.
 - A local checkpoint does not imply that changes reached GitHub or Drive. State the actual synchronization status, and never restart completed sections solely because the chat history is missing.
 - Keep `docs/WORK_CHECKPOINT.md` limited to current product/package pointers, applicable verification, actual synchronization, blockers and one next action. Put earlier completion narratives in the changelog/history and link them; do not append successive release summaries to the active checkpoint. Preserve an exact historical copy before a substantial checkpoint rewrite.
 
