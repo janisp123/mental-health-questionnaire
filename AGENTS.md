@@ -101,3 +101,7 @@ These rules apply to future development work in this repository, particularly lo
 - Start with focused tests. Run `python tools/run_checks.py` for shared runtime, locale or source-data changes. Build with `python tools/build_review_package.py --output-dir dist/review-<version>` and verify with `python tools/verify_review_package.py <folder> --with-zip`; the package refuses existing output directories. Explicit `--load-mode memory` is a documented managed-browser fallback, never proof of file/device testing.
 - For CI, inspect run status and failed step summaries first. Fetch logs for the failing step when available; fetch complete job logs only if the failure cannot be diagnosed from that step.
 - Avoid repeating successful checks after documentation-only edits. Record the exact commit, verification performed, any unverified areas, and one next action in the changelog.
+
+## Operational communication
+
+Use [Attribution and handoffs](https://github.com/janisp123/ai-project-template-public/blob/main/docs/AGENT_PROTOCOL.md#attribution-and-handoffs) for status, next action, copyable relays, reserved approval controls and worker onboarding. Keep all project-specific safeguards; hold the affected action if mandatory rules can't be read.
