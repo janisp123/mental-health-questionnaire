@@ -21,6 +21,10 @@
 - Unapproved possibilities belong only in `docs/FUTURE_IDEAS.md`. TD edits do not by themselves start Codex.
 - **Task attribution:** Every newly added TD item must include `Added by: ChatGPT` or `Added by: Codex`, based on who actually saved the entry to the repository. Record `Implemented by: Not yet` until implementation is verified; then use `Implemented by: ChatGPT` or `Implemented by: Codex` only with evidence (such as a commit/PR). If another agent edits or completes a task, preserve its original `Added by` value. Do not retroactively guess attribution for existing items. These fields track verified actions, not intentions or chat-only claims.
 
+- [x] **E4 — Question-focus proposal COMPLETE.** The read-only review of moving focus to each new question heading was delivered. Do not repeat it.
+  - Runtime implementation was never selected and requires separate authorization. Resolve overlap with held [#103](https://github.com/janisp123/mental-health-questionnaire/pull/103) before any implementation. [Guided #110](https://github.com/janisp123/mental-health-questionnaire/pull/110) remains on hold.
+  - Preserve keyboard and screen-reader navigation, support-message focus, answer saving, auto-advance, medication and feedback controls, and saved progress.
+
 ## To do
 
 - [ ] **Deferred: optional general-context question.** Consider one optional prompt for experiences or circumstances that existing choices do not let a person explain. No implementation is authorized yet. Assess duplication with existing medicine notes and functional questions, added report length, stable ID/text limits, all active translations, recovery compatibility and blank/skip handling before any later change.
@@ -46,7 +50,3 @@
     - **Wording and answer fit:** M23_06 remove the unsupported assumption in “still”; M23_07 explain what kind of social connection is meant; M23_08 separate crisis coping from anxiety coping or clarify intent; M23_11 use a prompt that fits sleep, panic attacks and medication; M23_15 specify the care and communication context; M23_17 clarify the purpose of asking about discussing sleep investigations or tests; M23_22 specify if “side effects” refers to medication. M02_01 reads as a statement in isolation: check instrument provenance and the shared lead-in before proposing any wording change.
     - **Section structure and safety:** M30_01 consider grouping memory with attention; M30_05 separate seizure and neurological history from memory. M18_20 review placement in the anger section without weakening the immediate-safety prompt or conflating thoughts with intent or preparation. Review changes with a qualified reviewer before editing safety logic or standardized items.
     - **Scope:** Preserve IDs, answer meanings and compatibility, align all supported languages, and distinguish feedback from endorsement. Keep correspondence and reviewer identity out of the public repo. This records review work only, not authorization to change or publish the app.
-
-- [ ] **Review question-focus accessibility proposal (E4).**
-  - **Work:** Evaluate moving keyboard/screen-reader focus to the heading when a new question is displayed, preserving sensible navigation and existing support-message focus. Return a small, concrete proposal with expected benefit and relevant keyboard, screen-reader and phone checks.
-  - **Approval gate:** This remains an unimplemented proposal. No runtime change is authorized by this TD entry; preserve answer saving, auto-advance, medication/feedback controls and saved-progress behavior if later approved.
