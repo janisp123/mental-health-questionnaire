@@ -4,11 +4,15 @@
 
 A free, multilanguage questionnaire for adults preparing for a mental-health appointment, with **over 700 questions in more than 10 sections**. It helps you organize what you want to discuss with a healthcare professional. **It is not a diagnostic or validated screening tool.** It does not calculate a screening score.
 
-This is a hobby project by Janis Paegle, developed with ChatGPT and Codex assistance while exploring what AI can help build. It is available to try, with its review limitations described below.
+This is a hobby project developed with ChatGPT and Codex assistance. It is available to try, with its review limitations described below.
 
 **Current version: v0.2.29.** The web questionnaire saves completed answers in this browser by default. Choose Continue to resume or turn off autosave on a shared device. The offline download still uses manual progress files.
 
 [![Multilanguage checks](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml/badge.svg?branch=main)](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml)
+
+## Why this hosting
+
+The website and browser questionnaire are static files; no account or application backend is needed. The self-contained HTML remains available for offline use. The hobby homepage links to the questionnaire instead of maintaining another copy.
 
 ## Download and open
 
