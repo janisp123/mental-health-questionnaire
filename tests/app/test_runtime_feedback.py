@@ -16,25 +16,31 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     browser = launch(pw)
     page, errors, network = open_page(browser, html_path)
     ui = page.locator("#questionnaire-data").evaluate("el => JSON.parse(el.textContent).ui")
-    notes = page.locator("#project-updates")
     for locale in LOCALES:
         page.select_option("#language", locale)
-        notes.locator("summary").click()
-        assert notes.locator("ol li").count() == 10
-        assert notes.locator("ol li").all_inner_texts() == ui[locale]["notesBriefHistory"]
-        assert notes.locator("ul, h3").count() == 0
-        assert page.locator('footer details').count() == 6
+        assert page.locator("#project-updates").count() == 0
+        assert page.locator("#app-version").inner_text() == "synthetic-test"
+        assert page.get_by_text(ui[locale]["privacy"], exact=True).is_visible()
+        assert page.locator('[data-act="start"]').is_visible()
+        assert page.locator('footer details').count() == 5
         guide = page.locator('#questionnaire-guide')
         guide.locator('summary').click()
         assert guide.locator('a').count() == 2
-        assert guide.locator('a').nth(0).get_attribute('href') == 'https://janisp123.github.io/mental-health-questionnaire/questionnaire/'
+        assert guide.locator('a').nth(0).get_attribute('href') == 'https://questionnaire.paegle.dev/questionnaire/'
         assert guide.locator('a').nth(1).get_attribute('href') == 'https://drive.google.com/drive/folders/1BUlc5W7tRw06JOUE250wCuTe-1ick9xb'
         for width in (320, 390, 1280):
             page.set_viewport_size({'width':width,'height':844})
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert page.locator('footer a[href^="mailto:"]').count() == 0
         assert "test@example.invalid" not in page.locator("footer").text_content()
-        assert page.locator('footer [data-project-source]').count() == 1
+        assert page.locator('footer [data-project-source]').count() == 0
+        credit = page.locator('footer .creator-credit a')
+        assert credit.count() == 1
+        assert credit.inner_text() == 'paegle.dev'
+        assert credit.get_attribute('href') == 'https://paegle.dev/'
+        assert credit.get_attribute('target') == '_blank'
+        assert {'noopener', 'noreferrer'} <= set((credit.get_attribute('rel') or '').split())
+        assert credit.get_attribute('referrerpolicy') == 'no-referrer'
     page.select_option("#language", "en")
     page.locator('[data-act="start"]').click()
     page.locator('[data-module="S01"]').check()

@@ -27,7 +27,13 @@ document = build.make_html(fixture)
 assert "<style>" + styles + "</style>" in document
 embedded_script = re.search(r"<script>(.*?)</script>", document, re.S)
 assert embedded_script and embedded_script.group(1) == scripts
-assert '<script src=' not in document and '<link rel=' not in document
+# A data-URI SVG favicon is self-contained; every other linked resource is still forbidden.
+offline_html, icon_count = re.subn(
+    r'<link rel="icon" type="image/svg\+xml" href="data:image/svg\+xml,[A-Za-z0-9._~%\-]+">',
+    "", document,
+)
+assert icon_count == 1, "Expected exactly one embedded SVG favicon"
+assert "<script src=" not in offline_html and "<link rel=" not in offline_html
 assert "connect-src &#39;none&#39;" in document
 
 print("PASS: explicit app sources assemble offline with a synthetic bundle only.")

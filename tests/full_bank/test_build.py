@@ -89,7 +89,13 @@ for question_id, codes in presentation["boldAnswers"].items():
 
 html = build.make_html()
 assert html.count('id="questionnaire-data"') == 1
-assert "<script src=" not in html and "<link rel=" not in html
+# A data-URI SVG favicon is self-contained; every other linked resource is still forbidden.
+offline_html, icon_count = re.subn(
+    r'<link rel="icon" type="image/svg\+xml" href="data:image/svg\+xml,[A-Za-z0-9._~%\-]+">',
+    "", html,
+)
+assert icon_count == 1, "Expected exactly one embedded SVG favicon"
+assert "<script src=" not in offline_html and "<link rel=" not in offline_html
 assert "connect-src &#39;none&#39;" in html
 assert "fetch(" not in html and "XMLHttpRequest" not in html
 embedded = re.search(

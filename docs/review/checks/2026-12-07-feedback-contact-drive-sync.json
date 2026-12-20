@@ -1,0 +1,39 @@
+{
+  "verified_at": "2026-12-07T15:40:10.094Z",
+  "version": "0.2.20-review+full-bank",
+  "source_commit": "fca33beba5c1f78222d18d6d73bab723539a58f0",
+  "source_tree": "c52c6d39c08958051fe4e89ad7c785f52d1bc0ff",
+  "source_dirty": false,
+  "checked_head": "6194293061a981073ee493e4d9f8821f5c7cbbe9",
+  "main_merge": "fca33beba5c1f78222d18d6d73bab723539a58f0",
+  "merge_tree_matches_checked_head": true,
+  "implementation_pr": 87,
+  "files": [
+    {
+      "id": "1l7d0SQef5RneOCMeXfcsA0czmGzxBlb9",
+      "name": "Mental_Health_Questionnaire_v0.2.20.html",
+      "bytes": 1641854,
+      "sha256": "d655eabf2d9688330123902bf144ec11340c374eae6dc147be344783d213011a",
+      "verified_byte_identical": true,
+      "parents_preserved": true,
+      "permissions_preserved": true
+    },
+    {
+      "id": "1JIpyYvgB5pAJSYc5cHQJa9lDEDlNU3g8",
+      "name": "Mental_Health_Questionnaire_Guide_v0.2.20.pdf",
+      "bytes": 50225,
+      "sha256": "bd61c8e96638553fb02119047e8d973f373c86f37d624dbca0309af59693f354",
+      "verified_byte_identical": true,
+      "parents_preserved": true,
+      "permissions_preserved": true
+    }
+  ],
+  "verification_method": "Drive SHA-256 metadata readback compared with independently built and verified package files; existing IDs, folder and permission records matched. PDF identical to prior reviewed version.",
+  "ci_runs": [
+    47854191416,
+    47854191428,
+    47854191581,
+    47854191480
+  ],
+  "human_reviews": "pending"
+}

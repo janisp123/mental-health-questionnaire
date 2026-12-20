@@ -20,14 +20,16 @@ MEMORY-001: follow [MEMORY_PROTOCOL.md](MEMORY_PROTOCOL.md) for compact startup 
 Before **any project-specific action**, including reading task status, modifying TD, making code/docs changes, publishing or delegating:
 
 1. Identify the repository. **Fetch remote `main:docs/TD_LIST.md` first.** If unavailable, report the limitation and do not act from a stale task list.
-2. Read `AGENTS.md`, the current `WORK_CHECKPOINT.md`, applicable `DECISIONS.md` and relevant rules. Check latest `main` revision, implemented behavior and overlapping open PRs. A task absent from `main` may be **PENDING PR**; it is not yet recorded.
-3. Confirm task ID, dependencies, authorization and conflicts. Adding a task or discussing an idea is **not** authorization to implement it. The owner approves work, sensitive changes, merges and releases.
-4. For authorized writes, use a fresh main-based branch, small testable scope, a checked PR, and explicit evidence. Do not override branch protection or silently resolve conflicts.
+2. Read the compact AGENTS entry point, current TD entry and checkpoint. Verify current main and overlapping PRs. Retrieve only complete applicable rule sections and their prerequisites and exceptions; skip unrelated history. Hold the affected action if required rules are missing or conflict. A task absent from `main` may be **PENDING PR**; it is not yet recorded.
+3. Confirm task ID, dependencies, authorization and conflicts. Adding a task or discussing an idea is **not** authorization to implement it. The owner approves scope and reserved or sensitive actions. A routine merge or deployment already covered by that scope need not be approved again; all exact independent review, required checks, project release controls and explicit holds remain mandatory.
+4. For authorized writes, reuse a verified existing task branch when safe; otherwise start from fresh main. Use a small testable scope, a checked PR, and explicit evidence. Do not override branch protection or silently resolve conflicts.
 5. After verification, record files, commit/PR, checks (PASS / FAIL / NOT RUN), remaining blockers and one exact next step. Remove completed tasks from TD only after checked integration and remote `main` readback. Distinguish local, pushed, PR, merged and deployed.
 
 For read-only requests, do not open unnecessary branches. If an action is unavailable, state so; never assume another agent executed it.
 
 ## Vocabulary and attribution
+
+A verified, correctly addressed handoff may route the next unfinished step without a second prompt only when existing Owner authorization, task, worker, scope and checkpoint still match. It never grants fresh authority, changes a read-only command into execution, or overrides a specific hold or STOP.
 
 - **Owner** = human project owner and final approver.
 - **chat** = regular ChatGPT conversation. “I'll ask chat” means this, not CW or Codex.

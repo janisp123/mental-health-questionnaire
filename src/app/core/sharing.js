@@ -1,7 +1,7 @@
 /* Public questionnaire invitation only. No session, report or saved-data inputs. */
 (function(root){
 "use strict";
-const url="https://janisp123.github.io/mental-health-questionnaire/";
+const url="https://questionnaire.paegle.dev/";
 function content(ui){return {title:ui.shareTitle,text:ui.shareMessage,url};}
 function copyText(ui){return ui.shareMessage+"\n"+url;}
 async function deliver(kind,ui,{field,status}){

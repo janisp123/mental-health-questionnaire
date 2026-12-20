@@ -1,18 +1,18 @@
 # Multilanguage mental health questionnaire
 
-**[Open questionnaire in your browser](https://janisp123.github.io/mental-health-questionnaire/questionnaire/)**
+**[Open questionnaire in your browser](https://questionnaire.paegle.dev/questionnaire/)**
 
 A free, multilanguage questionnaire for adults preparing for a mental-health appointment, with **over 700 questions in more than 10 sections**. It helps you organize what you want to discuss with a healthcare professional. **It is not a diagnostic or validated screening tool.** It does not calculate a screening score.
 
-This is a hobby project by Janis Paegle, developed with ChatGPT and Codex assistance while exploring what AI can help build. It is available to try, with its review limitations described below.
+This is a hobby project developed with ChatGPT and Codex assistance. It is available to try, with its review limitations described below.
 
-**Current version: v0.2.19.** The browser version and offline download use the same questionnaire. Save a progress file manually before closing or reloading if you want to continue later.
+**Current version: v0.2.29.** The web questionnaire saves completed answers in this browser by default. Choose Continue to resume or turn off autosave on a shared device. The offline download still uses manual progress files.
 
 [![Multilanguage checks](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml/badge.svg?branch=main)](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml)
 
 ## Why this hosting
 
-GitHub Pages serves the questionnaire files; no account or application backend is needed. The questionnaire runs in the browser and the offline HTML remains available. The portfolio links to the demo rather than hosting a second copy. [Portfolio hosting choices](https://github.com/janisp123#why-i-host-projects-differently).
+GitHub Pages serves the static website and browser questionnaire; no account or application backend is needed. The self-contained HTML remains available for offline use. The hobby homepage links to the questionnaire instead of maintaining another copy.
 
 ## Download and open
 
@@ -40,7 +40,7 @@ The questionnaire runs offline and sends no answers. Clinician reports and proje
 
 Clinician reports use a draft review order, which is not a clinical risk score. See the [change history](docs/CHANGELOG.md) for individual updates and [release policy](docs/RELEASE_POLICY.md) for verification limits.
 
-Landing page languages: [English](https://janisp123.github.io/mental-health-questionnaire/) · [Latviešu](https://janisp123.github.io/mental-health-questionnaire/lv/) · [Русский](https://janisp123.github.io/mental-health-questionnaire/ru/).
+Landing page languages: [English](https://questionnaire.paegle.dev/) · [Latviešu](https://questionnaire.paegle.dev/lv/) · [Русский](https://questionnaire.paegle.dev/ru/).
 
 ## Questions about depression before an appointment
 
@@ -48,7 +48,7 @@ If you are looking for a free offline questionnaire to help describe low mood be
 
 It is an appointment-preparation aid, **not a validated depression screening test**. It does not diagnose depression, calculate a depression score or rule out a condition. Its diagnostic accuracy has not been established. You can seek professional help without completing it.
 
-**[Read the public questionnaire overview](https://janisp123.github.io/mental-health-questionnaire/)** for depression-related appointment questions, download instructions and privacy details. [Publication/indexing instructions](docs/discovery-preview/LAUNCH.md) record the hosting and search-verification limits.
+**[Read the public questionnaire overview](https://questionnaire.paegle.dev/)** for depression-related appointment questions, download instructions and privacy details. [Publication/indexing instructions](docs/discovery-preview/LAUNCH.md) record the hosting and search-verification limits.
 
 ## Technical overview
 
@@ -74,7 +74,7 @@ Another experiment: [Language Learning App](https://github.com/janisp123/languag
 
 - [Browse the application source](src/app/)
 - [Current package files, source revision and checksums](MH_Public_version/manifest.json)
-- [Version snapshot](https://github.com/janisp123/mental-health-questionnaire/tree/review/v0.2.19)
+- [Version source snapshot](https://github.com/janisp123/mental-health-questionnaire/tree/d210e51560ac5a6db98fcfb79c220fedaa1a2cfe)
 
 ## Development
 
@@ -85,8 +85,8 @@ python -m pip install -r tools/review-requirements.txt playwright
 python -m playwright install chromium
 python tools/run_checks.py
 python tools/build_questionnaire.py
-python tools/build_review_package.py --output-dir dist/review-0.2.19
-python tools/verify_review_package.py dist/review-0.2.19 --with-zip
+python tools/build_review_package.py --output-dir dist/review-0.2.29
+python tools/verify_review_package.py dist/review-0.2.29 --with-zip
 ```
 
 The normal HTML output is `dist/QUESTIONNAIRE_LV_EN_RU_UK_NOT_RELEASED.html`. Package destinations are never overwritten. CI runs the same checks on PRs to main and on main, then uploads the matching multilanguage package.
@@ -97,7 +97,7 @@ Read [feature/module contracts](docs/FEATURE_DEVELOPMENT.md), [architecture](doc
 
 This is a technical-review project. Human language review, clinical review and physical-device verification remain separate requirements. Main adoption does not establish clinical validation. Anyone may use the questionnaire for free, including clinicians during appointments. Source/content reuse terms are separate: no general license has been granted.
 
-Use synthetic data in public issues/tests; never post patient answers or recovery files. Project feedback: janis.paegle.email@gmail.com. See [contribution guidance](CONTRIBUTING.md) and the [future-ideas parking lot](docs/FUTURE_IDEAS.md), which is not an approved feature roadmap.
+Use synthetic data in public issues/tests; never post patient answers or recovery files. Project feedback: janis@paegle.dev. See [contribution guidance](CONTRIBUTING.md) and the [future-ideas parking lot](docs/FUTURE_IDEAS.md), which is not an approved feature roadmap.
 
 ## Developer coordination
 

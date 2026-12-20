@@ -1,3 +1,35 @@
+### 2026-12-09 · v0.2.29: Clearer timeframes and answer explanations
+
+Source candidate: put complete explanations directly on 40 frequency scales and 12 compatible interference scales, including the caregiving impact question. On reviewed 28-day scales use “the past month (the last 28 days)” without changing the source recall window. Preserve original frequency ranges, stored codes, reports, support, and saved progress.
+
+### 2026-12-09 · v0.2.28: Plain-language frequency estimates
+
+Source candidate: add estimation cues and optional original intervals to 40 day-frequency questions in four languages. The question bank, answer meanings, existing reports, safety paths and saved-progress format stay unchanged. See [answer scale review](ANSWER_SCALE_REVIEW.md).
+
+### 2026-12-08 · v0.2.26: Browser-tab icon
+
+Add an embedded light/dark-aware icon. Questions, guide content, and autosave are unchanged.
+
+### 2026-12-07 · v0.2.25: Account-free browser autosave
+
+Save committed answers and resume locally on a dedicated HTTPS origin. Default on with first-screen notice, controls to disable or delete, and manual files retained. Do not enable on a shared origin; other same-origin applications can access browser storage. No network or data collection is added.
+
+### 2026-12-07 · v0.2.23: one-line Support and shorter help
+
+Reduce in-app information and public landing copy further. The Support section is one emergency sentence; automatic safety prompts and questionnaire content are unchanged.
+
+### 2026-12-07 · Questionnaire information sections — STARTED
+
+Shorten the landing page and expandable in-app information, retaining the non-diagnostic, support, consent, and private-file safeguards. Branch `fix/short-questionnaire-information` starts from live v0.2.21 delivery `a392b6d4`. No question, answer, report, or feedback processing changes. [PR #92](https://github.com/janisp123/mental-health-questionnaire/pull/92) uses a five-step app guide, shorter help/privacy and feedback copy, and six compact landing sections. Version 0.2.22 is a source candidate; the verified app and Drive pair remain v0.2.21. Next: final checked-PR review and explicit publication decision.
+
+### 2026-12-07 · v0.2.21: shorter first screen
+
+Shortened the opening in all four languages, removed the updates list from the UI, and displayed the current app version. Support, instructions, file actions, question bank, clinical report logic, feedback contact and contributor wording remain unchanged. The Drive pair was verified; Pages is checked separately.
+
+### 2026-12-07 · v0.2.20: project contact
+
+Use the work mailbox for project feedback in all questionnaire languages. The email action still opens a draft for separate project feedback only; questions, answers, reports for clinicians and progress files are unchanged. The Drive copy was replaced and verified; GitHub Pages publication is checked separately.
+
 ## 2026-11-18 — Shared AI project protocol v1.0 (chat; documentation/CI only)
 
 Owner-requested canonical TD preflight, chat/cw/codex vocabulary, separate decision/playbook files, PR checklist, automated structural check and future-project setup guidance. Preserved all pending TD items and questionnaire-specific privacy/clinical/release gates. This update does not modify questionnaire code, medical text, translations, reports, review package or public release. GitHub PR and CI determine integration status; no publication claimed.
@@ -1118,3 +1150,18 @@ Source checkpoint `af67cf0f5bf13b0fd155cd75232d0e99bce0f467` produced a clean (`
 ## 2026-11-30 — MEMORY-001 STARTED (chat)
 
 Owner approved shared memory upgrade; baseline 05826964c935718f4ddcb9c75e9bf935878b5954. Documentation-only candidate; verified source PR pointers, previous checkpoint retained at exact revision. No questionnaire content, release, data or workflow changes. Tests NOT RUN at start.
+
+### 2026-12-10 · App footer credit — LOCAL VERIFIED (not released)
+
+The app credit uses paegle.dev · 2026. A phone-sized browser verified the link opens separately without a referrer. No publication.
+Source-only branding update; no question content, clinical routing, reports or live review package changed.
+
+### 2026-12-10 · App footer browser checks — STARTED
+
+Correct the browser-test selectors and expectations for the draft footer. No runtime, distribution package or release changes in this follow-up.
+
+Focused Chromium test verified all four locales and preserved feedback, recovery, and report behavior; no clinical or routing logic changed. GitHub checks pending; draft only.
+
+### 2026-12-11 — Priority 1 Guided handoff reconciliation (Dot)
+
+STARTED at `c631d7d6bcd3aba9df2ee3da0a5b95dd3e93b650` with owner approval for documentation only. Record the distinct Work/Codex review outcomes at Guided `6705e89070043a4b35c7e4ce66f3cb4b8e2084c2` and keep publication on HOLD. No app, clinical text, distribution or release changes. Pilot/runtime checks were not rerun by this documentation change.

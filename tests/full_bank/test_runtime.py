@@ -23,9 +23,17 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     page, errors, network = open_page(browser, html_path)
 
     data = page.locator("#questionnaire-data").evaluate("el => JSON.parse(el.textContent)")
-    assert "izlaidiet jautājumus, kas šķiet atbilstoši" in data["ui"]["lv"]["guideBody"].lower()
-    assert "skip questions that seem fine" in data["ui"]["en"]["guideBody"].lower()
-    assert "пропускайте подходящие вопросы" in data["ui"]["ru"]["guideBody"].lower()
+    # The compact guide keeps both actions: skip a question and flag unclear wording.
+    guide_actions = {
+        "lv": ("izlaidiet jebkuru jautājumu", "atzīmējiet neskaidru"),
+        "en": ("skip any question", "flag unclear"),
+        "ru": ("пропустить любой вопрос", "отметить неясную"),
+        "uk": ("пропустіть будь-яке запитання", "позначте неясне"),
+    }
+    for locale, actions in guide_actions.items():
+        steps = data["ui"][locale]["guideBody"].splitlines()
+        assert len(steps) == 5
+        assert all(action in steps[0].lower() for action in actions), locale
     assert len(data["groups"]) == 15
     questions = [q for group in data["groups"] for q in group["questions"]]
     assert len(questions) == 718
