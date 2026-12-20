@@ -1165,3 +1165,7 @@ Focused Chromium test verified all four locales and preserved feedback, recovery
 ### 2026-12-11 — Priority 1 Guided handoff reconciliation (Dot)
 
 STARTED at `c631d7d6bcd3aba9df2ee3da0a5b95dd3e93b650` with owner approval for documentation only. Record the distinct Work/Codex review outcomes at Guided `6705e89070043a4b35c7e4ce66f3cb4b8e2084c2` and keep publication on HOLD. No app, clinical text, distribution or release changes. Pilot/runtime checks were not rerun by this documentation change.
+
+### 2026-12-20 — E4 question-focus proposal (Codex archive)
+
+Archive prepared from `033252d124c27b862f87a750bf3d820b5686bdb5`. The read-only proposal is COMPLETE. This records the delivered review in TD history without repeating it or authorizing runtime work.
