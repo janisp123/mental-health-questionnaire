@@ -12,7 +12,7 @@ This is a hobby project developed with ChatGPT and Codex assistance. It is avail
 
 ## Why this hosting
 
-GitHub Pages serves the static website and browser questionnaire; no account or application backend is needed. The self-contained HTML remains available for offline use. The hobby homepage links to the questionnaire instead of maintaining another copy.
+The website and browser questionnaire are static files; no account or application backend is needed. The self-contained HTML remains available for offline use. The hobby homepage links to the questionnaire instead of maintaining another copy.
 
 ## Download and open
 
