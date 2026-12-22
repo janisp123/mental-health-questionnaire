@@ -1189,3 +1189,7 @@ Add a localized dark mode switch beside the language menu on both visit forms. T
 ### 2026-12-22 · v0.2.31 navigation
 
 [PR #117](https://github.com/janisp123/mental-health-questionnaire/pull/117) also adds a one-second auto-continue switch, off by default, and a shortcut below Skip that opens a partial report. The observer route now waits for Continue when automatic advance is off. Users can return to the same question. The language selector has no globe icon. Synthetic Chromium checks cover selection changes, cancellation, multi-select input and early reports on both routes.
+
+### 2026-12-22 · v0.2.31 download verification
+
+Both delivered files match the checked package from tree `cd83a62a626d205b729bbfa287e42875cfe931d5`. The [evidence](review/checks/2026-12-22-visit-dark-mode-drive-sync.json) records the revisions, CI checks and SHA-256 values. The previous pair remains in the archive. Website verification is separate.

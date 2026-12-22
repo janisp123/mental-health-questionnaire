@@ -597,21 +597,21 @@
     "folder_url": "https://drive.google.com/drive/folders/1BUlc5W7tRw06JOUE250wCuTe-1ick9xb",
     "purpose": "VISIT_PREPARATION_ONLY",
     "reference_language": "lv",
-    "version": "0.2.30",
-    "source_commit": "c18abe323522351d0edfc636ff254b808bf5dee1",
+    "version": "0.2.31",
+    "source_commit": "ae5f7eaf73a37edc792e01d3d9ab3d81da341ac2",
     "verified_date": "2026-12-22",
     "auto_sync": false,
-    "synchronization": "VERIFIED: v0.2.30 HTML and PDF read back byte-for-byte. IDs, folder and sharing preserved.",
+    "synchronization": "VERIFIED: v0.2.31 HTML and PDF read back byte-for-byte. IDs, folder and sharing preserved.",
     "files": [
       {
         "id": "1l7d0SQef5RneOCMeXfcsA0czmGzxBlb9",
-        "name": "Mental_Health_Questionnaire_v0.2.30.html",
-        "bytes": 1806746,
-        "sha256": "9e42a07259570963fa2ecc00d48c963829b67d04176e9c87eae7367f65feefef"
+        "name": "Mental_Health_Questionnaire_v0.2.31.html",
+        "bytes": 1820864,
+        "sha256": "ee976d0d11893e498c7e2df7ae67a3c9569ea3adb0ea4a95ca0868f9a167bb25"
       },
       {
         "id": "1JIpyYvgB5pAJSYc5cHQJa9lDEDlNU3g8",
-        "name": "Mental_Health_Questionnaire_Guide_v0.2.30.pdf",
+        "name": "Mental_Health_Questionnaire_Guide_v0.2.31.pdf",
         "bytes": 50638,
         "sha256": "bb2aafad746919235dab6ed05410898059d75797d4c36af4baf7dbb26b21a633"
       }
@@ -626,7 +626,7 @@
       "uk"
     ],
     "source_readme": "docs/review/GUIDE_LV_EN_RU_UK.md",
-    "promotion_commit": "09173e5d8f83045cc8bb31f80eeea2eb52cb7cf0",
+    "promotion_commit": "448d3125757ef5de8741f761c88c82d8eb4a5378",
     "last_built_date": "2026-12-22",
     "observer_questions": 97
   }
