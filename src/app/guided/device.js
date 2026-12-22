@@ -11,6 +11,14 @@ root.GuidedDevice=function (bank,engine,languages) {
   }
  }catch{storage=null;error=true;}
  const preferenceKey="paegle-questionnaire-guided-autosave-v1";
+ // Inherit an existing opt-out without ever opening the old answer record.
+ function savingEnabled(){
+  if(!storage)return false;
+  try{
+   const setting=storage.getItem(preferenceKey)??storage.getItem("paegle-questionnaire-autosave-v1");
+   return setting===null||setting==="on";
+  }catch{error=true;return false;}
+ }
  const by=new Map(bank.groups.flatMap(g=>g.questions).map(q=>[q.id,q]));
  const modules=new Set(bank.modules);
  const fields=new Set(Object.keys(bank.ui.en.medicine.fields));
@@ -59,23 +67,23 @@ root.GuidedDevice=function (bank,engine,languages) {
  }
  return {
   available:()=>!!storage,
-  enabled:()=>{try{return !!storage&&storage.getItem(preferenceKey)!=="off";}catch{error=true;return false;}},
+  enabled:savingEnabled,
   setEnabled:value=>{
    if(!storage)return false;
    try{
     if(storage.getItem(key)!==raw){error=true;return false;}
-    if(value)storage.removeItem(preferenceKey);
+    if(value)storage.setItem(preferenceKey,"on");
     else {storage.setItem(preferenceKey,"off");storage.removeItem(key);raw=null;}
     error=false;return true;
    }catch{error=true;return false;}
   }, hasRaw:()=>raw!==null, failed:()=>error||(raw!==null&&!decode(raw)),
   resume:()=>{
-   try{if(!storage||storage.getItem(preferenceKey)==="off")return null;if(storage.getItem(key)!==raw){error=true;return null;}return decode(raw);}
+   try{if(!savingEnabled())return null;if(storage.getItem(key)!==raw){error=true;return null;}return decode(raw);}
    catch{error=true;return null;}
   },
   save:(state,lang,current)=>{
    if(!storage||!Object.keys(state.answers).length)return;
-   try{if(storage.getItem(preferenceKey)==="off")return;}catch{error=true;return;}
+   if(!savingEnabled())return;
    const json=JSON.stringify({version:2,lang,current,answers:state.answers,draftAnswers:state.draftAnswers??{},depth:state.depth,seen:state.seen??{}});
    if(!decode(json)){error=true;return;}
    if(json!==raw)replace(json);

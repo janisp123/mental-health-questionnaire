@@ -33,7 +33,7 @@ Answers stay in your browser. The hosted adult questionnaire can save progress o
 - Record observations about a child or adult without guessing what they are thinking.
 - Review your answers before printing a report. A deliberate refusal appears in the report. Blank, skipped and unasked questions are left out.
 
-Earlier progress files belong to the previous version. Use your original copy to open them. The new form leaves earlier browser saves untouched and uses its own storage.
+Earlier progress files belong to the previous version. Use your original copy to open them. The new form leaves earlier browser saves untouched and respects your previous autosave opt-out. To remove all local saves for this website, clear the site’s data in your browser settings. This also removes current progress.
 
 Landing page languages: [English](https://questionnaire.paegle.dev/) · [Latviešu](https://questionnaire.paegle.dev/lv/) · [Русский](https://questionnaire.paegle.dev/ru/).
 

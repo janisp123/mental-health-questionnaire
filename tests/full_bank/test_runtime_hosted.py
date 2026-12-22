@@ -102,6 +102,22 @@ def check_visit_storage(browser,path):
    assert page.evaluate('k=>localStorage.getItem(k)',guided_key) is None
    assert page.evaluate('k=>localStorage.getItem(k)',legacy_key)=='legacy-fixture'
    assert requests==[('GET',url),('GET',url)],requests
+   # Returning visitor disabled saving in the previous release.
+   page.evaluate("""()=>{
+    localStorage.removeItem("paegle-questionnaire-guided-autosave-v1");
+    localStorage.setItem("paegle-questionnaire-autosave-v1","off");
+   }""")
+   page.reload()
+   start_self(page,True)
+   assert page.evaluate('k=>localStorage.getItem(k)',guided_key) is None
+   page.locator('#guided-toggle-save').click()
+   assert page.evaluate('k=>localStorage.getItem(k)',guided_key)
+   assert page.evaluate("localStorage.getItem('paegle-questionnaire-autosave-v1')")=='off'
+   assert page.evaluate('k=>localStorage.getItem(k)',legacy_key)=='legacy-fixture'
+   page.reload()
+   act(page,'me')
+   assert page.locator('#guided-resume').is_visible()
+   assert requests==[('GET',url)]*4,requests
   else:
    if page.url.startswith('file:'):
     assert page.evaluate('localStorage.length+sessionStorage.length')==0
