@@ -1175,3 +1175,7 @@ Guided-only HTML `b19859d4b92747054fe07150fa7c0474c198397c5a849fd4d0ed588e7219d7
 ### 2026-12-22 · Visit preparation v0.2.30
 
 On the guided branch a8b275b, add an alternative age-adapted observation form, keep the short adult flow, and replace the package entry point. The visit tool does not diagnose. New regressions exercise both paths, stale answers, local-only storage, age boundaries and time of an event. Previous distribution metadata is preserved until verified delivery.
+
+### 2026-12-22 · v0.2.30 download verification
+
+Both delivered files match the verified v0.2.30 package from the checked tree `0fd79d0229588ebdfbda6cfbfb35618325d9c303`. The [evidence](review/checks/2026-12-22-visit-preparation-drive-sync.json) records the revisions and both SHA-256 values. The previous pair remains in the archive. Website verification is separate.

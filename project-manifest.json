@@ -1,6 +1,6 @@
 {
   "schema": "mental-health-questionnaire-current-index-v2",
-  "updated_date": "2026-12-07",
+  "updated_date": "2026-12-22",
   "repository": "janisp123/mental-health-questionnaire",
   "development_branch": "main",
   "distribution_branch": "main",
@@ -595,25 +595,25 @@
   "review_distribution": {
     "provider": "Google Drive",
     "folder_url": "https://drive.google.com/drive/folders/1BUlc5W7tRw06JOUE250wCuTe-1ick9xb",
-    "purpose": "PROFESSIONAL_TECHNICAL_REVIEW_CANDIDATE_NOT_PUBLIC_RELEASE",
+    "purpose": "VISIT_PREPARATION_ONLY",
     "reference_language": "lv",
-    "version": "0.2.29",
-    "source_commit": "79a8f10a37f52f039565a9318fdf7517fe4a0b99",
-    "verified_date": "2026-12-09",
+    "version": "0.2.30",
+    "source_commit": "c18abe323522351d0edfc636ff254b808bf5dee1",
+    "verified_date": "2026-12-22",
     "auto_sync": false,
-    "synchronization": "VERIFIED: v0.2.29 HTML/PDF read back byte-identical; IDs, folder and sharing preserved.",
+    "synchronization": "VERIFIED: v0.2.30 HTML and PDF read back byte-for-byte. IDs, folder and sharing preserved.",
     "files": [
       {
         "id": "1l7d0SQef5RneOCMeXfcsA0czmGzxBlb9",
-        "name": "Mental_Health_Questionnaire_v0.2.29.html",
-        "bytes": 1643239,
-        "sha256": "5fdd75fc69bc0d1bc555b44061aad22fcfd8f20f2626e535a6f12b4d39ada1d6"
+        "name": "Mental_Health_Questionnaire_v0.2.30.html",
+        "bytes": 1806746,
+        "sha256": "9e42a07259570963fa2ecc00d48c963829b67d04176e9c87eae7367f65feefef"
       },
       {
         "id": "1JIpyYvgB5pAJSYc5cHQJa9lDEDlNU3g8",
-        "name": "Mental_Health_Questionnaire_Guide_v0.2.29.pdf",
-        "bytes": 50225,
-        "sha256": "bd61c8e96638553fb02119047e8d973f373c86f37d624dbca0309af59693f354"
+        "name": "Mental_Health_Questionnaire_Guide_v0.2.30.pdf",
+        "bytes": 50638,
+        "sha256": "bb2aafad746919235dab6ed05410898059d75797d4c36af4baf7dbb26b21a633"
       }
     ],
     "source_modules": 48,
@@ -626,7 +626,8 @@
       "uk"
     ],
     "source_readme": "docs/review/GUIDE_LV_EN_RU_UK.md",
-    "promotion_commit": "79a8f10a37f52f039565a9318fdf7517fe4a0b99",
-    "last_built_date": "2026-12-09"
+    "promotion_commit": "09173e5d8f83045cc8bb31f80eeea2eb52cb7cf0",
+    "last_built_date": "2026-12-22",
+    "observer_questions": 97
   }
 }

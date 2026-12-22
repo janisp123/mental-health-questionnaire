@@ -1,0 +1,38 @@
+{
+  "verified_at": "2026-12-22T13:03:00.565Z",
+  "version": "0.2.30-visit-preparation",
+  "source_commit": "c18abe323522351d0edfc636ff254b808bf5dee1",
+  "source_tree": "0fd79d0229588ebdfbda6cfbfb35618325d9c303",
+  "source_dirty": false,
+  "checked_head": "39625e283873ebe9760a6a2340d96a54f46c4a67",
+  "main_merge": "09173e5d8f83045cc8bb31f80eeea2eb52cb7cf0",
+  "implementation_pr": 115,
+  "files": [
+    {
+      "id": "1l7d0SQef5RneOCMeXfcsA0czmGzxBlb9",
+      "name": "Mental_Health_Questionnaire_v0.2.30.html",
+      "bytes": 1806746,
+      "sha256": "9e42a07259570963fa2ecc00d48c963829b67d04176e9c87eae7367f65feefef",
+      "parents_preserved": true,
+      "permissions_preserved": true,
+      "verified_byte_identical": true
+    },
+    {
+      "id": "1JIpyYvgB5pAJSYc5cHQJa9lDEDlNU3g8",
+      "name": "Mental_Health_Questionnaire_Guide_v0.2.30.pdf",
+      "bytes": 50638,
+      "sha256": "bb2aafad746919235dab6ed05410898059d75797d4c36af4baf7dbb26b21a633",
+      "parents_preserved": true,
+      "permissions_preserved": true,
+      "verified_byte_identical": true
+    }
+  ],
+  "verification_method": "Read both Drive files after replacement. Compared complete bytes with the checked release and checked SHA-256, folder and access settings.",
+  "ci_runs": [
+    51062247357,
+    51062247306,
+    51062247536,
+    51062247330
+  ],
+  "scope": "Software checks only. This tool prepares notes for a visit and provides no diagnosis."
+}
