@@ -3,8 +3,8 @@
 ## Current state
 
 - **Visit Preparation Tool v0.2.30** in [#115](https://github.com/janisp123/mental-health-questionnaire/pull/115) builds the short adult form and age-adapted observer form together. Earlier [#110](https://github.com/janisp123/mental-health-questionnaire/pull/110) is independent and remains unpublished. The report now records a deliberate refusal separately from a skipped or unasked question. No diagnostic, scoring or validation claims.
-- The previous delivery is v0.2.29 from [#106](https://github.com/janisp123/mental-health-questionnaire/pull/106). [Drive evidence](review/checks/2026-12-09-clearer-wording-drive-sync.json). Verify subsequent delivery and hosted publication independently.
-- **Next action** after checked integration is packaging from main and verifying the unchanged Drive IDs before dispatching Pages.
+- **Downloads verified** at v0.2.30. Both [Drive files](review/checks/2026-12-22-visit-preparation-drive-sync.json) match the built files from [the integrated source](https://github.com/janisp123/mental-health-questionnaire/commit/09173e5d8f83045cc8bb31f80eeea2eb52cb7cf0). The previous pair is preserved at [v0.2.29](../archive/four-language/v0.2.29/manifest.json). No clinical or physical-device compatibility claim.
+- **Next action** after this delivery record merges is to run Publish questionnaire website on main and verify both options on the live page. A Drive receipt does not establish Pages deployment.
 
 - MEMORY-001 documentation verification: [PR #84](https://github.com/janisp123/mental-health-questionnaire/pull/84) merged at `1ff87e8d26d97c9915eaef536577ca329e654b74`; remote main readback verified. Existing clinical/privacy gates unchanged.
 
