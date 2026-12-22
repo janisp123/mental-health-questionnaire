@@ -29,7 +29,8 @@ class ReviewPackageTests(unittest.TestCase):
         self.assertEqual(text.count("HTML"), 4)
         for opening in ("atveriet", "open it in your browser", "откройте", "відкрийте"):
             self.assertIn(opening, text)
-        for notice in ("neapkopo", "does not collect", "не собирает", "не збирає",
+        for notice in ("Atbildes netiek automātiski nosūtītas", "Answers are not sent automatically",
+                       "Ответы не отправляются автоматически", "Відповіді не надсилаються автоматично",
                        "nav paredzēta", "not intended", "не предназначено", "не призначений",
                        "tikai medicīnas speciālists", "Only a medical professional",
                        "только медицинский специалист", "лише медичний фахівець"):
@@ -54,6 +55,7 @@ class ReviewPackageTests(unittest.TestCase):
             manifest = json.loads((folder / "manifest.json").read_text())
             self.assertEqual(manifest["languages"], ["lv", "en", "ru", "uk"])
             self.assertEqual(manifest["question_count"], 718)
+            self.assertEqual(manifest["observer_question_count"], 97)
             self.assertEqual(len(manifest["files"]), 2)
             self.assertEqual(len(manifest["source_commit"]), 40)
             version = re.match(r"\d+\.\d+\.\d+", manifest["version"]).group()

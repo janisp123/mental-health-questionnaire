@@ -1,10 +1,10 @@
 # Current working checkpoint
 
-## Current state (replace, do not append)
+## Current state
 
-- **Current next action — Guided review on hold:** verify the exact head of [draft #110](https://github.com/janisp123/mental-health-questionnaire/pull/110) and reconcile the clinician report's declined-vs-unasked behavior before any source or release decision. [Review evidence and limits](GUIDED_REVIEW_RECORD.md). No merge or publication. Prepared as docs-only Priority 1 reconciliation; the Full product and release receipts stay separate.
-
-- Current delivery: v0.2.29 technical review candidate; [clearer answer wording #106](https://github.com/janisp123/mental-health-questionnaire/pull/106). The reviewed frequency and interference choices explain what each option means without changing the saved responses or report logic. [Drive readback](review/checks/2026-12-09-clearer-wording-drive-sync.json). Verify GitHub Pages independently.
+- **Visit Preparation Tool v0.2.30** in [#115](https://github.com/janisp123/mental-health-questionnaire/pull/115) builds the short adult form and age-adapted observer form together. Earlier [#110](https://github.com/janisp123/mental-health-questionnaire/pull/110) is independent and remains unpublished. The report now records a deliberate refusal separately from a skipped or unasked question. No diagnostic, scoring or validation claims.
+- The previous delivery is v0.2.29 from [#106](https://github.com/janisp123/mental-health-questionnaire/pull/106). [Drive evidence](review/checks/2026-12-09-clearer-wording-drive-sync.json). Verify subsequent delivery and hosted publication independently.
+- **Next action** after checked integration is packaging from main and verifying the unchanged Drive IDs before dispatching Pages.
 
 - MEMORY-001 documentation verification: [PR #84](https://github.com/janisp123/mental-health-questionnaire/pull/84) merged at `1ff87e8d26d97c9915eaef536577ca329e654b74`; remote main readback verified. Existing clinical/privacy gates unchanged.
 

@@ -1,0 +1,172 @@
+#observe {
+  color-scheme:light;
+  --ink:#16352f;
+  --sub:#46625b;
+  --green:#0b5b4b;
+  --edge:#bfd5cc;
+  --pale:#eaf5ee;
+  --focus:#0657ab;
+  min-height:100vh;
+  min-height:100svh;
+  background:linear-gradient(180deg,#edf6f1,#f6f9f6 36rem);
+  margin:0;
+  padding:0 clamp(.75rem,4vw,2rem) 2rem;
+  color:var(--ink);
+  font:1rem/1.53 system-ui,-apple-system,"Segoe UI",sans-serif;
+  overflow-wrap:anywhere;
+  accent-color:var(--green);
+}
+#observe[hidden],#observe [hidden]{display:none!important}
+#observe *,#observe *::before,#observe *::after{box-sizing:border-box;min-width:0}
+#observe header,#observe main{width:100%;max-width:45rem;margin-inline:auto}
+#observe header,#observe .brand,#observe .meta,#observe .actions,#observe .age{
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+}
+#observe header,#observe .meta{justify-content:space-between}
+#observe header{padding:1.1rem 0 1.65rem;gap:.45rem;flex-wrap:wrap}
+#observe .brand{flex:1 1 8rem;color:var(--green);font-weight:730;letter-spacing:-.02em;line-height:1.22}
+#observe .brand svg{flex:none;width:1.625rem;height:1.625rem}
+#observe button,#observe input,#observe select,#observe textarea{
+  max-width:100%;
+  min-height:46px;
+  padding:.65rem .85rem;
+  border:1px solid #79988d;
+  border-radius:.72rem;
+  background:#fff;
+  color:var(--ink);
+  font:inherit;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+#observe button,#observe summary,#observe select{cursor:pointer;touch-action:manipulation}
+#observe select.lang{flex:none;max-width:100%;min-height:44px;padding:.5rem;border-color:var(--edge)}
+#observe a,#observe summary{color:var(--green);text-underline-offset:.2em}
+#observe summary{min-height:44px;padding:.65rem 0;font-weight:650}
+#observe details{margin:.65rem 0}
+#observe :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#observe :is(h1,h2)[tabindex="-1"]:focus{outline:none}
+#observe button:disabled{opacity:.6;cursor:default}
+#observe h1,#observe h2,#observe h3,#observe p{margin:0 0 .85rem}
+#observe h1,#observe h2,#observe h3{line-height:1.23;letter-spacing:-.024em;text-wrap:pretty}
+#observe h1{font-size:clamp(1.7rem,5.4vw,2.4rem);font-weight:740}
+#observe h2{font-size:clamp(1.3rem,4.2vw,1.65rem);font-weight:705}
+#observe h3{font-size:1.07rem;letter-spacing:-.01em}
+#observe .lead,#observe .muted,#observe .hint,#observe .meta{color:var(--sub)}
+#observe .lead{font-size:clamp(1rem,2.6vw,1.11rem);line-height:1.55}
+#observe .muted,#observe .meta{font-size:.91rem}
+#observe .eyebrow{color:var(--green);font-size:.84rem;letter-spacing:.055em;font-weight:730;margin:0 0 .52rem}
+#observe .modes,#observe .choices{display:grid;grid-template-columns:minmax(0,1fr)}
+#observe .modes{gap:.9rem;margin:1.5rem 0}
+#observe button.mode{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(.65rem,2vw,1rem);
+  padding:clamp(1rem,3vw,1.4rem);
+  text-align:start;
+  border:1px solid var(--edge);
+  border-radius:1.15rem;
+  box-shadow:0 3px 8px #183f2907;
+}
+#observe .mode svg{box-sizing:content-box;width:1.5rem;height:1.5rem;padding:.7rem;border-radius:.9rem;color:var(--green);background:var(--pale)}
+#observe .mode strong,#observe .mode small{display:block}
+#observe .mode strong{font-size:clamp(1.09rem,3.8vw,1.3rem);letter-spacing:-.015em;line-height:1.24}
+#observe .mode small{font-size:.956rem;line-height:1.45;color:var(--sub);margin-top:.26rem}
+#observe .mode .arrow{color:var(--green);font-size:1.8rem;line-height:1;font-weight:450}
+#observe .notice,#observe .alert{margin:1rem 0;padding:.85rem 1rem;border-radius:.35rem .7rem .7rem .35rem;font-size:.965rem;line-height:1.49}
+#observe .notice{color:#634208;background:#fff6e3;border-inline-start:4px solid #b88120}
+#observe .alert,#observe .error{color:#7d241b}
+#observe .alert{background:#fff1ec;border-inline-start:4px solid #b2442e}
+#observe :is(.notice,.alert) a{color:inherit}
+#observe .panel,#observe article.summary{
+  background:#fff;
+  padding:clamp(1rem,4vw,2rem);
+  border:1px solid var(--edge);
+  border-radius:1.16rem;
+  box-shadow:0 5px 16px #113b2906;
+}
+#observe .meta{font-weight:620;line-height:1.35;flex-wrap:wrap}
+#observe .meta .link{min-height:44px;padding:.25rem .1rem}
+#observe progress{
+  display:block;
+  appearance:none;
+  width:100%;
+  height:.4rem;
+  border:0;
+  border-radius:99px;
+  overflow:hidden;
+  color:var(--green);
+  background:var(--pale);
+  margin:.28rem 0 1.45rem;
+}
+#observe progress::-webkit-progress-bar{background:var(--pale)}
+#observe progress::-webkit-progress-value{background:var(--green);border-radius:99px}
+#observe progress::-moz-progress-bar{background:var(--green);border-radius:99px}
+#observe .choices{gap:.58rem;margin:1.1rem 0 .8rem}
+#observe button.choice{padding:.82rem 1rem;text-align:start;font-weight:550;min-height:50px}
+#observe button.choice.picked,#observe button.choice[aria-pressed=true]{
+  background:var(--pale);
+  color:var(--green);
+  border-color:var(--green);
+  box-shadow:inset 4px 0 var(--green);
+  font-weight:690;
+}
+#observe .age{margin:1.05rem 0;flex-wrap:wrap}
+#observe .age input{flex:1 1 5.5rem;width:100%}
+#observe .age select{flex:2 1 9rem;width:100%}
+#observe textarea{width:100%;min-height:7rem;display:block;margin:.65rem 0;resize:vertical;line-height:1.5}
+#observe .actions{margin-top:1.2rem;flex-wrap:wrap;gap:.55rem}
+#observe .actions button{flex:1 1 auto;padding:.72rem 1rem;font-weight:650}
+#observe button.primary{background:var(--green);color:white;border-color:var(--green);font-weight:650}
+#observe button.secondary{color:var(--green);font-weight:650}
+#observe button.link{color:var(--green);background:none;border-color:transparent;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.23em}
+#observe article.summary h2{font-size:1.25rem;margin:1.45rem 0 .7rem}
+#observe article.summary h3{margin:1.15rem 0 .45rem}
+#observe ul,#observe ol{padding-inline-start:1.3rem}
+#observe li+li{margin-top:.44rem}
+#observe dl{margin:.85rem 0}
+#observe dl>div{border-top:1px solid var(--edge);padding:.75rem 0}
+#observe dt{color:var(--sub);font-size:.94rem}
+#observe dd{margin:.2rem 0 0;font-weight:620;white-space:pre-wrap}
+#observe :is(.notice,.alert,.panel,article.summary)>:last-child{margin-bottom:0}
+@media (hover:hover) {
+  #observe button:is(.mode,.choice,.secondary):enabled:hover{border-color:var(--green);background:#f2faf6}
+  #observe button.primary:enabled:hover{background:#073f34}
+  #observe button.link:enabled:hover,#observe summary:hover{text-decoration:underline;text-decoration-thickness:2px}
+}
+@media (max-width:30rem) {
+  #observe header{padding:.75rem 0 1rem}
+  #observe .brand{font-size:.95rem;gap:.42rem}
+  #observe .modes{margin:1.15rem 0;gap:.72rem}
+  #observe button.mode{align-items:start;padding:.9rem .76rem;gap:.55rem}
+  #observe .mode svg{width:1.25rem;height:1.25rem;padding:.48rem;border-radius:.65rem}
+  #observe .mode .arrow{align-self:center}
+  #observe .actions button{flex:1 0 100%}
+  #observe .notice,#observe .alert{padding:.72rem .8rem}
+  #observe .meta{margin-top:-.5rem}
+  #observe progress{margin-bottom:1.1rem}
+}
+@media (forced-colors:active) {
+  #observe .choice:is(.picked,[aria-pressed=true]){outline:2px solid Highlight;outline-offset:-4px}
+}
+@media print {
+  #observe,#observe main,#observe .panel,#observe article.summary{min-height:0;max-width:none;width:100%;margin:0;padding:0;border:0;box-shadow:none;background:white;color:black}
+  #observe{font:10.5pt/1.35 Arial,sans-serif}
+  #observe header,#observe .noprint,#observe .actions,#observe button,#observe progress,#observe textarea,#observe select,#observe .meta{display:none!important}
+  #observe h1{font-size:17pt}
+  #observe article.summary h2{font-size:13pt;margin:12pt 0 6pt}
+  #observe article.summary h3{font-size:11pt}
+  #observe h1,#observe h2,#observe h3,#observe dt{break-after:avoid}
+  #observe dl>div,#observe li,#observe .notice,#observe .alert{break-inside:avoid}
+  #observe dl>div{padding:5pt 0;border-color:#aaa}
+  #observe dt,#observe .notice,#observe .alert,#observe .muted,#observe .hint,#observe .eyebrow{color:black;font-size:10pt}
+  #observe .notice,#observe .alert{padding:.6em;border:1pt solid black;background:white;border-radius:0}
+  #observe .alert{border-inline-start-width:3pt}
+  #observe :is(p,li,dt,dd){orphans:2;widows:2}
+}
+@page { margin: 12mm }
+
+#guided-app[hidden]{display:none!important}
+#observe dd{overflow-wrap:anywhere}
