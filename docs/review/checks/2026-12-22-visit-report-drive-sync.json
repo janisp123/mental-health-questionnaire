@@ -1,0 +1,38 @@
+{
+  "verified_at": "2026-12-22T15:50:38.316Z",
+  "version": "0.2.32-visit-preparation",
+  "source_commit": "ed23a6628345e52c4f8239ea98b6c48576e06c90",
+  "source_tree": "8e4de9b1b19c848056017076413ef337e9e24c78",
+  "source_dirty": false,
+  "checked_head": "9b934c5f9c451a46bac152cd4b21b95ee70579da",
+  "main_merge": "4e2bd757722dd5a660e6883ddcf871aa55adce86",
+  "implementation_pr": 119,
+  "files": [
+    {
+      "id": "1l7d0SQef5RneOCMeXfcsA0czmGzxBlb9",
+      "name": "Mental_Health_Questionnaire_v0.2.32.html",
+      "bytes": 1826331,
+      "sha256": "2539cf73614b59bb38d304b2346536b840d8f75b5f0101273d47a340af41c574",
+      "parents_preserved": true,
+      "permissions_preserved": true,
+      "verified_byte_identical": true
+    },
+    {
+      "id": "1JIpyYvgB5pAJSYc5cHQJa9lDEDlNU3g8",
+      "name": "Mental_Health_Questionnaire_Guide_v0.2.32.pdf",
+      "bytes": 50638,
+      "sha256": "bb2aafad746919235dab6ed05410898059d75797d4c36af4baf7dbb26b21a633",
+      "parents_preserved": true,
+      "permissions_preserved": true,
+      "verified_byte_identical": true
+    }
+  ],
+  "verification_method": "Read back complete bytes from Drive and compared both SHA-256 values, names, IDs, folder and access settings.",
+  "ci_runs": [
+    51099061858,
+    51099061825,
+    51099061602,
+    51099061611
+  ],
+  "scope": "Technical checks of both report routes with synthetic answers, intercepted drafts, PDF output and a manual copy fallback. No real email was sent."
+}

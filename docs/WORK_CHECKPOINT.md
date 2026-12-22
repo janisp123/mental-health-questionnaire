@@ -2,9 +2,9 @@
 
 ## Current state
 
-- **Visit Preparation Tool v0.2.32 candidate** adds user-initiated email drafts and print or PDF options to both forms, including partial reports. Both actions use the displayed report. The email link opens the blank questionnaire. No question, scoring, routing or storage change.
-- **Verified distribution** remains v0.2.31 from [#118](https://github.com/janisp123/mental-health-questionnaire/pull/118) at `94cee47821c480ef7c24cc56e88862de6c429a4d`. [Drive readback](review/checks/2026-12-22-visit-dark-mode-drive-sync.json) and [Pages deployment](https://github.com/janisp123/mental-health-questionnaire/actions/runs/51094051003) verified. Draft #110 stays on hold.
-- **Next action** after integration is to verify the checked pair on Drive and record the release before deploying the same HTML to Pages.
+- **Visit Preparation Tool v0.2.32** from [#119](https://github.com/janisp123/mental-health-questionnaire/pull/119) offers an email draft with the report and a questionnaire link, plus print and PDF options on full and partial reports. The short self-report and age-adapted observer routes were introduced in [#115](https://github.com/janisp123/mental-health-questionnaire/pull/115). The older optional draft #110 remains separate and on hold.
+- **Downloads verified** at v0.2.32. Both [Drive files](review/checks/2026-12-22-visit-report-drive-sync.json) match the checked build from [the integrated source](https://github.com/janisp123/mental-health-questionnaire/commit/4e2bd757722dd5a660e6883ddcf871aa55adce86). [v0.2.31 rollback files](../archive/four-language/v0.2.31/manifest.json) match the previous [Pages deployment](https://github.com/janisp123/mental-health-questionnaire/actions/runs/51094051003). No clinical or physical-device compatibility claim.
+- **Next action** after this delivery record merges is to run Publish questionnaire website on main, verify the artifact and verify both actions on the live report screens without sending email.
 
 - MEMORY-001 documentation verification: [PR #84](https://github.com/janisp123/mental-health-questionnaire/pull/84) merged at `1ff87e8d26d97c9915eaef536577ca329e654b74`; remote main readback verified. Existing clinical/privacy gates unchanged.
 
