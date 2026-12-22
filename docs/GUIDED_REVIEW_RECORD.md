@@ -26,3 +26,9 @@ Candidate HTML SHA-256 `b19859d4b92747054fe07150fa7c0474c198397c5a849fd4d0ed588e
 - The four-language browser regression covers manual help, uninterrupted navigation and neutral refusals. Simulated HTTPS checks cover isolated saves, opt-out and reconfirmation after returning to an eligible branch.
 
 These are software checks against specified examples. They cannot establish clinical sensitivity or suitability. Next, obtain qualified review of the exact safety wording, routing and report, including the distinction between current and earlier experiences. Human translation and downloaded-file testing on a physical Android device remain pending. A verified versioned package, Drive readback and separate publication checks are still required.
+
+## Visit Preparation Tool · 22 December 2026
+
+The v0.2.30 package supersedes the earlier candidate instructions above for the non-diagnostic visit tool. The older optional build is excluded from distribution. The release builder includes only the shortened questionnaire and a separate observer form. This tool organises notes, cannot diagnose or predict suicide and does not send responses to anyone. Older saved data stays separate. The project makes no medical validation claim.
+
+Release checks cover question routing, explicit refusals, hidden answers, age changes, timing of observations, storage isolation, printing, versioned artifacts, Drive readback and publication. See the [checkpoint](WORK_CHECKPOINT.md) for delivery status.

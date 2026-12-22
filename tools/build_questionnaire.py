@@ -593,6 +593,34 @@ def apply_appointment_guidance(bundle):
                 by_id[qid]["translations"][locale]["help"] = text
 
 
+def build_visit_bundle():
+    """Use only the short adult route and the observation route for public downloads."""
+    data = build_bundle(QUESTIONNAIRE / "candidates" / "v0.2.30-guided.json")
+    data["version"] = "0.2.30-visit-preparation"
+    observer = read_json(APP / "observer" / "observer-data.json")
+    strings = observer["strings"]
+    if set(strings) != set(data["ui"]) or any(set(c) != set(strings["en"]) for c in strings.values()):
+        raise ValueError("Incomplete observation translations")
+    seen = set()
+    for key, ages, group, level, gate in observer["bank"]:
+        if key in seen or key not in strings["en"] or group not in strings["en"]:
+            raise ValueError("Invalid observer question " + key)
+        if gate != "-" and not set(gate.split(",")) <= seen:
+            raise ValueError("Unreachable observer condition " + key)
+        seen.add(key)
+    for locale, ui in data["ui"].items():
+        copy = strings[locale]
+        ui["project"] = ui["shareTitle"] = copy["brand"]
+        for field, update in (("notesHistory", "baseNote"), ("notesBriefHistory", "brief")):
+            ui[field] = ["22.12.2026 — " + copy[update], *ui[field][:9]]
+    data["observer"] = observer
+    return data
+
+
+def build_visit_html():
+    return make_html(build_visit_bundle())
+
+
 def make_html(data=None):
     data = build_bundle() if data is None else data
     style, scripts = load_app_sources(guided="guided" in data)
@@ -603,6 +631,15 @@ def make_html(data=None):
         scripts += "\n;" + "\n;".join((guided / name).read_text(encoding="utf-8")
                                       for name in ("engine.js", "device.js", "report.js", "view.js"))
         robots = '<meta name="robots" content="noindex,nofollow">'
+    opening = '<div id="app"></div>'
+    status = "TEST ONLY — not clinically validated"
+    if "observer" in data:
+        if "guided" not in data:
+            raise ValueError("The visit tool requires the short self-report")
+        status = "Visit preparation only — no diagnosis"
+        opening = '<div id="observe"></div><div id="app" hidden></div>'
+        style += (APP / "observer" / "style.css").read_text(encoding="utf-8")
+        scripts += "\n;" + (APP / "observer" / "observe.js").read_text(encoding="utf-8")
     data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     # Never allow JSON values to prematurely terminate their script tag.
     data_json = data_json.replace("<", "\\u003c").replace(">", "\\u003e")
@@ -612,10 +649,10 @@ def make_html(data=None):
             'script-src &#39;unsafe-inline&#39;; style-src &#39;unsafe-inline&#39;; '
             'img-src data:; connect-src &#39;none&#39;; form-action &#39;none&#39;; '
             'base-uri &#39;none&#39;; object-src &#39;none&#39;">'
-            '<meta name="project-status" content="TEST ONLY — not clinically validated">' + robots +
+            '<meta name="project-status" content="' + status + '">' + robots +
             '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cstyle%3E.bg%7Bfill%3A%23163f3e%7D.mark%7Bstroke%3A%23e9fffa%7D%40media%28prefers-color-scheme%3Adark%29%7B.bg%7Bfill%3A%23a8e1d4%7D.mark%7Bstroke%3A%23163f3e%7D%7D%3C%2Fstyle%3E%3Crect%20class%3D%22bg%22%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%2F%3E%3Cpath%20class%3D%22mark%22%20d%3D%22M11%207h10l2%203v15H9V7m4-1h6v4h-6m0%205h6m-6%205h6%22%20fill%3D%22none%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">'
             '<title>' + html.escape(data["ui"]["lv"]["project"]) + '</title>'
-            '<style>' + style + '</style></head><body><div id="app"></div>'
+            '<style>' + style + '</style></head><body>' + opening +
             '<script id="questionnaire-data" type="application/json">' + data_json + '</script>'
             '<script>' + scripts + '</script>'
             '</body></html>\n')

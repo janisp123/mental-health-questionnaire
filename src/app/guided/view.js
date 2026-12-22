@@ -1,4 +1,4 @@
-/* Standalone Guided review. No access to Full storage or navigation. */
+/* Short self-report for adults. No access to Full storage or navigation. */
 (function(root){
 "use strict";
 const homeLabels={
@@ -40,8 +40,8 @@ function orderedChoices(q){
 }
 const L={
 en:{
-  "title": "Short mental health questionnaire",
-  "banner": "Private test preview",
+  "title": "About myself",
+  "banner": "Visit Preparation Tool",
   "start": "Start the questionnaire",
   "back": "Back",
   "next": "Continue",
@@ -49,16 +49,16 @@ en:{
   "offer": "Would you like more questions about this topic?",
   "more": "Show follow-up questions",
   "moveOn": "Move to the next topic",
-  "done": "You’ve completed the questionnaire",
+  "done": "Your answers are ready",
   "invalid": "Please select a valid answer combination, or decline.",
   "help": "Support",
   "edit": "Edit topic choices",
   "addMedicine": "Add another medication",
-  "identity": "No name or personal details are needed for testing."
+  "identity": "No name or identifying details are needed."
 },
 lv:{
-  "title": "Īsā anketa ar papildjautājumiem",
-  "banner": "Privāts izmēģinājums",
+  "title": "Par sevi",
+  "banner": "Rīks vizītes sagatavošanai",
   "start": "Sākt vadīto anketu",
   "back": "Atpakaļ",
   "next": "Turpināt",
@@ -66,16 +66,16 @@ lv:{
   "offer": "Vai vēlaties atbildēt uz papildu jautājumiem par šo tēmu?",
   "more": "Rādīt papildjautājumus",
   "moveOn": "Pāriet pie nākamās tēmas",
-  "done": "Izmēģinājums ir pabeigts",
+  "done": "Jūsu atbildes ir apkopotas",
   "invalid": "Izvēlieties derīgu atbilžu kombināciju vai atsakieties atbildēt.",
   "help": "Atbalsts",
   "edit": "Mainīt tēmu izvēli",
   "addMedicine": "Pievienot vēl vienu medikamentu",
-  "identity": "Izmēģinājumā nav jānorāda ne vārds, ne citi personas dati."
+  "identity": "Vārds un citi personas dati nav vajadzīgi."
 },
 ru:{
-  "title": "Короткая анкета с уточняющими вопросами",
-  "banner": "Закрытая тестовая версия",
+  "title": "О себе",
+  "banner": "Подготовка к приёму",
   "start": "Начать анкету",
   "back": "Назад",
   "next": "Продолжить",
@@ -83,16 +83,16 @@ ru:{
   "offer": "Хотите ответить на дополнительные вопросы по этой теме?",
   "more": "Показать дополнительные вопросы",
   "moveOn": "Перейти к следующей теме",
-  "done": "Пробное заполнение завершено",
+  "done": "Ваши ответы собраны",
   "invalid": "Выберите допустимое сочетание ответов или откажитесь отвечать.",
   "help": "Поддержка",
   "edit": "Изменить выбор темы",
   "addMedicine": "Добавить ещё один препарат",
-  "identity": "Для пробного заполнения не нужны ни имя, ни другие личные данные."
+  "identity": "Имя и другие личные данные не нужны."
 },
 uk:{
-  "title": "Анкета з уточнювальними запитаннями",
-  "banner": "Приватна тестова версія",
+  "title": "Про себе",
+  "banner": "Підготовка до візиту",
   "start": "Почати анкету",
   "back": "Назад",
   "next": "Продовжити",
@@ -100,22 +100,22 @@ uk:{
   "offer": "Хочете відповісти на додаткові запитання з цієї теми?",
   "more": "Показати додаткові запитання",
   "moveOn": "Перейти до наступної теми",
-  "done": "Ви заповнили анкету",
+  "done": "Ваші відповіді зібрано",
   "invalid": "Оберіть допустиме поєднання відповідей або відмовтеся відповідати.",
   "help": "Підтримка",
   "edit": "Змінити вибір тем",
   "addMedicine": "Додати ще один препарат",
-  "identity": "Для тесту не потрібні ім’я чи інші особисті дані."
+  "identity": "Ім’я та інші особисті дані не потрібні."
 },};
 let lang=initialLanguage,state={answers:{},depth:{},mode:"guided"},current=null,screen="home",draft=[],textDraft="",meds=[];
 const main=host.querySelector("[data-guided-main]"),locale=host.querySelector("[data-guided-language]");
 locale.value=lang;
 const device=GuidedDevice(bank,E,Object.keys(L));
 const privacy={
- en:["Use made-up answers only. This preview does not diagnose or assess risk.","This preview saves your progress only in this browser. Nothing is sent.","This version does not save your progress. You can still complete the questionnaire in this session.","Resume the guided questionnaire","Delete saved progress","Delete your saved progress on the guided questionnaire from this browser?","Your saved progress is unavailable or has changed in another tab. Reload the page before continuing."],
- lv:["Izmantojiet tikai izdomātas atbildes. Šī versija nenosaka diagnozi un nevērtē risku.","Šis izmēģinājums saglabā apstiprinātās atbildes tikai šajā pārlūkā. Nekas netiek nosūtīts.","Šajā versijā progress netiek saglabāts. Anketu varat pabeigt šajā sesijā.","Turpināt izmēģinājumu","Dzēst saglabāto progresu","Vai dzēst saglabāto izmēģinājumu no šī pārlūka?","Saglabātie dati nav pieejami vai ir mainīti citā cilnē. Pārlādējiet lapu."],
- ru:["Используйте только вымышленные ответы. Эта версия не ставит диагноз и не оценивает риск.","Подтверждённые ответы сохраняются только в этом браузере. Ничего не отправляется.","В этой версии прогресс не сохраняется. Вы можете закончить заполнение анкеты в этом сеансе.","Продолжить тест","Удалить сохранённый прогресс","Удалить сохранённый тест из этого браузера?","Сохранённые данные недоступны или изменились в другой вкладке. Перезагрузите страницу."],
- uk:["Використовуйте лише вигадані відповіді. Ця версія не ставить діагноз і не оцінює ризик.","Підтверджені відповіді зберігаються лише в цьому браузері. Нічого не надсилається.","У цій версії Ваш прогрес не зберігається. Ви можете завершити анкету під час цього сеансу.","Продовжити тест","Видалити збережені відповіді","Видалити збережені дані короткої анкети з цього браузера?","Збережені дані недоступні або змінилися в іншій вкладці. Перезавантажте сторінку."]
+ en:["This tool gives no diagnosis. It cannot predict suicide or rule out danger.","Your progress is saved only in this browser. Anyone using this browser may see it.","This version does not save your progress. You can still complete the questionnaire in this session.","Resume the guided questionnaire","Delete saved progress","Delete your saved progress on the guided questionnaire from this browser?","Your saved progress is unavailable or has changed in another tab. Reload the page before continuing."],
+ lv:["Šis rīks nenosaka diagnozi. Tas nevar paredzēt pašnāvību vai izslēgt apdraudējumu.","Atbildes saglabājas tikai šajā pārlūkā. Tās var redzēt ikviens, kurš lieto šo pārlūku.","Šajā versijā progress netiek saglabāts. Anketu varat pabeigt šajā sesijā.","Turpināt anketu","Dzēst saglabāto progresu","Vai dzēst saglabāto izmēģinājumu no šī pārlūka?","Saglabātie dati nav pieejami vai ir mainīti citā cilnē. Pārlādējiet lapu."],
+ ru:["Этот инструмент не ставит диагноз. По ответам нельзя предсказать самоубийство или исключить опасность.","Ответы сохраняются только в этом браузере. Их может увидеть любой, кто им пользуется.","В этой версии прогресс не сохраняется. Вы можете закончить заполнение анкеты в этом сеансе.","Продолжить тест","Удалить сохранённый прогресс","Удалить сохранённый тест из этого браузера?","Сохранённые данные недоступны или изменились в другой вкладке. Перезагрузите страницу."],
+ uk:["Цей інструмент не встановлює діагнозу. За відповідями неможливо передбачити самогубство чи виключити небезпеку.","Відповіді зберігаються лише в цьому браузері. Їх може побачити кожен, хто ним користується.","У цій версії Ваш прогрес не зберігається. Ви можете завершити анкету під час цього сеансу.","Продовжити тест","Видалити збережені відповіді","Видалити збережені дані короткої анкети з цього браузера?","Збережені дані недоступні або змінилися в іншій вкладці. Перезавантажте сторінку."]
 };
 const outcomeLabels={
  en:["Answered","Questions declined","Follow-up questions declined","Not asked","Asked but unanswered"],
@@ -186,7 +186,7 @@ function medicineControl(parent){
 }
 function render(){
  document.documentElement.lang=lang;
- document.title=L[lang].title;
+ document.title=L[lang].banner;
  host.querySelector("[data-guided-brand]").textContent=L[lang].banner;
 
  const ui=bank.ui[lang],pvt=privacy[lang];main.replaceChildren();

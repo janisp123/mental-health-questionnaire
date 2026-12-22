@@ -16,7 +16,7 @@ def verify(folder, with_zip=False):
     assert manifest["source_dirty"] is False, "Package was built from uncommitted source"
     assert len(manifest["files"]) == 2
     assert sorted(Path(record["name"]).suffix for record in manifest["files"]) == [".html", ".pdf"], "Expected one HTML and one PDF"
-    bundle = build.build_bundle()
+    bundle = build.build_visit_bundle()
     config = build.read_json(build.QUESTIONNAIRE / "build.json")
     assert manifest["version"] == bundle["version"] and manifest["languages"] == list(bundle["ui"])
     version = re.match(r"\d+\.\d+\.\d+", bundle["version"]).group()

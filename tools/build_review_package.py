@@ -83,7 +83,7 @@ def build_package(destination):
     if destination.exists():
         raise ValueError("Output directory already exists; choose a new versioned destination")
     config = build.read_json(build.QUESTIONNAIRE / "build.json")
-    bundle = build.build_bundle()
+    bundle = build.build_visit_bundle()
     version = re.match(r"\d+\.\d+\.\d+", bundle["version"]).group()
     epoch = config["buildEpoch"]
     timestamp = datetime.fromtimestamp(epoch, timezone.utc)
@@ -112,6 +112,7 @@ def build_package(destination):
         "source_dirty": bool(git("status", "--porcelain", "--", *SOURCE_PATHS)),
         "build_epoch": epoch, "pdf_timestamp_mode": "reportlab-invariant",
         "languages": list(bundle["ui"]), "question_count": sum(len(group["questions"]) for group in bundle["groups"]),
+        "observer_question_count": len(bundle["observer"]["bank"]),
         "guide_source": config["reviewGuide"], "files": [record(name, content) for name, content in files.items()],
         "zip": record(zip_name, zip_bytes), "status": "TECHNICAL_REVIEW_NOT_CLINICALLY_VALIDATED",
     }

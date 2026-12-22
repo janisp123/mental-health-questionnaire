@@ -1,12 +1,12 @@
-# Multilanguage mental health questionnaire
+# Visit Preparation Tool
 
 **[Open questionnaire in your browser](https://questionnaire.paegle.dev/questionnaire/)**
 
-A free, multilanguage questionnaire for adults preparing for a mental-health appointment, with **over 700 questions in more than 10 sections**. It helps you organize what you want to discuss with a healthcare professional. **It is not a diagnostic or validated screening tool.** It does not calculate a screening score.
+Choose **About myself** to answer the short adult questionnaire or **About someone else** to record words and actions you observed. Questions adapt to the reported age and earlier answers. You can skip any question.
 
-This is a hobby project by Janis Paegle, developed with ChatGPT and Codex assistance while exploring what AI can help build. It is available to try, with its review limitations described below.
+This free multilanguage tool helps you prepare notes for an appointment. The adult question bank contains over 700 questions in more than 10 sections. The tool gives no diagnosis or risk score and cannot rule out danger. No one monitors your responses.
 
-**Current version: v0.2.29.** The web questionnaire saves completed answers in this browser by default. Choose Continue to resume or turn off autosave on a shared device. The offline download still uses manual progress files.
+**v0.2.30** introduces the two options. The [delivery record](docs/WORK_CHECKPOINT.md) tracks download and website availability separately.
 
 [![Multilanguage checks](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml/badge.svg?branch=main)](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml)
 
@@ -16,31 +16,30 @@ This is a hobby project by Janis Paegle, developed with ChatGPT and Codex assist
 
 1. In the Drive folder, choose **Download** for the file ending in **`.html`**. The Drive preview and GitHub source viewer do not run the questionnaire.
 2. Open the downloaded HTML file in a browser. On a phone, find it in **Files → Downloads** and use **Open with → browser** if offered.
-3. Choose your language and begin. To continue later, use the app's progress-file download and keep the saved file.
+3. Choose your language and who you want to describe. Finish in one sitting when using the downloaded file.
 
 The same Drive folder contains the **`.pdf`** guide. Download it there and open it in a PDF viewer.
 
 If the HTML appears as code, it is open in a source/text viewer. Choose a browser instead. If your phone offers no browser for local HTML files, use a desktop browser; physical-phone compatibility testing remains pending.
 
-The questionnaire runs offline and sends no answers. Clinician reports and project-feedback PDFs are separate. Downloaded progress files may contain sensitive information; keep and share them carefully.
+Answers stay in your browser. The hosted adult questionnaire can save progress on the same device. You can turn this off or delete the saved answers. Observer notes and offline answers are cleared on reload. Keep printed and downloaded reports private.
 
-![Current questionnaire in English, showing its offline introduction and language selector](docs/images/questionnaire-current.png)
+![Visit Preparation Tool showing both options in English](docs/images/questionnaire-current.png)
 
 ## What you can do
 
-- Choose relevant sections, skip questions and add context in your own words.
-- Switch languages within one application. Latvian is the reference and initial language; English, Russian and Ukrainian are also included.
-- Download a progress file and import it later, including supported older progress files.
-- Prepare a clinician PDF report in a language chosen independently of the questionnaire language. Provided negative, uncertain and declined responses remain in the report.
-- Keep project feedback separate from medical answers. Feedback email drafts, copying and sending remain under your control.
+- Switch between Latvian, English, Russian and Ukrainian.
+- Choose whether to answer optional follow-ups.
+- Record observations about a child or adult without guessing what they are thinking.
+- Review your answers before printing a report. A deliberate refusal appears in the report. Blank, skipped and unasked questions are left out.
 
-Clinician reports use a draft review order, which is not a clinical risk score. See the [change history](docs/CHANGELOG.md) for individual updates and [release policy](docs/RELEASE_POLICY.md) for verification limits.
+Earlier progress files belong to the previous version. Use your original copy to open them. The new form leaves earlier browser saves untouched and uses its own storage.
 
 Landing page languages: [English](https://questionnaire.paegle.dev/) · [Latviešu](https://questionnaire.paegle.dev/lv/) · [Русский](https://questionnaire.paegle.dev/ru/).
 
 ## Questions about depression before an appointment
 
-If you are looking for a free offline questionnaire to help describe low mood before seeing a psychiatrist or therapist, this tool includes questions about mood, interest, sleep, energy, concentration and daily-life impact. You can choose relevant sections and prepare a PDF summary.
+If you are looking for a free offline questionnaire to help describe low mood before seeing a psychiatrist or therapist, this tool includes questions about mood, interest, sleep, energy, concentration and daily-life impact. At the end, you can print your summary or save it as a PDF from the browser.
 
 It is an appointment-preparation aid, **not a validated depression screening test**. It does not diagnose depression, calculate a depression score or rule out a condition. Its diagnostic accuracy has not been established. You can seek professional help without completing it.
 
@@ -70,7 +69,6 @@ Another experiment: [Language Learning App](https://github.com/janisp123/languag
 
 - [Browse the application source](src/app/)
 - [Current package files, source revision and checksums](MH_Public_version/manifest.json)
-- [Version source snapshot](https://github.com/janisp123/mental-health-questionnaire/tree/d210e51560ac5a6db98fcfb79c220fedaa1a2cfe)
 
 ## Development
 
@@ -80,18 +78,17 @@ Another experiment: [Language Learning App](https://github.com/janisp123/languag
 python -m pip install -r tools/review-requirements.txt playwright
 python -m playwright install chromium
 python tools/run_checks.py
-python tools/build_questionnaire.py
-python tools/build_review_package.py --output-dir dist/review-0.2.29
-python tools/verify_review_package.py dist/review-0.2.29 --with-zip
+python tools/build_review_package.py --output-dir dist/review-0.2.30
+python tools/verify_review_package.py dist/review-0.2.30 --with-zip
 ```
 
-The normal HTML output is `dist/QUESTIONNAIRE_LV_EN_RU_UK_NOT_RELEASED.html`. Package destinations are never overwritten. CI runs the same checks on PRs to main and on main, then uploads the matching multilanguage package.
+The package builder uses the two-option visit tool. The legacy Full builder remains available for compatibility tests. Package destinations are never overwritten. CI runs the same checks on PRs to main and on main, then uploads the matching multilanguage package.
 
 Read [feature/module contracts](docs/FEATURE_DEVELOPMENT.md), [architecture](docs/QUESTIONNAIRE_ARCHITECTURE.md), [release policy](docs/RELEASE_POLICY.md) and [current checkpoint](docs/WORK_CHECKPOINT.md) before working. For a managed browser that blocks file navigation, explicitly use `--load-mode memory` and record that limitation.
 
 ## Review and contribution
 
-This is a technical-review project. Human language review, clinical review and physical-device verification remain separate requirements. Main adoption does not establish clinical validation. Anyone may use the questionnaire for free, including clinicians during appointments. Source/content reuse terms are separate: no general license has been granted.
+This hobby project is for organising observations and questions ahead of an appointment. Automated checks cover software behaviour. They establish no diagnostic accuracy. Translations and physical device compatibility have not been independently verified.
 
 Use synthetic data in public issues/tests; never post patient answers or recovery files. Project feedback: janis@paegle.dev. See [contribution guidance](CONTRIBUTING.md) and the [future-ideas parking lot](docs/FUTURE_IDEAS.md), which is not an approved feature roadmap.
 
