@@ -6,7 +6,12 @@ Choose **About myself** to answer the short adult questionnaire or **About someo
 
 This free multilanguage tool helps you prepare notes for an appointment. The adult question bank contains over 700 questions in more than 10 sections. The tool gives no diagnosis or risk score and cannot rule out danger. No one monitors your responses.
 
-**v0.2.31** adds dark mode and optional auto-continue next to the language selector. Auto-continue shows a single answer for one second before moving on. Multiple selections and typed answers still need confirmation. The website remembers both settings in this browser.
+**v0.2.32** puts two options at the top of every full or partial report.
+
+- **Send to…** opens your email app with the report and a link to the questionnaire. Choose the recipient and review the draft before sending. If the draft is missing or incomplete, expand the full text below the buttons and copy it into your email.
+- **Save PDF or print** opens the print dialog. Choose **Save as PDF** if your device offers it, or select a printer.
+
+Dark mode and optional auto-continue are next to the language selector. Auto-continue shows a single answer for one second before moving on. Multiple selections and typed answers still need confirmation. The website remembers both settings in this browser.
 
 Use **Skip to the end and prepare report** below **Skip** to see a partial report. Choose **Continue answering** to return to the same question. The [delivery record](docs/WORK_CHECKPOINT.md) tracks download and website availability separately.
 
@@ -24,7 +29,7 @@ The same Drive folder contains the **`.pdf`** guide. Download it there and open 
 
 If the HTML appears as code, it is open in a source/text viewer. Choose a browser instead. If your phone offers no browser for local HTML files, use a desktop browser; physical-phone compatibility testing remains pending.
 
-Answers stay in your browser. The hosted adult questionnaire can save progress on the same device. You can turn this off or delete the saved answers. Observer notes and offline answers are cleared on reload. Keep printed and downloaded reports private.
+The website does not collect your answers. Using **Send to…** shares the report with your email app, which may save a draft. The hosted adult questionnaire can save progress on the same device. You can turn this off or delete the saved answers. Observer notes and offline answers are cleared on reload. Keep drafts and copies private.
 
 ![Visit Preparation Tool showing both options in English](docs/images/questionnaire-current.png)
 
@@ -33,7 +38,7 @@ Answers stay in your browser. The hosted adult questionnaire can save progress o
 - Switch between Latvian, English, Russian and Ukrainian.
 - Choose whether to answer optional follow-ups.
 - Record observations about a child or adult without guessing what they are thinking.
-- Review your answers before printing a report. A deliberate refusal appears in the report. Blank, skipped and unasked questions are left out.
+- Review your answers before sharing or printing a report. A deliberate refusal appears in the report. Blank, skipped and unasked questions are left out.
 
 Earlier progress files belong to the previous version. Use your original copy to open them. The new form leaves earlier browser saves untouched and respects your previous autosave opt-out. To remove all local saves for this website, clear the site’s data in your browser settings. This also removes current progress.
 

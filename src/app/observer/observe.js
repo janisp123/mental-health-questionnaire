@@ -334,6 +334,46 @@ function value(id){
  }
  return t(a);
 }
+// Both forms export only the visible article, never drafts, browser storage or the current URL.
+window.VisitReportActions=function(article,copy){
+ const panel=el('div','report-actions noprint');
+ const controls=el('div','report-buttons');
+ const send=el('button','primary',copy.send), print=el('button','secondary',copy.print);
+ send.type=print.type='button';
+ send.dataset.act='send';print.dataset.act='print';
+ print.onclick=()=>window.print();
+ send.onclick=()=>{
+  const text=copy.brand+'\nhttps://questionnaire.paegle.dev/questionnaire/\n\n'+article.innerText.trim();
+  // Mail handlers may be missing or shorten long drafts. Keep the entire text available.
+  const fallback=el('details','report-copy'), field=el('textarea');
+  field.readOnly=true;field.autocomplete='off';field.spellcheck=false;
+  field.setAttribute('aria-label',copy.copyText);
+  field.value=text;
+  field.onclick=()=>field.select();
+  const copyButton=el('button','secondary',copy.copyText);
+  const status=el('span');status.setAttribute('role','status');
+  copyButton.type='button';
+  copyButton.onclick=async()=>{
+   try{
+    await navigator.clipboard.writeText(text);
+    status.textContent=copy.copied;
+   }catch{
+    field.focus();field.select();
+    status.textContent=copy.manualCopy;
+   }
+  };
+  fallback.append(el('summary','',copy.copyHint),field,copyButton,status);
+  panel.replaceChildren(controls,note,fallback);
+  const link=el('a');
+  const body=text.replace(/\r\n?|\n/g,'\r\n').replace(/[\uD800-\uDFFF]/gu,'\uFFFD');
+  link.href='mailto:?subject='+encodeURIComponent(copy.mailSubject)+'&body='+encodeURIComponent(body);
+  link.click();
+ };
+ const note=el('p','muted',copy.sendHint);
+ controls.append(send,print);
+ panel.append(controls,note);
+ return panel;
+};
 function report(main){
  const data=path().filter(k=>answers[k]!==undefined&&!k.startsWith('@'));
  const article=el('article','summary');
@@ -364,9 +404,9 @@ function report(main){
  show('uncertain',observations.filter(k=>answers[k]==='unsure'));
  show('negative',observations.filter(k=>answers[k]==='absent'));
  article.append(el('p','muted',t('screenOnly')),el('p','muted',t('limits')),el('p','notice',t('now')));
- const actions=put(el('div','actions noprint'),button('edit','secondary',()=>{screen='edit';render()}),button('print','primary',()=>window.print()),button('reset','link',()=>{confirm=true;render()}));
+ const actions=put(el('div','actions noprint'),button('edit','secondary',()=>{screen='edit';render()}),button('reset','link',()=>{confirm=true;render()}));
  if(partialAt&&path().includes(partialAt))actions.prepend(button('resumeEarly','secondary',()=>go(partialAt)));
- main.append(article,actions,el('p','muted noprint',t('printNote')));
+ main.append(window.VisitReportActions(article,strings[lang]),article,actions);
 }
 function edit(main){
  main.append(el('h1','',t('edit')),put(el('div','actions'),button('report','primary',()=>go(null))));

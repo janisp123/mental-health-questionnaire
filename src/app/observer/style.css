@@ -298,3 +298,17 @@
 @media print {
   #observe button.finish-early,#guided-app [data-finish-early] {display:none}
 }
+
+.report-buttons {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+:is(#observe,#guided-app) .report-buttons button {width:100%;margin:0;min-height:48px;font-weight:650}
+:is(#observe,#guided-app) .report-actions p {font-size:.92rem;line-height:1.45;margin:.65rem 0 1.15rem}
+.report-copy {margin-bottom:1rem}
+.report-copy [role=status] {display:block;margin-top:.4rem}
+.report-copy textarea {width:100%;min-height:9rem;font:inherit;color:inherit;background:transparent}
+@media (max-width:30rem) {
+  .report-buttons {grid-template-columns:minmax(0,1fr)}
+}
+@media print {
+  #guided-app .report-actions,#guided-app .visit-finished>:not(article),
+  #guided-app .guided-save-controls {display:none!important}
+}
