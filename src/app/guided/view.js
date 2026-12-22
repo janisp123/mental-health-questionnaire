@@ -107,7 +107,7 @@ uk:{
   "addMedicine": "Додати ще один препарат",
   "identity": "Ім’я та інші особисті дані не потрібні."
 },};
-let earlyReport=false,edited=false;
+let earlyReport=false,edited=false,viewingReport=false;
 let lang=initialLanguage,state={answers:{},depth:{},mode:"guided"},current=null,screen="home",draft=[],textDraft="",meds=[];
 const main=host.querySelector("[data-guided-main]"),locale=host.querySelector("[data-guided-language]");
 locale.value=lang;
@@ -200,8 +200,12 @@ function render(){
  const section=n("section"),label=(str,cls)=>n("p",str,{class:cls??"sub"});
  const end=n("details");end.append(n("summary",L[lang].help),label(ui.emergencyBody),label(ui.supportBody));main.append(section,end);
  const head=(text)=>{const h=n("h1",text,{tabindex:"-1"});section.append(h);return h;};
+ let reminder=false;
  function makeReport(){
   const {questions,answers,presentation}=GuidedReleaseReport.make(E,bank,reportAssets,state,lang);
+  // Use only included answers. The report projection intentionally flattens
+  // past-only and never into code A, so read that detail from the active record.
+  reminder=visit&&Object.keys(answers).some(id=>root.VisitSafety.value(id,state.answers[id]));
   const output=n("article");output.innerHTML=QuestionnaireReports.doctorMarkup(questions,answers,lang,reportAssets.ui[lang],presentation);
   return output;
  }
@@ -360,6 +364,8 @@ function render(){
  if(device.failed())section.append(n("p",pvt[6],{class:"private-storage-warning",role:"status"}));
  main.querySelector("h1")?.focus({preventScroll:true});
  window.scrollTo(0,0);
+ if(reminder&&!viewingReport)root.VisitSafety.show(visit,"warningSelf");
+ viewingReport=screen==="done"||screen==="report";
 }
 locale.onchange=()=>{lang=locale.value;if(screen==="flow"||screen==="done")device.save(state,lang,current);render();};
 render();
