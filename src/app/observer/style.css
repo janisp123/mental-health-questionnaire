@@ -312,3 +312,40 @@
   #guided-app .report-actions,#guided-app .visit-finished>:not(article),
   #guided-app .guided-save-controls {display:none!important}
 }
+
+/* The reminder belongs only to the screen, outside the printable report. */
+#visit-safety {
+  box-sizing:border-box;
+  width:min(30rem,calc(100% - 1.5rem));
+  max-height:88vh;
+  max-height:88dvh;
+  margin:auto;
+  padding:clamp(1rem,5vw,1.55rem);
+  border:0;
+  border-top:5px solid #ba4b27;
+  border-radius:1rem;
+  color:#183931;
+  background:#fff;
+  text-align:left;
+  font:1rem/1.5 system-ui,sans-serif;
+  overflow:auto;
+  overflow-wrap:anywhere;
+  box-shadow:0 12px 50px #0004;
+}
+#visit-safety::backdrop {background:#0b211f99}
+#visit-safety h2 {margin:0 0 .85rem;font-size:1.35rem;line-height:1.25;color:inherit;outline:none}
+#visit-safety p {margin:.75rem 0;color:inherit}
+#visit-safety #visit-danger {font-weight:700;color:#932d13}
+#visit-safety #visit-limits {font-size:.91rem}
+#visit-safety button {margin-top:.5rem;padding:.75rem;width:100%;border:0;border-radius:.7rem;
+  background:#0b5b4b;color:white;cursor:pointer;font:inherit;font-weight:650}
+#visit-safety button:focus-visible {outline:3px solid #2a83ce;outline-offset:3px}
+.visit-dark #visit-safety {background:#19362f;color:#f4fffa;border-color:#ffb28e}
+.visit-dark #visit-safety #visit-danger {color:#ffbda0}
+.visit-dark #visit-safety button {background:#9eead0;color:#113e33}
+@media screen and (max-width:360px) {
+  #visit-safety {padding:.95rem;line-height:1.4}
+  #visit-safety h2 {font-size:1.2rem;margin-bottom:.6rem}
+  #visit-safety p {margin:.6rem 0}
+}
+@media print {#visit-safety,#visit-safety::backdrop {display:none!important}}

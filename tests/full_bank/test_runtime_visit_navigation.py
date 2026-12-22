@@ -75,6 +75,11 @@ def main():
         click("#guided-app input[type=radio]:not(:checked)")
         click("#guided-app [data-finish-early]")
         advance(1300)
+        popup = page.locator("#visit-safety[open]")
+        assert popup.count() == 1 and popup.locator("#visit-action").inner_text() in page.inner_text("body")
+        assert popup.locator("h2").inner_text() not in page.inner_text("article")
+        page.keyboard.press("Escape")
+        assert not popup.count()
         assert "reports having had them in the past" in page.inner_text("article")
         assert page.locator("article hr ~ p").count() == 2
         click("#guided-app [data-resume-early]")

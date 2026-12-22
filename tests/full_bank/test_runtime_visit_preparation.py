@@ -49,6 +49,15 @@ lang => {
   function check(ok, message) {
     if (!ok) throw Error(lang + ' / ' + (step() || 'summary') + ' / ' + message);
   }
+  function dismiss(expected) {
+    const popup = document.querySelector('#visit-safety[open]');
+    check(Boolean(popup) === Boolean(expected), 'unexpected safety reminder state');
+    if (!popup) return;
+    check(popup.querySelector('h2').textContent === tr.warningTitle &&
+          popup.querySelector('#visit-action').textContent === tr[expected] &&
+          !reportHas('warningTitle') && popup.contains(document.activeElement), 'incorrect reminder');
+    popup.querySelector('button').click();
+  }
   function click(key) {
     const button = find('[data-act="' + key + '"]');
     check(button && button.getClientRects().length, 'missing action ' + key);
@@ -141,42 +150,50 @@ lang => {
 
   start(23, 'child', 'months');
   finish({}, ['babySafe','babyeat','loss'], ['school','work','youngDeath','active','example']);
+  dismiss(null);
   check(reportHas('empty'), 'empty observation summary missing');
   reset();
 
   start(null, 'friend');
   finish({words:'seen', unknownHurt:'unsure'}, ['immediate'], ['school','work','babySafe']);
+  dismiss('warningObserver');
   check(reportHas('safetyHelp'), 'missing unknown-age notice');
   reset();
 
   start(8);
   const route = finish({passive:'seen', active:'unsure', injury:'refuse', plan:'skip'},
                        ['school','attempt','immediate'], ['youngDeath','work','recentAttempt']);
+  dismiss('warningChild');
   check(route.indexOf('immediate') === route.indexOf('@passive') + 1, 'delayed follow-up');
   check(!row('plan') && reportHas('uncertain') && reportHas('declined'), 'skipped or declined');
   reset();
 
   start(65, 'parent');
   finish({memory:'seen'}, ['oldercare','fall','dailyMemory'], ['couple','school','post']);
+  dismiss(null);
   reset();
 
   start(30, 'partner');
   finish({attempt:'seen', '@attempt':'older', active:'seen', immediate:'seen',
           withdraw:'seen', lowTime:'seen', couple:'seen'},
          ['work','recentAttempt','fearContact','cut'], ['school','toy','babySafe']);
+  dismiss('warningObserver');
   check(reportHas('emergency') && reportHas('safetyHelp'), 'missing current notice');
   window.checkDelivery(app);
   edit('active');
   click('absent');
+  dismiss(null);
   check(!row('immediate') && !row('active').querySelectorAll('dd')[1] &&
         !reportHas('emergency') && !reportHas('safetyHelp') && reportHas('pastHelp'),
         'stale current notice or timing');
   edit('@attempt');
   click('today');
+  dismiss('warningObserver');
   check(reportHas('emergency') && !reportHas('pastHelp') &&
         row('attempt').querySelectorAll('dd')[1].textContent === tr.today, 'event timing edit');
   edit('withdraw');
   click('refuse');
+  dismiss(null);
   check(!row('lowTime') && row('withdraw').querySelector('dd').textContent === tr.refuse,
         'stale follow-up or lost refusal');
 
@@ -187,6 +204,7 @@ lang => {
   }
   setAge(7);
   click('keep');
+  dismiss(null);
   check(row('example') && row('couple') && reportHas('emergency'), 'cancel lost data');
   edit('age');
   setAge(7);
@@ -225,6 +243,7 @@ lang => {
       el.querySelector('.primary').click();
     } else el.querySelector('[data-skip]').click();
   }
+  if (document.querySelector('dialog[open]')) throw Error('refusal triggered a safety reminder');
   if (!app.querySelector('#finish-specialist-invitation')) throw Error('self route incomplete');
   window.checkDelivery(app);
   const lines = [...app.querySelectorAll('article hr ~ p')].map(p => p.textContent);

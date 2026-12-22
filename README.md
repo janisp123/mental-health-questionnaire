@@ -6,7 +6,9 @@ Choose **About myself** to answer the short adult questionnaire or **About someo
 
 This free multilanguage tool helps you prepare notes for an appointment. The adult question bank contains over 700 questions in more than 10 sections. The tool gives no diagnosis or risk score and cannot rule out danger. No one monitors your responses.
 
-**v0.2.32** puts two options at the top of every full or partial report.
+**v0.2.33** adds a private reminder after certain answers about safety, including when you finish early. It uses selected answers only. It does not interpret typed notes or send an alert. If anyone is in immediate danger, contact local emergency services now. Do not wait to finish.
+
+Both full and partial reports offer two options.
 
 - **Send to…** opens your email app with the report and a link to the questionnaire. Choose the recipient and review the draft before sending. If the draft is missing or incomplete, expand the full text below the buttons and copy it into your email.
 - **Save PDF or print** opens the print dialog. Choose **Save as PDF** if your device offers it, or select a printer.
