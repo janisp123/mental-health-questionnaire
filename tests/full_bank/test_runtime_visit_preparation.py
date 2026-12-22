@@ -29,6 +29,7 @@ lang => {
     const button = find('[data-act="' + key + '"]');
     check(button && button.getClientRects().length, 'missing action ' + key);
     button.click();
+    if (button.matches('button.choice') && button.isConnected) find('[data-act=next]').click();
   }
   function setAge(value, unit='years') {
     const select = find('.age select'), input = find('.age input');

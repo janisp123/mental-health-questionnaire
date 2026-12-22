@@ -1185,3 +1185,7 @@ Both delivered files match the verified v0.2.30 package from the checked tree `0
 v0.2.30 was published from `acb4e352419e2d560e3e75c83813cbbf73aaa614` in [Pages run 51084891236](https://github.com/janisp123/mental-health-questionnaire/actions/runs/51084891236). Both forms opened on the public site.
 
 Add a localized dark mode switch beside the language menu on both visit forms. The preference is separate from responses. Offline use stays in memory and printing uses light colours. The dedicated Chromium test covers both forms, all four locales, narrow screens, keyboard activation, persistence, blocked storage and preservation of draft answers.
+
+### 2026-12-22 · v0.2.31 navigation
+
+[PR #117](https://github.com/janisp123/mental-health-questionnaire/pull/117) also adds a one-second auto-continue switch, off by default, and a shortcut below Skip that opens a partial report. The observer route now waits for Continue when automatic advance is off. Users can return to the same question. The language selector has no globe icon. Synthetic Chromium checks cover selection changes, cancellation, multi-select input and early reports on both routes.

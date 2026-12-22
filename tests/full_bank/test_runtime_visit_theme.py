@@ -40,6 +40,7 @@ def main():
             page.select_option("#observe select.lang", lang)
             page.click("[data-act=other]")
             page.click("[data-act=child]")
+            page.click("[data-act=next]")
             page.fill(".age input", "12")
             check(page, lang, True).click()
             assert page.input_value(".age input") == "12"

@@ -611,10 +611,9 @@ def build_visit_bundle():
     for locale, ui in data["ui"].items():
         copy = strings[locale]
         ui["project"] = ui["shareTitle"] = copy["brand"]
-        for field, new, previous in (("notesHistory", "themeNote", "baseNote"),
-                                     ("notesBriefHistory", "themeBrief", "brief")):
-            ui[field] = ["22.12.2026 — " + copy[new], "22.12.2026 — " + copy[previous],
-                         *ui[field][:8]]
+        for field, updates in (("notesHistory", ("navNote", "themeNote", "baseNote")),
+                               ("notesBriefHistory", ("navBrief", "themeBrief", "brief"))):
+            ui[field] = ["22.12.2026 — " + copy[k] for k in updates] + ui[field][:7]
     data["observer"] = observer
     return data
 

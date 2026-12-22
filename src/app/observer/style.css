@@ -238,3 +238,63 @@
     .visit-dark #guided-app button.primary:enabled:hover {background:#a2efd4}
   }
 }
+
+:is(#observe,#guided-app) header .auto-continue {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  padding:.48rem .6rem;
+  margin:0;
+  min-height:44px;
+  line-height:1.2;
+  color:var(--ink,var(--text));
+  border-color:var(--edge,var(--stroke));
+}
+.auto-continue::after {
+  content:"";
+  flex:none;
+  width:2.1rem;
+  height:1.25rem;
+  border-radius:1rem;
+  background:radial-gradient(circle at .64rem center,white .43rem,transparent .46rem),#62756f;
+}
+.auto-continue[aria-checked=true]::after {
+  background:radial-gradient(circle at calc(100% - .64rem) center,white .43rem,transparent .46rem),#087455;
+}
+@media screen {
+  .visit-dark .auto-continue[aria-checked=true]::after {
+    background:radial-gradient(circle at calc(100% - .64rem) center,#0a3025 .43rem,transparent .46rem),#87e2c2;
+  }
+}
+@media (forced-colors:active) {
+  .auto-continue::after {border:1px solid ButtonText}
+  .auto-continue[aria-checked=true]::after {background:Highlight;forced-color-adjust:none}
+}
+@media screen and (max-width:24rem) {
+  #observe .brand svg {display:none}
+}
+@media screen and (max-width:42rem) {
+  :is(#observe,#guided-app) header {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.6rem}
+  :is(#observe,#guided-app) .visit-controls {display:contents}
+  :is(#observe,#guided-app) header select {grid-column:2;grid-row:1;justify-self:end;max-width:100%}
+  :is(#observe,#guided-app) header :is(.theme,.auto-continue) {height:100%;padding:.4rem .3rem;gap:.32rem;line-height:1.2}
+  :is(#observe,#guided-app) header :is(.theme,.auto-continue) {font-size:.875rem}
+}
+#observe button.finish-early,#guided-app [data-finish-early] {
+  display:block;
+  width:100%;
+  margin:.85rem 0 0;
+  padding:.68rem;
+  border:1px solid var(--stroke,#79988d);
+  font-weight:600;
+  color:var(--green,var(--accent));
+}
+#observe .partial-note,#guided-app .partial-note {
+  padding:.75rem;
+  border-inline-start:.25rem solid var(--green,var(--accent));
+  background:var(--pale,var(--wash));
+}
+@media print {
+  #observe button.finish-early,#guided-app [data-finish-early] {display:none}
+}

@@ -6,7 +6,9 @@ Choose **About myself** to answer the short adult questionnaire or **About someo
 
 This free multilanguage tool helps you prepare notes for an appointment. The adult question bank contains over 700 questions in more than 10 sections. The tool gives no diagnosis or risk score and cannot rule out danger. No one monitors your responses.
 
-**v0.2.31** adds a dark mode button beside the language selector. The website remembers your choice in this browser. The [delivery record](docs/WORK_CHECKPOINT.md) tracks download and website availability separately.
+**v0.2.31** adds dark mode and optional auto-continue next to the language selector. Auto-continue shows a single answer for one second before moving on. Multiple selections and typed answers still need confirmation. The website remembers both settings in this browser.
+
+Use **Skip to the end and prepare report** below **Skip** to see a partial report. Choose **Continue answering** to return to the same question. The [delivery record](docs/WORK_CHECKPOINT.md) tracks download and website availability separately.
 
 [![Multilanguage checks](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml/badge.svg?branch=main)](https://github.com/janisp123/mental-health-questionnaire/actions/workflows/questionnaire-checks.yml)
 

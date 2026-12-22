@@ -233,7 +233,14 @@
       "darkMode": "Dark mode",
       "lightMode": "Light mode",
       "themeNote": "You can switch between light and dark mode in both forms. The website remembers your choice in this browser.",
-      "themeBrief": "Dark mode for both forms"
+      "themeBrief": "Dark mode for both forms",
+      "autoContinue": "Auto-continue",
+      "autoHint": "Go to the next question one second after you select a single answer.",
+      "finishEarly": "Skip to the end and prepare report",
+      "resumeEarly": "Continue answering",
+      "partialNote": "Partial report. Only answers given so far are included.",
+      "navNote": "You can prepare a report at any time. Turn on auto-continue to move on one second after selecting a single answer.",
+      "navBrief": "Early reports and optional auto-continue"
     },
     "uk": {
       "brand": "Підготовка до візиту",
@@ -468,7 +475,14 @@
       "darkMode": "Темна тема",
       "lightMode": "Світла тема",
       "themeNote": "В обох анкетах можна перемикатися між світлою й темною темами. Сайт запам’ятовує Ваш вибір у цьому браузері.",
-      "themeBrief": "Темна тема в обох анкетах"
+      "themeBrief": "Темна тема в обох анкетах",
+      "autoContinue": "Автоперехід",
+      "autoHint": "Наступне запитання з’явиться через секунду після вибору однієї відповіді.",
+      "finishEarly": "Перейти до кінця й підготувати звіт",
+      "resumeEarly": "Продовжити відповідати",
+      "partialNote": "Неповний звіт. До нього включено лише вже надані відповіді.",
+      "navNote": "Звіт можна підготувати будь-коли. Якщо ввімкнути автоперехід, наступне запитання з’явиться через секунду після вибору однієї відповіді.",
+      "navBrief": "Звіт будь-коли й автоперехід за бажанням"
     },
     "lv": {
       "brand": "Rīks vizītes sagatavošanai",
@@ -703,7 +717,14 @@
       "darkMode": "Tumšais režīms",
       "lightMode": "Gaišais režīms",
       "themeNote": "Abās anketās varat pārslēgties starp gaišo un tumšo režīmu. Tīmekļa vietne atceras Jūsu izvēli šajā pārlūkā.",
-      "themeBrief": "Tumšais režīms abās anketās"
+      "themeBrief": "Tumšais režīms abās anketās",
+      "autoContinue": "Automātiski turpināt",
+      "autoHint": "Pēc vienas atbildes izvēles nākamais jautājums parādīsies pēc sekundes.",
+      "finishEarly": "Pāriet uz beigām un sagatavot pārskatu",
+      "resumeEarly": "Turpināt atbildēt",
+      "partialNote": "Nepilns pārskats. Tajā iekļautas tikai līdz šim sniegtās atbildes.",
+      "navNote": "Pārskatu varat sagatavot jebkurā brīdī. Ja ieslēgsiet automātisko turpināšanu, pēc vienas atbildes izvēles nākamais jautājums parādīsies pēc sekundes.",
+      "navBrief": "Pārskats jebkurā brīdī un automātiska turpināšana pēc izvēles"
     },
     "ru": {
       "brand": "Подготовка к приёму",
@@ -938,7 +959,14 @@
       "darkMode": "Тёмная тема",
       "lightMode": "Светлая тема",
       "themeNote": "В обеих анкетах можно переключаться между светлой и тёмной темами. Сайт запоминает Ваш выбор в этом браузере.",
-      "themeBrief": "Тёмная тема в обеих анкетах"
+      "themeBrief": "Тёмная тема в обеих анкетах",
+      "autoContinue": "Автопереход",
+      "autoHint": "Следующий вопрос появится через секунду после выбора одного ответа.",
+      "finishEarly": "Перейти в конец и подготовить отчёт",
+      "resumeEarly": "Продолжить отвечать",
+      "partialNote": "Неполный отчёт. В него включены только уже данные ответы.",
+      "navNote": "Отчёт можно подготовить в любой момент. Если включить автопереход, следующий вопрос появится через секунду после выбора одного ответа.",
+      "navBrief": "Отчёт в любой момент и автопереход по желанию"
     }
   },
   "bank": [

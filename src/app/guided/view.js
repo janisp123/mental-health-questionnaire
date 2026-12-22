@@ -107,6 +107,7 @@ uk:{
   "addMedicine": "Додати ще один препарат",
   "identity": "Ім’я та інші особисті дані не потрібні."
 },};
+let earlyReport=false,edited=false;
 let lang=initialLanguage,state={answers:{},depth:{},mode:"guided"},current=null,screen="home",draft=[],textDraft="",meds=[];
 const main=host.querySelector("[data-guided-main]"),locale=host.querySelector("[data-guided-language]");
 locale.value=lang;
@@ -146,12 +147,17 @@ const reconfirmNote={
  ru:"Показан Ваш предыдущий ответ. Подтвердите его или выберите другой.",
  uk:"Показано Вашу попередню відповідь. Підтвердьте її або виберіть іншу."
 };
-function select(id,remember=false){current=id;if(id&&!id.startsWith("depth-"))(state.seen??={})[id]=true;screen=id?"flow":"done";const a=state.answers[id]??state.draftAnswers?.[id];draft=a?.thoughtHistory==="past-only"?["E"]:[...(a?.codes??[])];textDraft=a?.value??"";meds=(a?.entries??[]).map(x=>({...x}));if(remember)device.save(state,lang,current);render();}
+function select(id,remember=false){edited=false;current=id;if(id&&!id.startsWith("depth-"))(state.seen??={})[id]=true;screen=id?"flow":"done";const a=state.answers[id]??state.draftAnswers?.[id];draft=a?.thoughtHistory==="past-only"?["E"]:[...(a?.codes??[])];textDraft=a?.value??"";meds=(a?.entries??[]).map(x=>({...x}));if(remember)device.save(state,lang,current);render();}
 function move(dir,remember=false){const p=path(),i=p.findIndex(x=>x.id===current);if(dir<0&&i===0){screen="home";render();return;}select(p[i+dir]?.id??null,remember);}
+function storeAnswer(answer){
+ state.answers[current]=answer;
+ if(state.draftAnswers)delete state.draftAnswers[current];
+ retainHiddenAsDrafts();
+}
 function proceed(answer){
  const old=path();
  const resolved=old.findIndex(x=>x.id===current);
- state.answers[current]=answer;if(state.draftAnswers)delete state.draftAnswers[current];retainHiddenAsDrafts();
+ storeAnswer(answer);
  const p=path(),now=p.findIndex(x=>x.id===current),next=now>=0?p[now+1]:old.slice(resolved+1).find(x=>p.some(y=>y.id===x.id));
  select(next?.id??null,true);
 }
@@ -189,6 +195,7 @@ function render(){
  document.title=L[lang].banner;
  host.querySelector("[data-guided-brand]").textContent=L[lang].banner;
 
+ const visit=reportAssets.observer?.strings[lang];
  const ui=bank.ui[lang],pvt=privacy[lang];main.replaceChildren();
  const section=n("section"),label=(str,cls)=>n("p",str,{class:cls??"sub"});
  const end=n("details");end.append(n("summary",L[lang].help),label(ui.emergencyBody),label(ui.supportBody));main.append(section,end);
@@ -218,10 +225,18 @@ function render(){
  }else if(screen==="report"){
   const {questions,answers,presentation}=GuidedReleaseReport.make(E,bank,reportAssets,state,lang);
   const output=n("article");output.innerHTML=QuestionnaireReports.doctorMarkup(questions,answers,lang,reportAssets.ui[lang],presentation);
-  section.append(output,button(L[lang].back,()=>{screen="done";render();}));
+  if(earlyReport){
+   output.prepend(n("p",visit.partialNote,{class:"partial-note",tabindex:"-1"}));
+   const resume=button(visit.resumeEarly,()=>{earlyReport=false;screen="flow";render();},true);
+   resume.dataset.resumeEarly="";
+   section.append(output,resume);
+   output.firstChild.focus({preventScroll:true});
+  }else section.append(output,button(L[lang].back,()=>{screen="done";render();}));
  }else{
   const p=path(),x=p.find(a=>a.id===current);if(!x){select(p.find(s=>!state.answers[s.id])?.id);return;}
   const title=bank.titles[lang][x.module];
+  let readAnswer=()=>null;
+  section.addEventListener("input",()=>{edited=true;});
   section.dataset.step=x.id;section.append(label(title+" · "+(p.indexOf(x)+1)+" / "+p.length,"eyebrow"));
   if(x.kind==="depth"){
    head(L[lang].offer);section.append(button(L[lang].more,()=>pickDepth(true),true),button(L[lang].moveOn,()=>pickDepth(false)));
@@ -257,21 +272,32 @@ function render(){
      const ranges=n("details"),list=n("ul");q.choiceCodes.forEach(c=>list.append(n("li",local.choices[c])));
      ranges.append(n("summary",ui.frequencyOriginalRanges),list);section.append(ranges);
     }
-    section.append(opts,warning,button(L[lang].next,()=>{
+    readAnswer=()=>{
+     if(!draft.length)return null;
      const pastOnly=thought&&draft.length===1&&draft[0]==="E";
      const codes=pastOnly?["A"]:[...draft];
-     if(!E.codesValid(q,codes)){warning.textContent=L[lang].invalid;return;}
+     if(!E.codesValid(q,codes))return null;
      const answer={kind:"choice",codes};
      if(thought&&codes[0]==="A")answer.thoughtHistory=pastOnly?"past-only":"never";
+     return answer;
+    };
+    section.append(opts,warning,button(L[lang].next,()=>{
+     const answer=readAnswer();
+     if(!answer){warning.textContent=L[lang].invalid;return;}
      proceed(answer);
     },true));
    }else if(q.type==="medicineList"){
     section.append(label(L[lang].identity));medicineControl(section);
-    section.append(button(L[lang].next,()=>{const entries=meds.filter(x=>Object.values(x).some(v=>v.trim()));proceed(entries.length?{kind:"medicineList",entries:entries.map(x=>({...x}))}:{kind:"skip"});},true));
+    readAnswer=()=>{
+     const entries=meds.filter(x=>Object.values(x).some(v=>v.trim()));
+     return entries.length?{kind:"medicineList",entries:entries.map(x=>({...x}))}:null;
+    };
+    section.append(button(L[lang].next,()=>proceed(readAnswer()??{kind:"skip"}),true));
    }else{
     section.append(label(L[lang].identity));const input=n("input",null,{type:"text",maxlength:"200",autocomplete:"off",placeholder:local.title,"aria-label":local.title});
     input.value=textDraft;input.oninput=()=>textDraft=input.value;
-    section.append(input,button(L[lang].next,()=>proceed(textDraft.trim()?{kind:"shortText",value:textDraft}:{kind:"skip"}),true));
+    readAnswer=()=>textDraft.trim()?{kind:"shortText",value:textDraft}:null;
+    section.append(input,button(L[lang].next,()=>proceed(readAnswer()??{kind:"skip"}),true));
    }
    if(q.type!=="choice"||!q.choiceCodes.some(c=>q.answerStatus?.[c]==="refused")){
     const decline=button(L[lang].decline,()=>proceed({kind:"decline"}));
@@ -280,6 +306,25 @@ function render(){
   }
   if(x.kind==="question"){
    const skip=button(ui.skipQuestion,()=>proceed({kind:"skip"}));skip.dataset.skip="";section.append(skip);
+  }
+  if(visit){
+   const finish=button(visit.finishEarly,()=>{
+    if(x.kind==="question"){
+     const answer=readAnswer();
+     if(x.q.type==="choice"&&draft.length&&!answer){
+      section.querySelector(".error").textContent=L[lang].invalid;return;
+     }
+     // A hidden draft must be explicitly confirmed before it can enter a report.
+     if(!state.draftAnswers?.[current] || edited){
+      if(answer)storeAnswer(answer);
+      else if(edited)storeAnswer({kind:"skip"});
+     }
+    }
+    device.save(state,lang,current);
+    earlyReport=true;screen="report";render();
+   });
+   finish.dataset.finishEarly="";
+   section.append(finish);
   }
   section.append(button(L[lang].back,()=>move(-1)));
  }
@@ -315,7 +360,7 @@ function boot(){
  const host=document.getElementById("app"),data=JSON.parse(document.getElementById("questionnaire-data").textContent);
  if(!host||!data.guided)return;
  host.id="guided-app";
- host.innerHTML='<header><span data-guided-brand></span><label>🌐 <select data-guided-language aria-label="Language"><option value="lv">Latviešu</option><option value="en">English</option><option value="ru">Русский</option><option value="uk">Українська</option></select></label></header><main data-guided-main></main><footer><span class="creator-credit"><a href="https://paegle.dev/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">paegle.dev</a> · 2026</span></footer>';
+ host.innerHTML='<header><span data-guided-brand></span><label><select data-guided-language aria-label="Language"><option value="lv">Latviešu</option><option value="en">English</option><option value="ru">Русский</option><option value="uk">Українська</option></select></label></header><main data-guided-main></main><footer><span class="creator-credit"><a href="https://paegle.dev/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">paegle.dev</a> · 2026</span></footer>';
  mount(host,guidedBank(data),data,data.guided,"lv");
 }
 boot();

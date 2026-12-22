@@ -19,7 +19,7 @@ const detail=new Set(['duration','frequency','settings','impact','example']);
 const startKeys=['relation','age','gender','contact'];
 const shortTimes=new Set(['danger','poison','imminent','babySafe','safeNow','orders','immediate','recentAttempt','ongoing']);
 const optionalWhen=new Set(['energy','littleSleep','withdraw','down','postChange','freeze','loss','speech','social','focus','ritual','use','sleep','food','weight','voices','fear','med','disorg','memory','fall','babyconnect']);
-let pending=null;
+let pending=null, picked, partialAt=null;
 let lang='lv', screen='home', answers={}, current='', confirm=false, ageUnit='years', ageText='', textDraft='', editing=false;
 const t=k=>strings[lang][k], put=(el,...children)=>{el.append(...children);return el};
 function el(tag,cl,txt){
@@ -89,25 +89,27 @@ function prune(){
  if(!keep.has('example'))textDraft='';
 }
 function empty(){
- pending=null;
+ pending=null;partialAt=null;picked=undefined;
  answers={};current='';confirm=false;editing=false;screen='home';textDraft='';ageText='';ageUnit='years';render();
 }
 function go(key){
  if(!key){screen='report';current='';render();return}
- screen='question';current=key;
+ screen='question';current=key;picked=answers[key];
  if(key==='age'){ageText=typeof answers.age==='object'?String(answers.age.value):'';ageUnit=answers.age?.unit||'years'}
  if(key==='example')textDraft=answers.example||'';
  render();
 }
-function record(value){
+function record(value,finish=false){
  if(['relation','age'].includes(current)&&JSON.stringify(value)!==JSON.stringify(answers[current])&&path().slice(path().indexOf(current)+1).some(k=>k in answers)){
-  pending={value};render();return;
+  pending={value,finish};render();return;
  }
  const before=path();
  if(value===undefined)delete answers[current];else answers[current]=value;
  prune();const route=path();
+ if(finish){partialAt=current;editing=false;go(null);return}
  const pos=route.indexOf(current);
  const next=route[pos+1];
+ if(!editing&&!next)partialAt=null;
  if(editing){
   const fresh=route.find((id,i)=>i>pos&&!before.includes(id)&&!(id in answers));
   if(fresh){editing=false;go(fresh)}else{editing=false;go(null)}
@@ -137,6 +139,35 @@ function paintTheme(control,locale){
   : 'M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z');
  control.replaceChildren(symbol,strings[locale][dark?'lightMode':'darkMode']);
 }
+// One shared timer. A change replaces the pending answer, never two steps.
+const autoKey='visit-auto-continue';
+let auto=false, timer;
+try { auto=hosted && localStorage.getItem(autoKey)==='on'; } catch {}
+function cancelTimer(){
+ clearTimeout(timer);
+ timer=undefined;
+}
+function advanceAfterSelection(control,submit){
+ cancelTimer();
+ if(!auto)return;
+ timer=setTimeout(()=>{
+  timer=undefined;
+  if(auto&&control.isConnected&&!control.closest('[hidden]')&&!document.hidden)submit();
+ },1000);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelTimer()});
+window.addEventListener('pagehide',cancelTimer);
+self.addEventListener('change',event=>{
+ const radio=event.target;
+ if(!radio.matches('section input[type=radio]:checked'))return;
+ const next=radio.closest('section').querySelector('button.primary');
+ advanceAfterSelection(radio,()=>{if(radio.checked)next.click()});
+});
+function paintAuto(control,locale){
+ control.textContent=strings[locale].autoContinue;
+ control.title=strings[locale].autoHint;
+ control.setAttribute('aria-checked',String(auto));
+}
 function headerControls(language){
  const control=el('button','theme');
  control.type='button';
@@ -147,7 +178,16 @@ function headerControls(language){
   try { if(hosted)localStorage.setItem(themeKey,dark?'dark':'light'); } catch {}
  };
  paintTheme(control,language.value);
- return put(el('div','visit-controls'),control,language);
+ const toggle=el('button','auto-continue');
+ toggle.type='button';toggle.setAttribute('role','switch');
+ toggle.onclick=()=>{
+  cancelTimer();
+  auto=!auto;
+  paintAuto(toggle,language.value);
+  try { if(hosted)localStorage.setItem(autoKey,auto?'on':'off'); } catch {}
+ };
+ paintAuto(toggle,language.value);
+ return put(el('div','visit-controls'),control,toggle,language);
 }
 document.documentElement.classList.toggle('visit-dark',dark);
 const selfLanguage=self.querySelector('[data-guided-language]');
@@ -161,6 +201,7 @@ function openSelf(){
  const h=self.querySelector('h1');if(h)h.focus();scrollTo(0,0);
 }
 function selfReturn(){
+ paintAuto(self.querySelector('header .auto-continue'),selfLanguage.value);
  paintTheme(self.querySelector('header .theme'),selfLanguage.value);
  selfLanguage.setAttribute('aria-label',strings[selfLanguage.value].language);
  const section=self.querySelector('section');
@@ -181,19 +222,41 @@ function welcome(main){
  }
  main.append(el('h1','',t('welcome')),el('p','lead',t('intro')),modes,el('p','notice',t('now')),el('p','muted',t('limits')),put(el('details'),el('summary','',t('privacyTitle')),el('p','',t('private')),el('p','',t('instructions'))));
 }
+function answerButtons(options,save,onPick){
+ const choices=el('div','choices');
+ for(const value of options){
+  const b=button(value,'choice',()=>{
+   picked=value;
+   for(const action of choices.children)action.setAttribute('aria-pressed',String(action===b));
+   onPick();
+   advanceAfterSelection(b,()=>save(false));
+  });
+  b.setAttribute('aria-pressed',String(value===picked));
+  choices.append(b);
+ }
+ return choices;
+}
 function ageControl(card){
  const box=el('div','age'),i=el('input');i.type='number';i.inputMode='numeric';i.min=0;i.autocomplete='off';
- i.setAttribute('aria-label',t('age'));i.value=ageText;i.oninput=()=>{ageText=i.value};
- const units=select({years:t('years'),months:t('months')},ageUnit,'units','ageHint',v=>{ageUnit=v;i.max=v==='years'?120:23});
+ i.setAttribute('aria-label',t('age'));i.value=ageText;
+ const units=select({years:t('years'),months:t('months')},ageUnit,'units','ageHint',v=>{cancelTimer();ageUnit=v;i.max=v==='years'?120:23});
  i.max=ageUnit==='years'?120:23;
  const error=el('p','alert',t('invalid'));error.hidden=true;error.setAttribute('role','alert');
- const save=()=>{
+ const save=finish=>{
+  if(typeof picked==='string'){record(picked,finish);return}
+  if(finish&&!i.value&&!i.validity.badInput){record(undefined,true);return}
   const v=i.valueAsNumber;
   if(!Number.isInteger(v)||v<0||v>Number(i.max)||!/^\d+$/.test(i.value)){error.hidden=false;i.focus();return}
-  record({value:v,unit:ageUnit});
+  record({value:v,unit:ageUnit},finish);
  };
- i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();save()}};
- card.append(el('p','hint',t('ageHint')),put(box,i,units),error,put(el('div','actions'),button('next','primary',save)),put(el('div','choices'),...['unknown','refuse'].map(x=>button(x,'choice',()=>record(x)))));
+ const choices=answerButtons(['unknown','refuse'],save,()=>{i.value=ageText='';error.hidden=true});
+ i.oninput=()=>{
+  cancelTimer();ageText=i.value;picked=undefined;
+  for(const action of choices.children)action.setAttribute('aria-pressed','false');
+ };
+ i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();save(false)}};
+ card.append(el('p','hint',t('ageHint')),put(box,i,units),choices,error,put(el('div','actions'),button('next','primary',()=>save(false))));
+ return ()=>save(true);
 }
 function warningKeys(){
  const w=new Set();
@@ -239,22 +302,24 @@ function question(main){
  if(key==='danger'&&years()!==null&&years()<8)card.append(el('p','hint',t('worryChild')));
  if(row&&!when&&!shortTimes.has(key)&&key!=='attempt'&&key!=='post'&&key!=='postChange'&&key!=='past')card.append(el('p','hint',t('period')));
  if(active.length&&answers[prev]==='seen'&&(!p[i-1]?.startsWith('@')||prev==='attempt'&&answers['@attempt']==='today')&&['medical','emergency','suicide','young','urgent','protect','child'].includes(by.get(prev)?.[3]))warnings(card,active.filter(k=>k!=='check'));
- if(key==='age')ageControl(card);
+ let finish=()=>record(picked,true);
+ if(key==='age')finish=ageControl(card);
  else if(key==='example'){
+  finish=()=>record(textDraft.trim()||undefined,true);
   const input=el('textarea');input.autocomplete='off';input.spellcheck=false;input.maxLength=500;input.value=textDraft;
   input.setAttribute('aria-label',t(key));input.oninput=()=>{textDraft=input.value};
   card.append(el('p','hint',t('exampleHint')),input,put(el('div','actions'),button('report','primary',()=>record(input.value.trim()||undefined))));
  }else{
-  const c=el('div','choices');
   let opts=when?groups.timing:(groups[key]||groups.observe);
   if(key==='@attempt'||key==='@postChange')opts=[...opts.slice(0,3),'older',...opts.slice(3)];
-  for(const v of opts){
-   const b=button(v,'choice',()=>record(v));b.setAttribute('aria-pressed',String(answers[key]===v));c.append(b);
-  }
-  card.append(c);
+  const next=button('next','primary',()=>record(picked));
+  next.disabled=picked===undefined;
+  card.append(answerButtons(opts,()=>record(picked),()=>{next.disabled=false}));
+  actions.append(next);
  }
  actions.append(button('back','secondary',back),button('skip','link',()=>record(undefined)));
- card.append(actions);main.append(card);
+ const early=button('finishEarly','finish-early',finish);
+ card.append(actions,early);main.append(card);
  if(active.length)main.append(put(el('details','noprint'),el('summary','',t('safetyTitle'))));
  if(active.length)warnings(main.lastChild,active);
  if(first||key==='danger'||shortTimes.has(key))main.append(el('p','notice',t('now')));
@@ -273,6 +338,7 @@ function report(main){
  const data=path().filter(k=>answers[k]!==undefined&&!k.startsWith('@'));
  const article=el('article','summary');
  article.append(el('p','eyebrow',t('brand')),el('h1','',t('heading')),el('p','',t('source')));
+ if(partialAt)article.append(el('p','partial-note',t('partialNote')));
  const show=(label,items)=>{
   if(!items.length)return;
   const dl=el('dl');
@@ -299,6 +365,7 @@ function report(main){
  show('negative',observations.filter(k=>answers[k]==='absent'));
  article.append(el('p','muted',t('screenOnly')),el('p','muted',t('limits')),el('p','notice',t('now')));
  const actions=put(el('div','actions noprint'),button('edit','secondary',()=>{screen='edit';render()}),button('print','primary',()=>window.print()),button('reset','link',()=>{confirm=true;render()}));
+ if(partialAt&&path().includes(partialAt))actions.prepend(button('resumeEarly','secondary',()=>go(partialAt)));
  main.append(article,actions,el('p','muted noprint',t('printNote')));
 }
 function edit(main){
@@ -313,6 +380,7 @@ function edit(main){
  main.append(list,put(el('div','actions'),button('report','primary',()=>go(null))));
 }
 function render(){
+ cancelTimer();
  document.documentElement.lang=lang;
  document.title=t('brand');
  const header=put(el('header','noprint'),put(el('div','brand'),icon('brand'),t('brand')),headerControls(select(names,lang,'lang','language',v=>{lang=v;render()})));
@@ -321,9 +389,9 @@ function render(){
   main.append(el('h1','',t('restartPrompt')),put(el('div','actions'),
    button('keep','secondary',()=>{pending=null;if(editing){editing=false;go(null)}else go(current)}),
    button('change','primary',()=>{
-    const v=pending.value;pending=null;editing=false;textDraft='';ageText='';ageUnit='years';
+    const {value,finish}=pending;pending=null;partialAt=null;editing=false;textDraft='';ageText='';ageUnit='years';
     answers=current==='age'&&'relation' in answers?{relation:answers.relation}:{};
-    record(v);
+    record(value,finish);
    })));
  }else if(confirm){
   main.append(el('h1','',t('confirm')),put(el('div','actions'),button('cancel','primary',()=>{confirm=false;render()}),button('yesClear','secondary',empty)));
