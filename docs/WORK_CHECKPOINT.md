@@ -2,9 +2,9 @@
 
 ## Current state
 
-- **Visit Preparation Tool v0.2.33 candidate** adds a private end-of-form safety reminder to the short adult and observer forms. Explicit answer values are independent of report sorting. No alert is sent. No clinical validation or physical device review is claimed.
-- **Verified distribution** remains v0.2.32 from [#120](https://github.com/janisp123/mental-health-questionnaire/pull/120) at `3fc2529cff18970e0babbcd5cebcd5178c4fa0b4`. [Drive verification](review/checks/2026-12-22-visit-report-drive-sync.json) and [Pages workflow](https://github.com/janisp123/mental-health-questionnaire/actions/runs/51103260933). The separate optional draft #110 remains on hold.
-- **Next action** after checked integration is to verify the matching package on Drive and record the distribution before publishing that same HTML to Pages.
+- **Visit Preparation Tool v0.2.33** from [#121](https://github.com/janisp123/mental-health-questionnaire/pull/121) adds a private reminder about safety on full and partial reports. It does not interpret typed notes or send an alert. The short self-report and age-adapted observer routes were introduced in [#115](https://github.com/janisp123/mental-health-questionnaire/pull/115). The older optional draft #110 remains separate and on hold.
+- **Downloads verified** at v0.2.33. Both [Drive files](review/checks/2026-12-22-visit-safety-drive-sync.json) match the checked build from [the integrated source](https://github.com/janisp123/mental-health-questionnaire/commit/e7cf31c22a99c1c2903fc0fd3e356d47518bf566). [v0.2.32 rollback files](../archive/four-language/v0.2.32/manifest.json) match the previous [Pages deployment](https://github.com/janisp123/mental-health-questionnaire/actions/runs/51103260933). No clinical or physical-device compatibility claim.
+- **Next action** after this delivery record merges is to run Publish questionnaire website on main, verify the artifact and verify the private safety reminder on the live questionnaire with synthetic answers.
 
 - MEMORY-001 documentation verification: [PR #84](https://github.com/janisp123/mental-health-questionnaire/pull/84) merged at `1ff87e8d26d97c9915eaef536577ca329e654b74`; remote main readback verified. Existing clinical/privacy gates unchanged.
 
