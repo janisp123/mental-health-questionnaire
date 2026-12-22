@@ -2,7 +2,7 @@
 
 ## Current state (replace, do not append)
 
-- **Current next action — Guided review on hold:** verify the exact head of [draft #110](https://github.com/janisp123/mental-health-questionnaire/pull/110) and reconcile the clinician report's declined-vs-unasked behavior before any source or release decision. [Review evidence and limits](GUIDED_REVIEW_RECORD.md). No merge or publication. Prepared as docs-only Priority 1 reconciliation; the Full product and release receipts stay separate.
+- **Next action — Guided-only review.** The 22 December technical candidate passed 240 file-mode journeys and the separate 10,000-profile replay. The report includes explicit refusals and omits blanks and unasked items. See [evidence, exact HTML digest and limits](GUIDED_REVIEW_RECORD.md). Obtain qualified safety review on that build. Human language and physical-phone checks remain pending. The earlier #110 draft is separate. Publication remains on hold.
 
 - Current delivery: v0.2.29 technical review candidate; [clearer answer wording #106](https://github.com/janisp123/mental-health-questionnaire/pull/106). The reviewed frequency and interference choices explain what each option means without changing the saved responses or report logic. [Drive readback](review/checks/2026-12-09-clearer-wording-drive-sync.json). Verify GitHub Pages independently.
 

@@ -1165,3 +1165,9 @@ Focused Chromium test verified all four locales and preserved feedback, recovery
 ### 2026-12-11 — Priority 1 Guided handoff reconciliation (Dot)
 
 STARTED at `c631d7d6bcd3aba9df2ee3da0a5b95dd3e93b650` with owner approval for documentation only. Record the distinct Work/Codex review outcomes at Guided `6705e89070043a4b35c7e4ce66f3cb4b8e2084c2` and keep publication on HOLD. No app, clinical text, distribution or release changes. Pilot/runtime checks were not rerun by this documentation change.
+
+### 2026-12-22 — Guided-only technical review
+
+STARTED from main `033252d124c27b862f87a750bf3d820b5686bdb5` and the separate Guided prototype `6705e89070043a4b35c7e4ce66f3cb4b8e2084c2`. Review conditional follow-ups, access to important questions, support messages, report omissions and four-language wording. Leave the distributed build unchanged.
+
+Guided-only HTML `b19859d4b92747054fe07150fa7c0474c198397c5a849fd4d0ed588e7219d7e5` passed 240 offline Chromium journeys and the 10,000-profile replay with no unexplained omissions. Updated conditional questions, manual help, explicit refusal reporting and four-language copy. [Technical evidence and next review](GUIDED_REVIEW_RECORD.md). No release, live verification or clinical approval.

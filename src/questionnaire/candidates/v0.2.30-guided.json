@@ -1,0 +1,11 @@
+{
+  "schema": "questionnaire-build-v1",
+  "version": "0.2.30-guided-review",
+  "baseline": "LV-v16",
+  "translationPacks": {
+    "uk": "Українська"
+  },
+  "buildEpoch": 1794787200,
+  "reviewGuide": "docs/review/GUIDE_LV_EN_RU_UK.md",
+  "guidedReview": true
+}
