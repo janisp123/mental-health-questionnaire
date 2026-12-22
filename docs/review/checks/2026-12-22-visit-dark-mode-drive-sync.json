@@ -1,0 +1,38 @@
+{
+  "verified_at": "2026-12-22T15:10:12.086Z",
+  "version": "0.2.31-visit-preparation",
+  "source_commit": "ae5f7eaf73a37edc792e01d3d9ab3d81da341ac2",
+  "source_tree": "cd83a62a626d205b729bbfa287e42875cfe931d5",
+  "source_dirty": false,
+  "checked_head": "14933231da9da42520fe3a1c4521a77570cf6e1f",
+  "main_merge": "448d3125757ef5de8741f761c88c82d8eb4a5378",
+  "implementation_pr": 117,
+  "files": [
+    {
+      "id": "1l7d0SQef5RneOCMeXfcsA0czmGzxBlb9",
+      "name": "Mental_Health_Questionnaire_v0.2.31.html",
+      "bytes": 1820864,
+      "sha256": "ee976d0d11893e498c7e2df7ae67a3c9569ea3adb0ea4a95ca0868f9a167bb25",
+      "parents_preserved": true,
+      "permissions_preserved": true,
+      "verified_byte_identical": true
+    },
+    {
+      "id": "1JIpyYvgB5pAJSYc5cHQJa9lDEDlNU3g8",
+      "name": "Mental_Health_Questionnaire_Guide_v0.2.31.pdf",
+      "bytes": 50638,
+      "sha256": "bb2aafad746919235dab6ed05410898059d75797d4c36af4baf7dbb26b21a633",
+      "parents_preserved": true,
+      "permissions_preserved": true,
+      "verified_byte_identical": true
+    }
+  ],
+  "verification_method": "Read back complete bytes from Drive and compared both SHA-256 values, names, IDs, folder and access settings.",
+  "ci_runs": [
+    51089835029,
+    51089835012,
+    51089835027,
+    51089834988
+  ],
+  "scope": "The two forms share theme and auto-continue preferences. Checks included timed navigation, early reporting, draft preservation, four languages and print previews."
+}
