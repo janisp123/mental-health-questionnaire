@@ -1179,3 +1179,9 @@ On the guided branch a8b275b, add an alternative age-adapted observation form, k
 ### 2026-12-22 · v0.2.30 download verification
 
 Both delivered files match the verified v0.2.30 package from the checked tree `0fd79d0229588ebdfbda6cfbfb35618325d9c303`. The [evidence](review/checks/2026-12-22-visit-preparation-drive-sync.json) records the revisions and both SHA-256 values. The previous pair remains in the archive. Website verification is separate.
+
+### 2026-12-22 · Visit preparation v0.2.31
+
+v0.2.30 was published from `acb4e352419e2d560e3e75c83813cbbf73aaa614` in [Pages run 51084891236](https://github.com/janisp123/mental-health-questionnaire/actions/runs/51084891236). Both forms opened on the public site.
+
+Add a localized dark mode switch beside the language menu on both visit forms. The preference is separate from responses. Offline use stays in memory and printing uses light colours. The dedicated Chromium test covers both forms, all four locales, narrow screens, keyboard activation, persistence, blocked storage and preservation of draft answers.

@@ -125,6 +125,35 @@ function icon(kind){
  line.setAttribute('d',kind==='brand'?'M5 3h14v18H5z M9 8h6 M9 12h6 M9 16h3':kind==='me'?'M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4 21a8 7 0 0 1 16 0':'M5 8a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0 M2 20a6.5 6 0 0 1 13 0 M16 5a3 3 0 0 1 0 6 M17 14q5 1 5 6');
  svg.append(line);return svg;
 }
+// The theme belongs to the page, not either form's answer or recovery state.
+const themeKey='visit-color-mode';
+const hosted=location.origin==='https://questionnaire.paegle.dev';
+let dark=false;
+try { dark=hosted && localStorage.getItem(themeKey)==='dark'; } catch {}
+function paintTheme(control,locale){
+ const symbol=icon('brand');
+ symbol.querySelector('path').setAttribute('d',dark
+  ? 'M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10 M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M5 19l1.5-1.5 M17.5 6.5L19 5'
+  : 'M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z');
+ control.replaceChildren(symbol,strings[locale][dark?'lightMode':'darkMode']);
+}
+function headerControls(language){
+ const control=el('button','theme');
+ control.type='button';
+ control.onclick=()=>{
+  dark=!dark;
+  document.documentElement.classList.toggle('visit-dark',dark);
+  paintTheme(control,language.value);
+  try { if(hosted)localStorage.setItem(themeKey,dark?'dark':'light'); } catch {}
+ };
+ paintTheme(control,language.value);
+ return put(el('div','visit-controls'),control,language);
+}
+document.documentElement.classList.toggle('visit-dark',dark);
+const selfLanguage=self.querySelector('[data-guided-language]');
+const oldLabel=selfLanguage.closest('label');
+oldLabel.replaceWith(headerControls(selfLanguage));
+
 function openSelf(){
  self.hidden=false;root.hidden=true;
  const select=self.querySelector('[data-guided-language]');
@@ -132,6 +161,8 @@ function openSelf(){
  const h=self.querySelector('h1');if(h)h.focus();scrollTo(0,0);
 }
 function selfReturn(){
+ paintTheme(self.querySelector('header .theme'),selfLanguage.value);
+ selfLanguage.setAttribute('aria-label',strings[selfLanguage.value].language);
  const section=self.querySelector('section');
  if(!section||section.hasAttribute('data-step')||section.querySelector('article,#finish-specialist-invitation'))return;
  const prev=section.querySelector('[data-act=return]');
@@ -284,7 +315,7 @@ function edit(main){
 function render(){
  document.documentElement.lang=lang;
  document.title=t('brand');
- const header=put(el('header','noprint'),put(el('div','brand'),icon('brand'),t('brand')),select(names,lang,'lang','language',v=>{lang=v;render()}));
+ const header=put(el('header','noprint'),put(el('div','brand'),icon('brand'),t('brand')),headerControls(select(names,lang,'lang','language',v=>{lang=v;render()})));
  const main=el('main');root.replaceChildren(header,main);
  if(pending){
   main.append(el('h1','',t('restartPrompt')),put(el('div','actions'),
