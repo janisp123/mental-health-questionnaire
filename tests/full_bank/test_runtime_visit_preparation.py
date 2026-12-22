@@ -12,6 +12,30 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from build_questionnaire import build_visit_html
 
+# Reuse the completed reports. Never open a real mail client or print dialog.
+DELIVERY = r"""
+() => {
+  let draft = '', prints = 0;
+  HTMLAnchorElement.prototype.click = function() { draft = this.href; };
+  window.print = () => ++prints;
+  window.checkDelivery = app => {
+    const buttons = app.querySelectorAll('.report-buttons button');
+    if (buttons.length !== 2 || draft || prints) throw Error('unexpected report action');
+    const article = app.querySelector('article').innerText.trim();
+    buttons[0].click();
+    const url = new URL(draft);
+    const text = url.searchParams.get('body').replace(/\r\n/g, '\n');
+    if (url.protocol !== 'mailto:' || url.pathname || !url.searchParams.get('subject') ||
+        [...url.searchParams.keys()].join() !== 'subject,body' ||
+        text.slice(text.indexOf('\n')) !== '\nhttps://questionnaire.paegle.dev/questionnaire/\n\n' + article ||
+        app.querySelector('.report-copy textarea').value !== text) throw Error('incomplete or misdirected draft');
+    buttons[1].click();
+    if (prints !== 1) throw Error('missing print');
+    draft = ''; prints = 0;
+  };
+}
+"""
+
 # Exercise rendered controls, not routing helpers. Cases deliberately name both
 # required and forbidden questions independently of the bundled age/gate rules.
 OBSERVER = r"""
@@ -20,7 +44,7 @@ lang => {
   const self = document.querySelector('#guided-app');
   const find = css => app.querySelector(css);
   const tr = JSON.parse(document.getElementById('questionnaire-data').textContent).observer.strings[lang];
-  const note = 'Visit fixture <b>literal</b> & "quote"';
+  const note = 'Visit fixture <b>literal</b> &bcc=invalid #1 + 📝 "quote"';
   const step = () => find('[data-question]')?.dataset.question;
   function check(ok, message) {
     if (!ok) throw Error(lang + ' / ' + (step() || 'summary') + ' / ' + message);
@@ -141,6 +165,7 @@ lang => {
           withdraw:'seen', lowTime:'seen', couple:'seen'},
          ['work','recentAttempt','fearContact','cut'], ['school','toy','babySafe']);
   check(reportHas('emergency') && reportHas('safetyHelp'), 'missing current notice');
+  window.checkDelivery(app);
   edit('active');
   click('absent');
   check(!row('immediate') && !row('active').querySelectorAll('dd')[1] &&
@@ -201,7 +226,7 @@ lang => {
     } else el.querySelector('[data-skip]').click();
   }
   if (!app.querySelector('#finish-specialist-invitation')) throw Error('self route incomplete');
-  app.querySelector('section .primary').click();
+  window.checkDelivery(app);
   const lines = [...app.querySelectorAll('article hr ~ p')].map(p => p.textContent);
   for (const key of Object.keys(facts)) {
     const pair = expected.get(key);
@@ -233,6 +258,7 @@ def main():
             else:
                 page.goto(path.as_uri())
             page.select_option("#observe select.lang", lang)
+            page.evaluate(DELIVERY)
             page.evaluate(OBSERVER, lang)
             if mode == "file":
                 assert page.evaluate("[localStorage.length,sessionStorage.length]") == [0, 0]

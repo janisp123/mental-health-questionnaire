@@ -1193,3 +1193,7 @@ Add a localized dark mode switch beside the language menu on both visit forms. T
 ### 2026-12-22 · v0.2.31 download verification
 
 Both delivered files match the checked package from tree `cd83a62a626d205b729bbfa287e42875cfe931d5`. The [evidence](review/checks/2026-12-22-visit-dark-mode-drive-sync.json) records the revisions, CI checks and SHA-256 values. The previous pair remains in the archive. Website verification is separate.
+
+### 2026-12-22 · v0.2.32 report options
+
+Both completed and partial reports support opening an email draft with the displayed text and a link to the questionnaire. The user chooses the recipient. The full message remains available to copy if a mail app shortens it. The print option also supports saving as PDF through the device print dialog. The adult form now shows its completed report directly.

@@ -596,7 +596,7 @@ def apply_appointment_guidance(bundle):
 def build_visit_bundle():
     """Use only the short adult route and the observation route for public downloads."""
     data = build_bundle(QUESTIONNAIRE / "candidates" / "v0.2.30-guided.json")
-    data["version"] = "0.2.31-visit-preparation"
+    data["version"] = "0.2.32-visit-preparation"
     observer = read_json(APP / "observer" / "observer-data.json")
     strings = observer["strings"]
     if set(strings) != set(data["ui"]) or any(set(c) != set(strings["en"]) for c in strings.values()):
@@ -611,9 +611,9 @@ def build_visit_bundle():
     for locale, ui in data["ui"].items():
         copy = strings[locale]
         ui["project"] = ui["shareTitle"] = copy["brand"]
-        for field, updates in (("notesHistory", ("navNote", "themeNote", "baseNote")),
-                               ("notesBriefHistory", ("navBrief", "themeBrief", "brief"))):
-            ui[field] = ["22.12.2026 — " + copy[k] for k in updates] + ui[field][:7]
+        for field, updates in (("notesHistory", ("sendNote", "navNote", "themeNote", "baseNote")),
+                               ("notesBriefHistory", ("sendBrief", "navBrief", "themeBrief", "brief"))):
+            ui[field] = ["22.12.2026 — " + copy[k] for k in updates] + ui[field][:6]
     data["observer"] = observer
     return data
 

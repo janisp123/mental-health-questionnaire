@@ -200,6 +200,11 @@ function render(){
  const section=n("section"),label=(str,cls)=>n("p",str,{class:cls??"sub"});
  const end=n("details");end.append(n("summary",L[lang].help),label(ui.emergencyBody),label(ui.supportBody));main.append(section,end);
  const head=(text)=>{const h=n("h1",text,{tabindex:"-1"});section.append(h);return h;};
+ function makeReport(){
+  const {questions,answers,presentation}=GuidedReleaseReport.make(E,bank,reportAssets,state,lang);
+  const output=n("article");output.innerHTML=QuestionnaireReports.doctorMarkup(questions,answers,lang,reportAssets.ui[lang],presentation);
+  return output;
+ }
  if(screen==="home"){
   head(L[lang].title);section.append(label(introduction[lang]),label(pvt[0]),label(pvt[device.enabled()?1:2]));
   const notes=n("details"),list=n("ul");
@@ -220,11 +225,16 @@ function render(){
   ["answered","declined","follow-up-declined","not-asked","unanswered"].forEach((key,i)=>{
    summary.append(n("li",outcomeLabels[lang][i]+": "+states.filter(s=>s===key).length));
   });
-  section.append(summary,n("p",finishInvitation[lang],{id:"finish-specialist-invitation"}),button(previewReportLabels[lang],()=>{screen="report";render();},true));
+  const invitation=n("p",finishInvitation[lang],{id:"finish-specialist-invitation"});
+  if(visit){
+   const output=makeReport();
+   section.classList.add("visit-finished");
+   section.append(root.VisitReportActions(output,visit),invitation,output,summary);
+  }else section.append(summary,invitation,button(previewReportLabels[lang],()=>{screen="report";render();},true));
   section.append(button(L[lang].edit,()=>select(path().find(x=>x.kind==="depth")?.id??path().at(-1)?.id)),button(L[lang].back,()=>{screen="home";render();}));
  }else if(screen==="report"){
-  const {questions,answers,presentation}=GuidedReleaseReport.make(E,bank,reportAssets,state,lang);
-  const output=n("article");output.innerHTML=QuestionnaireReports.doctorMarkup(questions,answers,lang,reportAssets.ui[lang],presentation);
+  const output=makeReport();
+  if(visit)section.append(root.VisitReportActions(output,visit));
   if(earlyReport){
    output.prepend(n("p",visit.partialNote,{class:"partial-note",tabindex:"-1"}));
    const resume=button(visit.resumeEarly,()=>{earlyReport=false;screen="flow";render();},true);
