@@ -1205,3 +1205,7 @@ Both delivered files match the checked package from tree `8e4de9b1b19c8480560170
 ### 2026-12-22 · v0.2.33 private safety reminder
 
 Both forms can show a reminder at completion or early finish. A selected answer can qualify on its own. No scores are added, and there is no interpretation of typed notes. The reminder stays outside the report, email and print output. The adult and observer routes keep their existing questions and follow-ups. The browser checks use synthetic answers and intercept outgoing drafts.
+
+### 2026-12-22 · v0.2.33 download verification
+
+Both delivered files match the checked package from tree `83573f698fa66fb3575cf8cfaccae4097fa72de1`. The [evidence](review/checks/2026-12-22-visit-safety-drive-sync.json) records the revisions, CI checks and SHA-256 values. The previous pair remains in the archive. Website verification is separate.

@@ -54,7 +54,15 @@ def observer_report(page,locale):
   page.set_viewport_size({'width':width,'height':844})
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(locale,width)
  pdf=PdfReader(io.BytesIO(page.pdf(format='A4')))
- assert 'SYNTHETIC_OBSERVER' in '\n'.join(p.extract_text() or '' for p in pdf.pages)
+ printed='\n'.join(p.extract_text() or '' for p in pdf.pages)
+ assert 'SYNTHETIC_OBSERVER' in printed
+ if tuple(map(int,manifest['version'].split('-')[0].split('.')))>=(0,2,33):
+  popup=page.locator('#visit-safety[open]')
+  assert popup.is_visible() and popup.locator('h2').inner_text()==strings['warningTitle']
+  assert popup.locator('#visit-action').inner_text()==strings['warningObserver']
+  assert strings['warningTitle'] not in report.inner_text() and strings['warningTitle'] not in printed
+  popup.locator('button').click()
+  assert not popup.count()
  act(page,'reset');act(page,'yesClear')
  assert not page.locator('#observe article').count()
 
