@@ -229,7 +229,18 @@
       "restartPrompt": "Changing the age or relationship will clear all later answers and notes. Continue?",
       "change": "Change and clear later answers",
       "keep": "Keep previous answers",
-      "share": "If it is safe, ask directly whether they are thinking about suicide. Listen without judgement."
+      "share": "If it is safe, ask directly whether they are thinking about suicide. Listen without judgement.",
+      "darkMode": "Dark mode",
+      "lightMode": "Light mode",
+      "themeNote": "You can switch between light and dark mode in both forms. The website remembers your choice in this browser.",
+      "themeBrief": "Dark mode for both forms",
+      "autoContinue": "Auto-continue",
+      "autoHint": "Go to the next question one second after you select a single answer.",
+      "finishEarly": "Skip to the end and prepare report",
+      "resumeEarly": "Continue answering",
+      "partialNote": "Partial report. Only answers given so far are included.",
+      "navNote": "You can prepare a report at any time. Turn on auto-continue to move on one second after selecting a single answer.",
+      "navBrief": "Early reports and optional auto-continue"
     },
     "uk": {
       "brand": "Підготовка до візиту",
@@ -460,7 +471,18 @@
       "restartPrompt": "Якщо змінити вік або те, ким Вам доводиться людина, усі подальші відповіді й нотатки буде видалено. Продовжити?",
       "change": "Змінити й видалити подальші відповіді",
       "keep": "Зберегти попередні відповіді",
-      "share": "Якщо це безпечно, запитайте прямо, чи людина думає про самогубство. Вислухайте без осуду."
+      "share": "Якщо це безпечно, запитайте прямо, чи людина думає про самогубство. Вислухайте без осуду.",
+      "darkMode": "Темна тема",
+      "lightMode": "Світла тема",
+      "themeNote": "В обох анкетах можна перемикатися між світлою й темною темами. Сайт запам’ятовує Ваш вибір у цьому браузері.",
+      "themeBrief": "Темна тема в обох анкетах",
+      "autoContinue": "Автоперехід",
+      "autoHint": "Наступне запитання з’явиться через секунду після вибору однієї відповіді.",
+      "finishEarly": "Перейти до кінця й підготувати звіт",
+      "resumeEarly": "Продовжити відповідати",
+      "partialNote": "Неповний звіт. До нього включено лише вже надані відповіді.",
+      "navNote": "Звіт можна підготувати будь-коли. Якщо ввімкнути автоперехід, наступне запитання з’явиться через секунду після вибору однієї відповіді.",
+      "navBrief": "Звіт будь-коли й автоперехід за бажанням"
     },
     "lv": {
       "brand": "Rīks vizītes sagatavošanai",
@@ -691,7 +713,18 @@
       "restartPrompt": "Mainot vecumu vai saistību ar šo cilvēku, tiks dzēstas visas turpmākās atbildes un piezīmes. Vai turpināt?",
       "change": "Mainīt un dzēst turpmākās atbildes",
       "keep": "Paturēt iepriekšējās atbildes",
-      "share": "Ja tas ir droši, pajautājiet tieši, vai cilvēks domā par pašnāvību. Uzklausiet bez nosodījuma."
+      "share": "Ja tas ir droši, pajautājiet tieši, vai cilvēks domā par pašnāvību. Uzklausiet bez nosodījuma.",
+      "darkMode": "Tumšais režīms",
+      "lightMode": "Gaišais režīms",
+      "themeNote": "Abās anketās varat pārslēgties starp gaišo un tumšo režīmu. Tīmekļa vietne atceras Jūsu izvēli šajā pārlūkā.",
+      "themeBrief": "Tumšais režīms abās anketās",
+      "autoContinue": "Automātiski turpināt",
+      "autoHint": "Pēc vienas atbildes izvēles nākamais jautājums parādīsies pēc sekundes.",
+      "finishEarly": "Pāriet uz beigām un sagatavot pārskatu",
+      "resumeEarly": "Turpināt atbildēt",
+      "partialNote": "Nepilns pārskats. Tajā iekļautas tikai līdz šim sniegtās atbildes.",
+      "navNote": "Pārskatu varat sagatavot jebkurā brīdī. Ja ieslēgsiet automātisko turpināšanu, pēc vienas atbildes izvēles nākamais jautājums parādīsies pēc sekundes.",
+      "navBrief": "Pārskats jebkurā brīdī un automātiska turpināšana pēc izvēles"
     },
     "ru": {
       "brand": "Подготовка к приёму",
@@ -922,7 +955,18 @@
       "restartPrompt": "При изменении возраста или того, кем Вам приходится человек, все последующие ответы и заметки будут удалены. Продолжить?",
       "change": "Изменить и удалить последующие ответы",
       "keep": "Оставить прежние ответы",
-      "share": "Если это безопасно, прямо спросите, думает ли человек о самоубийстве. Выслушайте без осуждения."
+      "share": "Если это безопасно, прямо спросите, думает ли человек о самоубийстве. Выслушайте без осуждения.",
+      "darkMode": "Тёмная тема",
+      "lightMode": "Светлая тема",
+      "themeNote": "В обеих анкетах можно переключаться между светлой и тёмной темами. Сайт запоминает Ваш выбор в этом браузере.",
+      "themeBrief": "Тёмная тема в обеих анкетах",
+      "autoContinue": "Автопереход",
+      "autoHint": "Следующий вопрос появится через секунду после выбора одного ответа.",
+      "finishEarly": "Перейти в конец и подготовить отчёт",
+      "resumeEarly": "Продолжить отвечать",
+      "partialNote": "Неполный отчёт. В него включены только уже данные ответы.",
+      "navNote": "Отчёт можно подготовить в любой момент. Если включить автопереход, следующий вопрос появится через секунду после выбора одного ответа.",
+      "navBrief": "Отчёт в любой момент и автопереход по желанию"
     }
   },
   "bank": [

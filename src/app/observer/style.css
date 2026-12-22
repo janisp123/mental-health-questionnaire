@@ -170,3 +170,131 @@
 
 #guided-app[hidden]{display:none!important}
 #observe dd{overflow-wrap:anywhere}
+
+/* Common controls for the two visit forms. Keep the header out of print. */
+#guided-app header {flex-wrap:wrap}
+#guided-app [data-guided-brand] {flex:1 1 8rem;overflow-wrap:anywhere}
+:is(#observe,#guided-app) .visit-controls {
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  flex-wrap:wrap;
+  max-width:100%;
+  margin-inline-start:auto;
+  font-size:.94rem;
+  font-weight:550;
+}
+:is(#observe,#guided-app) header .theme {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.4rem;
+  margin:0;
+  min-height:44px;
+  padding:.5rem .7rem;
+  border-color:var(--edge,var(--stroke));
+  color:var(--green,var(--accent));
+}
+.visit-controls .theme svg {height:1.15rem;width:1.15rem;flex:none}
+@media (max-width:30rem) {
+  :is(#observe,#guided-app) .visit-controls {width:100%;justify-content:space-between;font-size:.9rem}
+  :is(#observe,#guided-app) header .theme {padding-inline:.55rem}
+  #guided-app header select {padding-inline:.45rem}
+}
+@media screen {
+  html.visit-dark, .visit-dark body, .visit-dark :is(#observe,#guided-app) {
+    color-scheme:dark;
+    background:#101e1c;
+    --surface:#192d2a;
+    --control:#203935;
+    --text:#edf7f3;
+    --ink:var(--text);
+    --sub:#bdd1cb;
+    --accent:#87e2c2;
+    --green:var(--accent);
+    --edge:#43635a;
+    --stroke:#70968b;
+    --pale:#244e42;
+    --wash:var(--pale);
+    --focus:#91ceff;
+  }
+  .visit-dark #observe {background:linear-gradient(180deg,#142c28,#101e1c 36rem)}
+  .visit-dark #observe :is(.panel,article.summary,button.mode),
+  .visit-dark #guided-app section {background:var(--surface)}
+  .visit-dark #observe :is(input,textarea,select,button:not(.primary,.link,.mode,.picked,[aria-pressed=true])),
+  .visit-dark #guided-app :is(select,input[type=text],button:not(.primary)) {
+    background:var(--control);
+    border-color:var(--stroke);
+  }
+  .visit-dark #observe button.primary,.visit-dark #guided-app button.primary {color:#0a3025}
+  .visit-dark #observe .notice {background:#382f1e;color:#ffe1a1;border-color:#e4b85e}
+  .visit-dark #observe .alert {background:#422622;border-color:#f28e7e}
+  .visit-dark #observe :is(.alert,.error),.visit-dark #guided-app .error {color:#ffb8ac}
+  .visit-dark #guided-app :focus-visible {outline-color:var(--focus)}
+  @media (hover:hover) {
+    .visit-dark #observe button:is(.mode,.choice,.secondary,.theme):enabled:hover,
+    .visit-dark #guided-app button:not(.primary):enabled:hover {background:var(--pale);border-color:var(--green)}
+    .visit-dark #observe button.primary:enabled:hover,
+    .visit-dark #guided-app button.primary:enabled:hover {background:#a2efd4}
+  }
+}
+
+:is(#observe,#guided-app) header .auto-continue {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  padding:.48rem .6rem;
+  margin:0;
+  min-height:44px;
+  line-height:1.2;
+  color:var(--ink,var(--text));
+  border-color:var(--edge,var(--stroke));
+}
+.auto-continue::after {
+  content:"";
+  flex:none;
+  width:2.1rem;
+  height:1.25rem;
+  border-radius:1rem;
+  background:radial-gradient(circle at .64rem center,white .43rem,transparent .46rem),#62756f;
+}
+.auto-continue[aria-checked=true]::after {
+  background:radial-gradient(circle at calc(100% - .64rem) center,white .43rem,transparent .46rem),#087455;
+}
+@media screen {
+  .visit-dark .auto-continue[aria-checked=true]::after {
+    background:radial-gradient(circle at calc(100% - .64rem) center,#0a3025 .43rem,transparent .46rem),#87e2c2;
+  }
+}
+@media (forced-colors:active) {
+  .auto-continue::after {border:1px solid ButtonText}
+  .auto-continue[aria-checked=true]::after {background:Highlight;forced-color-adjust:none}
+}
+@media screen and (max-width:24rem) {
+  #observe .brand svg {display:none}
+}
+@media screen and (max-width:42rem) {
+  :is(#observe,#guided-app) header {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.6rem}
+  :is(#observe,#guided-app) .visit-controls {display:contents}
+  :is(#observe,#guided-app) header select {grid-column:2;grid-row:1;justify-self:end;max-width:100%}
+  :is(#observe,#guided-app) header :is(.theme,.auto-continue) {height:100%;padding:.4rem .3rem;gap:.32rem;line-height:1.2}
+  :is(#observe,#guided-app) header :is(.theme,.auto-continue) {font-size:.875rem}
+}
+#observe button.finish-early,#guided-app [data-finish-early] {
+  display:block;
+  width:100%;
+  margin:.85rem 0 0;
+  padding:.68rem;
+  border:1px solid var(--stroke,#79988d);
+  font-weight:600;
+  color:var(--green,var(--accent));
+}
+#observe .partial-note,#guided-app .partial-note {
+  padding:.75rem;
+  border-inline-start:.25rem solid var(--green,var(--accent));
+  background:var(--pale,var(--wash));
+}
+@media print {
+  #observe button.finish-early,#guided-app [data-finish-early] {display:none}
+}

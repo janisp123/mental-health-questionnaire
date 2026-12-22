@@ -36,7 +36,9 @@ def observer_report(page,locale):
    seen.add(k);
    if(k==='age'){get('input').value='30';choices.age='next'}
    if(k==='example'){get('textarea').value='SYNTHETIC_OBSERVER'}
-   get('[data-act="'+(choices[k]||'absent')+'"]').click();
+   const answer=get('[data-act="'+(choices[k]||'absent')+'"]');
+   answer.click();
+   if(answer.matches('button.choice') && answer.isConnected)get('[data-act=next]').click();
   }
   if(seen.has('school')||seen.has('babyeat'))throw Error('Age routing');
  }""")
