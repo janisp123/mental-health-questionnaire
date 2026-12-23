@@ -1,5 +1,5 @@
 /* A value belongs to a specific answer. Never total these or use the editorial
-   report order to decide whether to show the private end-of-form reminder. */
+   report order to decide whether to show the private safety reminder. */
 (function(root){
 "use strict";
 const selfCodes={
@@ -35,7 +35,11 @@ function value(id,answer){
  if(id==="M06_01"&&answer.thoughtHistory==="past-only"&&answer.codes[0]==="A")return true;
  return answer.codes.some(code=>selfCodes[id].includes(code));
 }
+// Scoped to this questionnaire. Never write a dismissal into saved progress.
+let muted=false;
+function reset(){muted=false;}
 function show(copy,who){
+ if(muted)return;
  const previous=document.getElementById("visit-safety");
  if(previous?.open)return;
  previous?.remove();
@@ -53,12 +57,19 @@ function show(copy,who){
  add("p","visit-concern",copy.warningConcern);
  add("p","visit-action",copy[who]);
  add("p","visit-limits",copy.warningLimits);
- const button=add("button","visit-view-report",copy.warningClose);
- button.type="button";button.onclick=()=>{
+ const origin=document.activeElement;
+ function dismiss(quiet){
+  if(quiet)muted=true;
   if(typeof dialog.close==="function")dialog.close();
-  else dialog.remove();
- };
- dialog.onclose=()=>dialog.remove();
+  dialog.remove();
+  if(origin?.isConnected)origin.focus({preventScroll:true});
+  dialog.dispatchEvent(new Event("visit-dismiss"));
+ }
+ const close=add("button","visit-close",copy.warningClose);
+ close.type="button";close.onclick=()=>dismiss(false);
+ const mute=add("button","visit-mute",copy.warningMute);
+ mute.type="button";mute.onclick=()=>dismiss(true);
+ dialog.oncancel=event=>{event.preventDefault();dismiss(false);};
  document.body.append(dialog);
  if(typeof dialog.showModal==="function")dialog.showModal();
  else {
@@ -70,5 +81,5 @@ function show(copy,who){
  }
  heading.focus();dialog.scrollTop=0;
 }
-root.VisitSafety={value,show};
+root.VisitSafety={value,show,reset};
 })(globalThis);

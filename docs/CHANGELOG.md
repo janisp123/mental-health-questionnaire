@@ -1209,3 +1209,11 @@ Both forms can show a reminder at completion or early finish. A selected answer 
 ### 2026-12-22 · v0.2.33 download verification
 
 Both delivered files match the checked package from tree `83573f698fa66fb3575cf8cfaccae4097fa72de1`. The [evidence](review/checks/2026-12-22-visit-safety-drive-sync.json) records the revisions, CI checks and SHA-256 values. The previous pair remains in the archive. Website verification is separate.
+
+### 2026-12-23 · VISIT-SAFETY-002 · STARTED
+
+Work (cw) on fix/visit-immediate-reminder from 1071a734edaf63dc36d3cb7d59d8ebb692752cc1. Show the private reminder at selection in both forms. Offer two ways to dismiss it and pause automatic navigation while it is open. Keep today's selected-answer rules, question text, report guidance, privacy and optional drafts unchanged. Check four languages, manual and timed navigation, early finish, edits and new sessions before packaging v0.2.34.
+
+### 2026-12-23 · v0.2.34 immediate safety reminder · In review
+
+VISIT-SAFETY-002 · Work (cw) · 629c54371882bb26d8f018febedb17b7a1bd76d4 recorded the start. The private reminder opens on a qualifying selection. Closing it permits later reminders. Muting lasts only for this questionnaire. Auto-continue waits until dismissal. Existing safety guidance and the report fallback for unseen restored answers remain available. No change to question content, selected-answer rules, saved progress or report delivery. The original build failed the timing check. The updated components passed focused Chromium checks for four languages, early finish, edits, age-specific wording, reload, automatic timing and cancellation. The release package and public website require separate verification.
