@@ -6,7 +6,7 @@ Choose **About myself** to answer the short adult questionnaire or **About someo
 
 This free multilanguage tool helps you prepare notes for an appointment. The adult question bank contains over 700 questions in more than 10 sections. The tool gives no diagnosis or risk score and cannot rule out danger. No one monitors your responses.
 
-**v0.2.33** adds a private reminder after certain answers about safety, including when you finish early. It uses selected answers only. It does not interpret typed notes or send an alert. If anyone is in immediate danger, contact local emergency services now. Do not wait to finish.
+**v0.2.34** shows a private reminder as soon as you select certain answers about safety. Auto-continue waits until you dismiss it. **Close** dismisses this reminder. **Don’t show again this session** hides further popups until you start a new questionnaire or reload. Safety guidance in the form and report stays available. It uses selected answers only. It does not interpret typed notes or send an alert. If anyone is in immediate danger, contact local emergency services now. Do not wait to finish.
 
 Both full and partial reports offer two options.
 

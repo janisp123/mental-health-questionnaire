@@ -107,7 +107,8 @@ uk:{
   "addMedicine": "Додати ще один препарат",
   "identity": "Ім’я та інші особисті дані не потрібні."
 },};
-let earlyReport=false,edited=false,viewingReport=false;
+let earlyReport=false,edited=false;
+const notified=new Set();
 let lang=initialLanguage,state={answers:{},depth:{},mode:"guided"},current=null,screen="home",draft=[],textDraft="",meds=[];
 const main=host.querySelector("[data-guided-main]"),locale=host.querySelector("[data-guided-language]");
 locale.value=lang;
@@ -169,6 +170,8 @@ const introduction={
  uk:"Ця анкета допоможе Вам підготуватися до розмови з фахівцем із психічного здоров’я. Спочатку ми запитаємо про самогубство та завдання собі шкоди. Кожне запитання про безпеку важливе саме по собі. Ваші відповіді допоможуть пропустити уточнювальні запитання, які Вас не стосуються. Ви можете пропустити будь-яке запитання.",
 };
 function start(){
+ notified.clear();
+ if(reportAssets.observer)root.VisitSafety.reset();
  state={answers:{},depth:{},mode:"guided"};
  select(path()[0]?.id);
 }
@@ -203,9 +206,13 @@ function render(){
  let reminder=false;
  function makeReport(){
   const {questions,answers,presentation}=GuidedReleaseReport.make(E,bank,reportAssets,state,lang);
-  // Use only included answers. The report projection intentionally flattens
-  // past-only and never into code A, so read that detail from the active record.
-  reminder=visit&&Object.keys(answers).some(id=>root.VisitSafety.value(id,state.answers[id]));
+  // A resumed file can contain answers never shown in this session.
+  // Keep the original past-only marker and avoid repeating a dismissed notice.
+  if(visit)for(const id of Object.keys(answers)){
+   if(!notified.has(id)&&root.VisitSafety.value(id,state.answers[id])){
+    reminder=true;notified.add(id);
+   }
+  }
   const output=n("article");output.innerHTML=QuestionnaireReports.doctorMarkup(questions,answers,lang,reportAssets.ui[lang],presentation);
   return output;
  }
@@ -279,6 +286,15 @@ function render(){
       else draft=[...draft.filter(k=>!(q.exclusive||"").includes(k)),c];
       for(const ctrl of controls)ctrl.checked=draft.includes(ctrl.value);
       warning.textContent="";
+      // Check only the newly selected option. Unticking a box or adding a
+      // neutral choice must not repeat a warning for a different box.
+      if(visit&&input.checked){
+       const choice=thought&&c==="E"?{kind:"choice",codes:["A"],thoughtHistory:"past-only"}:{kind:"choice",codes:[c]};
+       if(root.VisitSafety.value(x.id,choice)){
+        notified.add(x.id);
+        root.VisitSafety.show(visit,"warningSelf");
+       }
+      }
      };
      row.append(input,n("span",thoughtLabels[c]??aid.labels?.[i]??local.choices[c]??c));opts.append(row);
     });
@@ -364,8 +380,7 @@ function render(){
  if(device.failed())section.append(n("p",pvt[6],{class:"private-storage-warning",role:"status"}));
  main.querySelector("h1")?.focus({preventScroll:true});
  window.scrollTo(0,0);
- if(reminder&&!viewingReport)root.VisitSafety.show(visit,"warningSelf");
- viewingReport=screen==="done"||screen==="report";
+ if(reminder)root.VisitSafety.show(visit,"warningSelf");
 }
 locale.onchange=()=>{lang=locale.value;if(screen==="flow"||screen==="done")device.save(state,lang,current);render();};
 render();

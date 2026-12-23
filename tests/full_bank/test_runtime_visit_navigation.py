@@ -55,13 +55,45 @@ def main():
         act("skip")
         advance(1600)
         assert step() == "contact"
+        popup = page.locator("#visit-safety[open]")
+        act("weekly")
+        advance(1000)
+        assert step() == "danger"
+        act("seen")
+        assert popup.is_visible()
+        advance(1650)
+        assert step() == "danger"
+        click("#visit-mute")
+        advance(999)
+        assert step() == "danger"
+        advance(1)
+        assert step() == "poison"
+        act("seen")
+        assert not popup.count()
+        act("finishEarly")
+        advance(1500)
+        assert not popup.count() and page.locator("article [role=status]").count()
+        act("resumeEarly")
+        act("absent")
+        act("seen")
+        assert not popup.count()
         act("reset")
         act("yesClear")
         act("me")
         assert toggle.get_attribute("aria-checked") == "true"
         click("#guided-app section .primary")
         radio = lambda code: click(f'#guided-app input[value="{code}"]')
+        radio("A")
+        assert not popup.count()
         radio("E")
+        assert popup.is_visible() and step() == "M06_01"
+        assert popup.locator("button").all_inner_texts() == ["Close", "Don’t show again this session"]
+        assert "mental health professional" in popup.inner_text()
+        assert popup.evaluate("p=>p.scrollWidth<=p.clientWidth && p.contains(document.activeElement)")
+        advance(1600)
+        assert step() == "M06_01"
+        click("#visit-close")
+        assert not popup.count()
         advance(999)
         assert step() == "M06_01"
         assert page.is_checked('#guided-app input[value="E"]')
@@ -72,18 +104,26 @@ def main():
         advance(1250)
         assert step() == "M06_02"
         toggle.evaluate("e=>e.click()")
-        click("#guided-app input[type=radio]:not(:checked)")
+        radio("B")
+        assert popup.is_visible() and step() == "M06_02"
+        page.keyboard.press("Escape")
+        assert not popup.count() and step() == "M06_02"
         click("#guided-app [data-finish-early]")
         advance(1300)
-        popup = page.locator("#visit-safety[open]")
-        assert popup.count() == 1 and popup.locator("#visit-action").inner_text() in page.inner_text("body")
-        assert popup.locator("h2").inner_text() not in page.inner_text("article")
-        page.keyboard.press("Escape")
-        assert not popup.count()
+        assert not popup.count() and "Please take this seriously" not in page.inner_text("article")
         assert "reports having had them in the past" in page.inner_text("article")
         assert page.locator("article hr ~ p").count() == 2
         click("#guided-app [data-resume-early]")
         assert step() == "M06_02"
+        radio("C")
+        assert popup.is_visible()
+        click("#visit-mute")
+        radio("A")
+        radio("B")
+        assert not popup.count()
+        click("#guided-app [data-finish-early]")
+        assert not popup.count()
+        click("#guided-app [data-resume-early]")
         page.evaluate("""() => {
           const app=document.querySelector('#guided-app');
           for(let i=0; i<500 && !app.querySelector('input[type=checkbox]'); ++i) {
@@ -97,9 +137,15 @@ def main():
         page.reload()
         page.select_option("#observe .lang", "en")
         assert toggle.get_attribute("aria-checked") == "true"
+        act("me")
+        click("#guided-resume")
+        # A reload starts with reminders enabled, even when resuming an old answer.
+        click("#guided-app [data-finish-early]")
+        assert popup.is_visible()
+        click("#visit-close")
         assert not errors, errors
         browser.close()
-        print("PASS one-second timing, corrected selection, manual mode, opposing actions, partial reports and multi-choice")
+        print("PASS immediate reminders, close, mute, reset, resume, one-second timing and early reports")
 
 
 if __name__ == "__main__":

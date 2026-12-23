@@ -256,9 +256,12 @@
       "warningObserver": "Please discuss what you observed with a mental health professional as soon as possible.",
       "warningChild": "Please discuss what you observed with a child mental health professional as soon as possible.",
       "warningLimits": "This tool helps you prepare for a visit. It cannot diagnose a condition or predict what will happen. It sends no alerts.",
-      "warningClose": "View report",
+      "warningClose": "Close",
       "warningNote": "Some answers about safety now prompt a private reminder when you finish, even if you finish early. It stays out of your report.",
-      "warningBrief": "New safety reminder at the end of either form."
+      "warningBrief": "New safety reminder at the end of either form.",
+      "warningMute": "Don’t show again this session",
+      "immediateNote": "When you select certain answers, a private safety reminder appears straight away. You can close it once or hide reminders for the rest of this session.",
+      "immediateBrief": "Safety reminders now appear as soon as you select an answer that triggers one."
     },
     "uk": {
       "brand": "Підготовка до візиту",
@@ -516,9 +519,12 @@
       "warningObserver": "Будь ласка, якнайшвидше обговоріть свої спостереження з фахівцем із психічного здоров’я.",
       "warningChild": "Будь ласка, якнайшвидше обговоріть свої спостереження з фахівцем із психічного здоров’я дітей і підлітків.",
       "warningLimits": "Ця анкета допомагає підготуватися до візиту. Вона не дає змоги встановити діагноз чи передбачити, що станеться. Вона нікого не сповіщає.",
-      "warningClose": "Переглянути звіт",
+      "warningClose": "Закрити",
       "warningNote": "Залежно від Ваших відповідей наприкінці анкети може з’явитися нагадування про безпеку, навіть якщо Ви завершите анкету достроково. До звіту воно не входить.",
-      "warningBrief": "Наприкінці обох анкет може з’явитися нагадування про безпеку."
+      "warningBrief": "Наприкінці обох анкет може з’явитися нагадування про безпеку.",
+      "warningMute": "Більше не показувати під час цього сеансу",
+      "immediateNote": "Коли Ви вибираєте певні відповіді, одразу з’являється нагадування про безпеку. Його бачите лише Ви. Ви можете закрити його або приховати нагадування до кінця цього сеансу.",
+      "immediateBrief": "Після вибору певних відповідей одразу з’являється нагадування про безпеку."
     },
     "lv": {
       "brand": "Rīks vizītes sagatavošanai",
@@ -776,9 +782,12 @@
       "warningObserver": "Lūdzu, pēc iespējas drīzāk pārrunājiet novēroto ar psihiskās veselības speciālistu.",
       "warningChild": "Lūdzu, pēc iespējas drīzāk pārrunājiet novēroto ar bērnu un pusaudžu psihiskās veselības speciālistu.",
       "warningLimits": "Šis rīks palīdz sagatavoties vizītei. Tas nevar noteikt diagnozi vai paredzēt, kas notiks. Tas nevienam nesūta brīdinājumus.",
-      "warningClose": "Skatīt pārskatu",
+      "warningClose": "Aizvērt",
       "warningNote": "Atkarībā no Jūsu atbildēm anketas beigās var parādīties atgādinājums par drošību. Tas ir redzams arī tad, ja pabeidzat anketu agrāk. Pārskatā to neiekļauj.",
-      "warningBrief": "Abu anketu beigās var parādīties atgādinājums par drošību."
+      "warningBrief": "Abu anketu beigās var parādīties atgādinājums par drošību.",
+      "warningMute": "Šajā sesijā vairs nerādīt",
+      "immediateNote": "Izvēloties noteiktas atbildes, Jums uzreiz parādīsies privāts atgādinājums par drošību. Varat to aizvērt vai paslēpt atgādinājumus līdz šīs sesijas beigām.",
+      "immediateBrief": "Pēc noteiktu atbilžu izvēles uzreiz parādās atgādinājums par drošību."
     },
     "ru": {
       "brand": "Подготовка к приёму",
@@ -1036,9 +1045,12 @@
       "warningObserver": "Пожалуйста, как можно скорее обсудите свои наблюдения со специалистом по психическому здоровью.",
       "warningChild": "Пожалуйста, как можно скорее обсудите свои наблюдения со специалистом по психическому здоровью детей и подростков.",
       "warningLimits": "Эта анкета помогает подготовиться к приёму. Она не позволяет поставить диагноз или предсказать, что произойдёт. Она никого не оповещает.",
-      "warningClose": "Посмотреть отчёт",
+      "warningClose": "Закрыть",
       "warningNote": "В зависимости от Ваших ответов в конце анкеты может появиться напоминание о безопасности, даже если Вы завершите анкету досрочно. В отчёт оно не входит.",
-      "warningBrief": "В конце обеих анкет может появиться напоминание о безопасности."
+      "warningBrief": "В конце обеих анкет может появиться напоминание о безопасности.",
+      "warningMute": "Больше не показывать в этом сеансе",
+      "immediateNote": "Когда Вы выбираете определённые ответы, сразу появляется напоминание о безопасности. Оно видно только Вам. Вы можете закрыть его или скрыть напоминания до конца этого сеанса.",
+      "immediateBrief": "После выбора некоторых ответов сразу появляется напоминание о безопасности."
     }
   },
   "bank": [

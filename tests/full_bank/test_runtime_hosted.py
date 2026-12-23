@@ -15,6 +15,7 @@ artifact=ROOT/'MH_Public_version'/next(f['name'] for f in manifest['files'] if f
 data=json.loads(re.search(r'<script id="questionnaire-data" type="application/json">(.*?)</script>',artifact.read_text(),re.S).group(1))
 by_id={q['id']:q for g in data['groups'] for q in g['questions']}
 visit_release=tuple(map(int,manifest['version'].split('-')[0].split('.')))>=(0,2,30)
+immediate_release=tuple(map(int,manifest['version'].split('-')[0].split('.')))>=(0,2,34)
 hosted_origin='https://questionnaire.paegle.dev'
 guided_key='paegle-questionnaire-guided-progress-v1'
 legacy_key='paegle-questionnaire-progress-v1'
@@ -25,7 +26,7 @@ def observer_report(page,locale):
  assert not page.locator('[data-act="start"],#optionalS02,#restore').count()
  page.select_option('#observe select.lang',locale)
  act(page,'other')
- page.locator('#observe').evaluate("""root=>{
+ page.locator('#observe').evaluate("""(root,immediate)=>{
   const get=s=>root.querySelector(s), seen=new Set();
   const choices={relation:'friend',gender:'unknown',contact:'weekly',attempt:'seen',
    '@attempt':'older',recentAttempt:'absent',active:'refuse',passive:'skip',
@@ -38,10 +39,17 @@ def observer_report(page,locale):
    if(k==='example'){get('textarea').value='SYNTHETIC_OBSERVER'}
    const answer=get('[data-act="'+(choices[k]||'absent')+'"]');
    answer.click();
+   if(immediate&&k==='attempt'){
+    const popup=document.querySelector('#visit-safety[open]');
+    const tr=JSON.parse(document.getElementById('questionnaire-data').textContent).observer.strings[document.documentElement.lang];
+    if(!popup||popup.querySelector('#visit-action').textContent!==tr.warningObserver||
+       !answer.isConnected||get('article'))throw Error('Missing immediate observer notice');
+    popup.querySelector('#visit-close').click();
+   }
    if(answer.matches('button.choice') && answer.isConnected)get('[data-act=next]').click();
   }
   if(seen.has('school')||seen.has('babyeat'))throw Error('Age routing');
- }""")
+ }""",immediate_release)
  report=page.locator('#observe article')
  strings=page.locator('#questionnaire-data').evaluate('(s,l)=>JSON.parse(s.textContent).observer.strings[l]',locale)
  assert strings['source'] in report.inner_text() and strings['pastHelp'] in report.inner_text()
@@ -56,7 +64,10 @@ def observer_report(page,locale):
  pdf=PdfReader(io.BytesIO(page.pdf(format='A4')))
  printed='\n'.join(p.extract_text() or '' for p in pdf.pages)
  assert 'SYNTHETIC_OBSERVER' in printed
- if tuple(map(int,manifest['version'].split('-')[0].split('.')))>=(0,2,33):
+ if immediate_release:
+  assert not page.locator('#visit-safety[open]').count()
+  assert strings['warningTitle'] not in report.inner_text() and strings['warningTitle'] not in printed
+ elif tuple(map(int,manifest['version'].split('-')[0].split('.')))>=(0,2,33):
   popup=page.locator('#visit-safety[open]')
   assert popup.is_visible() and popup.locator('h2').inner_text()==strings['warningTitle']
   assert popup.locator('#visit-action').inner_text()==strings['warningObserver']
@@ -74,6 +85,10 @@ def start_self(page,save):
  assert guided.locator('#guided-toggle-save').is_visible()==save
  guided.locator('section .primary').click()
  guided.locator('[data-step=M06_01] input[value=E]').check()
+ if immediate_release:
+  popup=page.locator('#visit-safety[open]')
+  assert popup.is_visible() and guided.locator('[data-step=M06_01]').is_visible()
+  popup.locator('#visit-close').click()
  guided.locator('section .primary').click()
  for locale in data['ui']:
   page.select_option('[data-guided-language]',locale)

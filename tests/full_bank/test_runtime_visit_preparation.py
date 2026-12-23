@@ -49,19 +49,33 @@ lang => {
   function check(ok, message) {
     if (!ok) throw Error(lang + ' / ' + (step() || 'summary') + ' / ' + message);
   }
+  let expectedNotice, notices;
   function dismiss(expected) {
     const popup = document.querySelector('#visit-safety[open]');
     check(Boolean(popup) === Boolean(expected), 'unexpected safety reminder state');
     if (!popup) return;
     check(popup.querySelector('h2').textContent === tr.warningTitle &&
           popup.querySelector('#visit-action').textContent === tr[expected] &&
-          !reportHas('warningTitle') && popup.contains(document.activeElement), 'incorrect reminder');
-    popup.querySelector('button').click();
+          !find('article') && popup.contains(document.activeElement) &&
+          popup.querySelector('#visit-close').textContent===tr.warningClose &&
+          popup.querySelector('#visit-mute').textContent===tr.warningMute &&
+          popup.scrollWidth<=popup.clientWidth, 'incorrect reminder');
+    popup.querySelector('#visit-close').click();
+    check(!document.querySelector('#visit-safety[open]'), 'close failed');
   }
   function click(key) {
     const button = find('[data-act="' + key + '"]');
     check(button && button.getClientRects().length, 'missing action ' + key);
+    const previous=step();
     button.click();
+    if (document.querySelector('#visit-safety[open]')) {
+      check(step()===previous, 'moved before dismiss');
+      const shouldWarn = (key==='seen' && ['words','passive','attempt','active','immediate'].includes(previous)) ||
+        (previous==='@attempt' && key==='today');
+      check(shouldWarn, 'unexpected trigger');
+      dismiss(expectedNotice);
+      notices.push(previous);
+    }
     if (button.matches('button.choice') && button.isConnected) find('[data-act=next]').click();
   }
   function setAge(value, unit='years') {
@@ -74,6 +88,8 @@ lang => {
   }
   function start(value, relation='child', unit='years') {
     check(self.hidden && !app.hidden && find('h1').textContent === tr.welcome, 'wrong start');
+    expectedNotice=value!==null && (unit==='months'?value<216:value<18)?'warningChild':'warningObserver';
+    notices=[];
     click('other');
     check(step() === 'relation', 'missing relationship');
     click(relation);
@@ -123,7 +139,7 @@ lang => {
         click(code);
       }
     }
-    check(find('article.summary') && reportHas('source'), 'missing observer attribution');
+    check(find('article.summary') && !reportHas('warningTitle') && reportHas('source'), 'missing observer attribution');
     for (const key of [...required, ...Object.keys(answers)])
       check(route.includes(key), 'missed ' + key);
     for (const key of forbidden)
@@ -156,14 +172,16 @@ lang => {
 
   start(null, 'friend');
   finish({words:'seen', unknownHurt:'unsure'}, ['immediate'], ['school','work','babySafe']);
-  dismiss('warningObserver');
+  dismiss(null);
+  check(notices.join()==='words', 'missing immediate reminder '+notices);
   check(reportHas('safetyHelp'), 'missing unknown-age notice');
   reset();
 
   start(8);
   const route = finish({passive:'seen', active:'unsure', injury:'refuse', plan:'skip'},
                        ['school','attempt','immediate'], ['youngDeath','work','recentAttempt']);
-  dismiss('warningChild');
+  dismiss(null);
+  check(notices.join()==='passive', 'missing immediate reminder '+notices);
   check(route.indexOf('immediate') === route.indexOf('@passive') + 1, 'delayed follow-up');
   check(!row('plan') && reportHas('uncertain') && reportHas('declined'), 'skipped or declined');
   reset();
@@ -177,7 +195,8 @@ lang => {
   finish({attempt:'seen', '@attempt':'older', active:'seen', immediate:'seen',
           withdraw:'seen', lowTime:'seen', couple:'seen'},
          ['work','recentAttempt','fearContact','cut'], ['school','toy','babySafe']);
-  dismiss('warningObserver');
+  dismiss(null);
+  check(notices.join()==='active,immediate,attempt', 'missing immediate reminder '+notices);
   check(reportHas('emergency') && reportHas('safetyHelp'), 'missing current notice');
   window.checkDelivery(app);
   edit('active');
@@ -188,7 +207,8 @@ lang => {
         'stale current notice or timing');
   edit('@attempt');
   click('today');
-  dismiss('warningObserver');
+  dismiss(null);
+  check(notices.join()==='active,immediate,attempt,@attempt', 'missing immediate reminder '+notices);
   check(reportHas('emergency') && !reportHas('pastHelp') &&
         row('attempt').querySelectorAll('dd')[1].textContent === tr.today, 'event timing edit');
   edit('withdraw');

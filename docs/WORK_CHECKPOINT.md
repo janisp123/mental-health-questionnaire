@@ -2,9 +2,10 @@
 
 ## Current state
 
-- **Visit Preparation Tool v0.2.33** from [#121](https://github.com/janisp123/mental-health-questionnaire/pull/121) adds a private reminder about safety on full and partial reports. It does not interpret typed notes or send an alert. The short self-report and age-adapted observer routes were introduced in [#115](https://github.com/janisp123/mental-health-questionnaire/pull/115). The older optional draft #110 remains separate and on hold.
-- **Downloads verified** at v0.2.33. Both [Drive files](review/checks/2026-12-22-visit-safety-drive-sync.json) match the checked build from [the integrated source](https://github.com/janisp123/mental-health-questionnaire/commit/e7cf31c22a99c1c2903fc0fd3e356d47518bf566). [v0.2.32 rollback files](../archive/four-language/v0.2.32/manifest.json) match the previous [Pages deployment](https://github.com/janisp123/mental-health-questionnaire/actions/runs/51103260933). No clinical or physical-device compatibility claim.
-- **Next action** after this delivery record merges is to run Publish questionnaire website on main, verify the artifact and verify the private safety reminder on the live questionnaire with synthetic answers.
+- **VISIT-SAFETY-002 · In review.** Work (cw), fix/visit-immediate-reminder from 1071a734edaf63dc36d3cb7d59d8ebb692752cc1. v0.2.34 shows the private reminder at selection in the short self-report and observer forms. Dismiss once or mute for the remaining questionnaire. Auto-continue waits. Preserve the existing safety values and guidance. No typed-note analysis, alerts or stored mute preference.
+- **Verified so far.** Focused Chromium checks with synthetic answers passed in all four languages using the previous release with updated JS, CSS and observer strings. Navigation, early reports, reset, delivery isolation and old and new storage paths passed. Require the complete CI build, independent review and file checks before distribution. No clinical, human translation or physical phone sign-off.
+- **Current distribution.** [v0.2.33 pair](review/checks/2026-12-22-visit-safety-drive-sync.json) and [Pages](https://github.com/janisp123/mental-health-questionnaire/actions/runs/51137218668). Keep [#110](https://github.com/janisp123/mental-health-questionnaire/pull/110) separate and on hold.
+- **Next.** Verify the checked v0.2.34 package from the merged source, preserve the old pair, synchronize both existing Drive IDs, record readback and deploy the matching hosted build.
 
 - MEMORY-001 documentation verification: [PR #84](https://github.com/janisp123/mental-health-questionnaire/pull/84) merged at `1ff87e8d26d97c9915eaef536577ca329e654b74`; remote main readback verified. Existing clinical/privacy gates unchanged.
 

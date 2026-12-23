@@ -20,7 +20,6 @@ const startKeys=['relation','age','gender','contact'];
 const shortTimes=new Set(['danger','poison','imminent','babySafe','safeNow','orders','immediate','recentAttempt','ongoing']);
 const optionalWhen=new Set(['energy','littleSleep','withdraw','down','postChange','freeze','loss','speech','social','focus','ritual','use','sleep','food','weight','voices','fear','med','disorg','memory','fall','babyconnect']);
 let pending=null, picked, partialAt=null;
-let reminded=new Set();
 let lang='lv', screen='home', answers={}, current='', confirm=false, ageUnit='years', ageText='', textDraft='', editing=false;
 const t=k=>strings[lang][k], put=(el,...children)=>{el.append(...children);return el};
 function el(tag,cl,txt){
@@ -90,22 +89,13 @@ function prune(){
  if(!keep.has('example'))textDraft='';
 }
 function empty(){
- reminded.clear();
+ window.VisitSafety.reset();
  pending=null;partialAt=null;picked=undefined;
  answers={};current='';confirm=false;editing=false;screen='home';textDraft='';ageText='';ageUnit='years';render();
 }
 function go(key){
  if(!key){
   screen='report';current='';render();
-  // Unrelated edits and cancelled changes should not repeat a dismissed warning.
-  const signals=path().filter(id=>window.VisitSafety.value(id,answers[id]));
-  if(signals.includes('attempt')&&answers['@attempt']==='today')signals.push('@attempt');
-  const notify=signals.some(id=>!reminded.has(id));
-  reminded=new Set(signals);
-  if(notify){
-   const age=years();
-   window.VisitSafety.show(strings[lang],age!==null&&age<18?'warningChild':'warningObserver');
-  }
   return;
  }
  screen='question';current=key;picked=answers[key];
@@ -155,15 +145,25 @@ function paintTheme(control,locale){
 }
 // One shared timer. A change replaces the pending answer, never two steps.
 const autoKey='visit-auto-continue';
-let auto=false, timer;
+let auto=false, timer, awaitingDismissal;
 try { auto=hosted && localStorage.getItem(autoKey)==='on'; } catch {}
 function cancelTimer(){
+ awaitingDismissal?.abort();
+ awaitingDismissal=undefined;
  clearTimeout(timer);
  timer=undefined;
 }
 function advanceAfterSelection(control,submit){
  cancelTimer();
- if(!auto)return;
+ if(!auto||document.hidden)return;
+ const popup=document.querySelector("#visit-safety[open]");
+ if(popup){
+  // Start the full one-second delay only when the person dismisses the notice.
+  awaitingDismissal=new AbortController();
+  popup.addEventListener("visit-dismiss",()=>advanceAfterSelection(control,submit),
+   {once:true,signal:awaitingDismissal.signal});
+  return;
+ }
  timer=setTimeout(()=>{
   timer=undefined;
   if(auto&&control.isConnected&&!control.closest('[hidden]')&&!document.hidden)submit();
@@ -240,9 +240,15 @@ function answerButtons(options,save,onPick){
  const choices=el('div','choices');
  for(const value of options){
   const b=button(value,'choice',()=>{
+   const changed=picked!==value;
    picked=value;
    for(const action of choices.children)action.setAttribute('aria-pressed',String(action===b));
    onPick();
+   if(changed&&(window.VisitSafety.value(current,value)||
+       (current==='@attempt'&&value==='today'&&answers.attempt==='seen'))){
+    const age=years();
+    window.VisitSafety.show(strings[lang],age!==null&&age<18?'warningChild':'warningObserver');
+   }
    advanceAfterSelection(b,()=>save(false));
   });
   b.setAttribute('aria-pressed',String(value===picked));
@@ -419,7 +425,7 @@ function report(main){
  show('negative',observations.filter(k=>answers[k]==='absent'));
  article.append(el('p','muted',t('screenOnly')),el('p','muted',t('limits')),el('p','notice',t('now')));
  const actions=put(el('div','actions noprint'),button('edit','secondary',()=>{screen='edit';render()}),button('reset','link',()=>{confirm=true;render()}));
- if(partialAt&&path().includes(partialAt))actions.prepend(button('resumeEarly','secondary',()=>{reminded.clear();go(partialAt)}));
+ if(partialAt&&path().includes(partialAt))actions.prepend(button('resumeEarly','secondary',()=>go(partialAt)));
  main.append(window.VisitReportActions(article,strings[lang]),article,actions);
 }
 function edit(main){
@@ -444,7 +450,7 @@ function render(){
    button('keep','secondary',()=>{pending=null;if(editing){editing=false;go(null)}else go(current)}),
    button('change','primary',()=>{
     const {value,finish}=pending;pending=null;partialAt=null;editing=false;textDraft='';ageText='';ageUnit='years';
-    reminded.clear();
+    window.VisitSafety.reset();
     answers=current==='age'&&'relation' in answers?{relation:answers.relation}:{};
     record(value,finish);
    })));
