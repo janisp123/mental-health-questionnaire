@@ -1,6 +1,6 @@
 {
   "schema": "mental-health-questionnaire-current-index-v2",
-  "updated_date": "2026-12-22",
+  "updated_date": "2026-12-23",
   "repository": "janisp123/mental-health-questionnaire",
   "development_branch": "main",
   "distribution_branch": "main",
@@ -597,21 +597,21 @@
     "folder_url": "https://drive.google.com/drive/folders/1BUlc5W7tRw06JOUE250wCuTe-1ick9xb",
     "purpose": "VISIT_PREPARATION_ONLY",
     "reference_language": "lv",
-    "version": "0.2.33",
-    "source_commit": "890493b1e376d5004560332f2440bff6e8b66b23",
-    "verified_date": "2026-12-22",
+    "version": "0.2.34",
+    "source_commit": "231a3ce8c8ed8615dd53c4c5eaefc64716260f27",
+    "verified_date": "2026-12-23",
     "auto_sync": false,
-    "synchronization": "VERIFIED: v0.2.33 HTML and PDF read back byte-for-byte. IDs, folder and sharing preserved.",
+    "synchronization": "VERIFIED: v0.2.34 HTML and PDF read back byte-for-byte. IDs, folder and sharing preserved.",
     "files": [
       {
         "id": "1l7d0SQef5RneOCMeXfcsA0czmGzxBlb9",
-        "name": "Mental_Health_Questionnaire_v0.2.33.html",
-        "bytes": 1838338,
-        "sha256": "1ede082e824039b2ab58179803d0c283e206d2f0c8554e5fe4c186e090334d30"
+        "name": "Mental_Health_Questionnaire_v0.2.34.html",
+        "bytes": 1848789,
+        "sha256": "975722e2e1b85cfb4747850bd74b923061089cc5190a84e6eec048824584ef12"
       },
       {
         "id": "1JIpyYvgB5pAJSYc5cHQJa9lDEDlNU3g8",
-        "name": "Mental_Health_Questionnaire_Guide_v0.2.33.pdf",
+        "name": "Mental_Health_Questionnaire_Guide_v0.2.34.pdf",
         "bytes": 50638,
         "sha256": "bb2aafad746919235dab6ed05410898059d75797d4c36af4baf7dbb26b21a633"
       }
@@ -626,8 +626,8 @@
       "uk"
     ],
     "source_readme": "docs/review/GUIDE_LV_EN_RU_UK.md",
-    "promotion_commit": "e7cf31c22a99c1c2903fc0fd3e356d47518bf566",
-    "last_built_date": "2026-12-22",
+    "promotion_commit": "b61559e6106e770faf757573a82196942fac5c8d",
+    "last_built_date": "2026-12-23",
     "observer_questions": 97
   }
 }

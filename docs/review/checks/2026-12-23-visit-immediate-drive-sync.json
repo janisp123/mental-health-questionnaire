@@ -1,0 +1,39 @@
+{
+  "verified_at": "2026-12-23T10:07:43.472Z",
+  "version": "0.2.34-visit-preparation",
+  "source_commit": "231a3ce8c8ed8615dd53c4c5eaefc64716260f27",
+  "source_tree": "143600fb4f268ea6b739b7ae07cf2ce21388306c",
+  "source_dirty": false,
+  "checked_head": "8dd0727c83635252d0e2261b11ace83468de1878",
+  "main_merge": "b61559e6106e770faf757573a82196942fac5c8d",
+  "implementation_pr": 124,
+  "reminder_pr": 123,
+  "files": [
+    {
+      "id": "1l7d0SQef5RneOCMeXfcsA0czmGzxBlb9",
+      "name": "Mental_Health_Questionnaire_v0.2.34.html",
+      "bytes": 1848789,
+      "sha256": "975722e2e1b85cfb4747850bd74b923061089cc5190a84e6eec048824584ef12",
+      "parents_preserved": true,
+      "permissions_preserved": true,
+      "verified_byte_identical": true
+    },
+    {
+      "id": "1JIpyYvgB5pAJSYc5cHQJa9lDEDlNU3g8",
+      "name": "Mental_Health_Questionnaire_Guide_v0.2.34.pdf",
+      "bytes": 50638,
+      "sha256": "bb2aafad746919235dab6ed05410898059d75797d4c36af4baf7dbb26b21a633",
+      "parents_preserved": true,
+      "permissions_preserved": true,
+      "verified_byte_identical": true
+    }
+  ],
+  "verification_method": "Compared both raw Drive downloads with the verified CI package byte for byte. Verified SHA-256, file IDs, names, sharing and folder contents.",
+  "ci_runs": [
+    51303652984,
+    51303653002,
+    51303653110,
+    51303653167
+  ],
+  "scope": "Immediate private reminders and concise answer-based email, copy, print and PDF output in both forms. Synthetic browser checks in four languages. No clinical validation."
+}
