@@ -2,10 +2,9 @@
 
 ## Current state
 
-- **VISIT-EXPORT-001 · In review.** Work (cw), fix/visit-answer-exports from eefd90f49cd7529cf48b8dcd331fc4fad8e476bd. VISIT-SAFETY-002 merged in [#123](https://github.com/janisp123/mental-health-questionnaire/pull/123) after four successful checks. v0.2.34 combines immediate on-screen reminders with concise answer-only exports for both forms. Keep clinical context and omit private UI guidance in email, copy, print and PDF.
-- **Verified so far.** Offline synthetic Chromium checks passed in four languages, including early reports, timing and reset, selection and display, mail drafts, copy fallback, print content and hosted storage simulation. Require combined CI and readback. No clinical, human translation or physical phone sign-off.
-- **Current distribution.** [v0.2.33 pair](review/checks/2026-12-22-visit-safety-drive-sync.json) and [Pages](https://github.com/janisp123/mental-health-questionnaire/actions/runs/51137218668). Keep [#110](https://github.com/janisp123/mental-health-questionnaire/pull/110) separate and on hold.
-- **Next.** Verify the checked v0.2.34 package from the merged source, preserve the old pair, synchronize both existing Drive IDs, record readback and deploy the matching hosted build.
+- **VISIT-SAFETY-002 and VISIT-EXPORT-001 · v0.2.34.** Work (cw). [#123](https://github.com/janisp123/mental-health-questionnaire/pull/123) and [#124](https://github.com/janisp123/mental-health-questionnaire/pull/124) merged. Verified the combined source on main at `b61559e6106e770faf757573a82196942fac5c8d` against the checked build from `231a3ce8c8ed8615dd53c4c5eaefc64716260f27` with identical source tree. Private reminders appear at selection. Email, copy, print and PDF share answers and relevant context. The screen retains guidance.
+- **Distribution.** [Drive readback](review/checks/2026-12-23-visit-immediate-drive-sync.json) confirmed the same two IDs, folder and sharing. Both files match byte for byte. Previous version preserved at [v0.2.33](../archive/four-language/v0.2.33/manifest.json). Four source checks passed and the guide was visually checked. Synthetic browser checks only. No clinical validation, human translation approval or physical phone sign-off. Keep [#110](https://github.com/janisp123/mental-health-questionnaire/pull/110) on hold.
+- **Next.** After the distribution PR passes and merges, publish its verified Pages build from main. Check the deployment artifact and the live questionnaire. Record the deployment on the PR.
 
 - MEMORY-001 documentation verification: [PR #84](https://github.com/janisp123/mental-health-questionnaire/pull/84) merged at `1ff87e8d26d97c9915eaef536577ca329e654b74`; remote main readback verified. Existing clinical/privacy gates unchanged.
 
