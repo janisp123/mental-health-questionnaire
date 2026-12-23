@@ -1,10 +1,10 @@
 # TD list — pending tasks for Codex
 
-## Current index — 2026-12-22
+## Current index — 2026-12-23
 
 - Source: `janisp123/mental-health-questionnaire`, canonical `main` (not develop); website https://questionnaire.paegle.dev/questionnaire/. Verify hosted and distributed package evidence separately.
 - [#110](https://github.com/janisp123/mental-health-questionnaire/pull/110) is the older optional draft and remains on hold. The separate [#115](https://github.com/janisp123/mental-health-questionnaire/pull/115) release contains the short self-report and age-adapted observations. See the [current checkpoint](WORK_CHECKPOINT.md) for Drive and Pages status.
-- Full wording #106 and footer #109 are merged source changes; record publication separately. v0.2.19 delivery #74/#76 is historical. Older draft proposals are not automatic work; see the checkpoint and verify scope before acting.
+- [v0.2.34 is published](https://github.com/janisp123/mental-health-questionnaire/actions/runs/51307540772). [Wording and focus evidence](review/VISIT_WORDING_FOCUS.md) covers the current short forms. The separate [E4 archive draft #114](https://github.com/janisp123/mental-health-questionnaire/pull/114) remains pending. Keep existing approval gates in place.
 - MEMORY-001 (Owner approved, added by chat; documentation merged; cross-client acceptance pending): compact current checkpoint, exact identity and revisions; [memory protocol](MEMORY_PROTOCOL.md). Read [current checkpoint](WORK_CHECKPOINT.md) before selecting any task. Preserve clinical and privacy safeguards.
 
 ## Existing backlog and historical context
@@ -34,15 +34,16 @@
   - **Later implementation gate:** Return a small, concrete proposal for review before edits. If separately authorized, check representative questions, old/current progress imports, reports, language switching and phone readability before wider rollout; follow normal patch-note, PR and verified distribution rules. Do not change the current app or republish it for this TD addition.
 
 - [ ] **Verify actual search indexing and observe AI discovery of the published questionnaire landing pages.**
-  - **Reference:** [Indexing status and owner-account steps](discovery-preview/INDEXING_STATUS.md).
+  - Public checks on 23 December reached all three localized pages on the custom domain. [Public results and remaining owner-console checks](discovery-preview/INDEXING_STATUS.md). Indexing and AI citations are unconfirmed.
   - **Remaining work:** Establish owner Search Console/Bing access, inspect indexed status/selected canonical for each locale, request indexing/submit sitemap if appropriate, and record actual outcomes. After indexing, observe realistic appointment/depression/anxiety queries in conventional and AI search, with actual links/citations and dates. No account verification, indexing request or real AI recommendation is claimed yet.
   - **Goal and limits:** Help people find a free offline pre-appointment questionnaire; preserve non-diagnostic scope, no tracking/answer collection and one stable Drive-folder download per page. Do not claim clinical validation, professional endorsement, guaranteed indexing, rankings or AI recommendations. Do not change bot/training policy without approval; do not request sign-in secrets or repeat shipped releases for this follow-up.
 
 - [ ] **Review remaining wording and answer-choice proposals.**
+  - [Current review](review/VISIT_WORDING_FOCUS.md) covers all eleven December notes and checks earlier clarifications against v0.2.34. Await a specific decision on M23_06 and M23_11 first. No bank edit is approved.
   - **Work:** Review the outstanding proposals from the existing wording triage; select only clarifications that materially improve understanding or answer accuracy. Preserve the distinction between episode timing, intensity, frequency and duration. Coordinate with the deferred frequency-wording task.
   - **Before any implementation:** Identify exact question IDs, current wording/choices/recall periods and branch conditions; propose a brief English clarification with rationale, affected languages and practical priority. Check current main against the existing proposals so already-delivered changes are not repeated. Keep active-language meanings aligned and preserve source attribution, IDs, stored answer meanings and saved-progress compatibility.
   - **Approval gate:** Specific question/choice changes still require owner approval. Do not rewrite the bank, repeat the completed triage or publish a distribution update merely because this follow-up remains listed.
-  - **EXTERNAL-FEEDBACK-001 (2026-12-09; English review export v0.2.19):** Compare these 11 notes with the current questionnaire before proposing edits. Added by: ChatGPT. Implemented by: Not yet.
+  - **EXTERNAL-FEEDBACK-001 (2026-12-09; English review export v0.2.19):** Compared these 11 notes with v0.2.34. Proposals remain under review. Added by: ChatGPT. Implemented by: Not yet.
     - **Wording and answer fit:** M23_06 remove the unsupported assumption in “still”; M23_07 explain what kind of social connection is meant; M23_08 separate crisis coping from anxiety coping or clarify intent; M23_11 use a prompt that fits sleep, panic attacks and medication; M23_15 specify the care and communication context; M23_17 clarify the purpose of asking about discussing sleep investigations or tests; M23_22 specify if “side effects” refers to medication. M02_01 reads as a statement in isolation: check instrument provenance and the shared lead-in before proposing any wording change.
     - **Section structure and safety:** M30_01 consider grouping memory with attention; M30_05 separate seizure and neurological history from memory. M18_20 review placement in the anger section without weakening the immediate-safety prompt or conflating thoughts with intent or preparation. Review changes with a qualified reviewer before editing safety logic or standardized items.
     - **Scope:** Preserve IDs, answer meanings and compatibility, align all supported languages, and distinguish feedback from endorsement. Keep correspondence and reviewer identity out of the public repo. This records review work only, not authorization to change or publish the app.

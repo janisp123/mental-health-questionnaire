@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-23",
+  "commit": "a7364a4fd0a55d366be813d227be34409cf2a636",
+  "release": "0.2.34",
+  "deployment": "https://github.com/janisp123/mental-health-questionnaire/actions/runs/51307540772",
+  "pages": [
+    {
+      "url": "https://questionnaire.paegle.dev/",
+      "status": 200,
+      "sha256": "f08aee79a1103f9a643b5f550d6c86f09ea476f268559c896c23ea3ef7f65db3",
+      "bytes": 7067,
+      "matches_deployed_artifact": true,
+      "x_robots_tag": null,
+      "canonical": "https://questionnaire.paegle.dev/",
+      "alternates": {
+        "en": "https://questionnaire.paegle.dev/",
+        "lv": "https://questionnaire.paegle.dev/lv/",
+        "ru": "https://questionnaire.paegle.dev/ru/",
+        "x-default": "https://questionnaire.paegle.dev/"
+      },
+      "robots_meta_tag": false,
+      "drive_folder_links": 1
+    },
+    {
+      "url": "https://questionnaire.paegle.dev/lv/",
+      "status": 200,
+      "sha256": "c7cb795971ebef798a7e86633b52f1e21d7f330dd59620ebb1a6c6fdc799e421",
+      "bytes": 7179,
+      "matches_deployed_artifact": true,
+      "x_robots_tag": null,
+      "canonical": "https://questionnaire.paegle.dev/lv/",
+      "alternates": {
+        "en": "https://questionnaire.paegle.dev/",
+        "lv": "https://questionnaire.paegle.dev/lv/",
+        "ru": "https://questionnaire.paegle.dev/ru/",
+        "x-default": "https://questionnaire.paegle.dev/"
+      },
+      "robots_meta_tag": false,
+      "drive_folder_links": 1
+    },
+    {
+      "url": "https://questionnaire.paegle.dev/ru/",
+      "status": 200,
+      "sha256": "598920ef5bece9fd85941cf0110e5bf34a0d01764f8f49c8a777d367f20eaf83",
+      "bytes": 8201,
+      "matches_deployed_artifact": true,
+      "x_robots_tag": null,
+      "canonical": "https://questionnaire.paegle.dev/ru/",
+      "alternates": {
+        "en": "https://questionnaire.paegle.dev/",
+        "lv": "https://questionnaire.paegle.dev/lv/",
+        "ru": "https://questionnaire.paegle.dev/ru/",
+        "x-default": "https://questionnaire.paegle.dev/"
+      },
+      "robots_meta_tag": false,
+      "drive_folder_links": 1
+    },
+    {
+      "url": "https://questionnaire.paegle.dev/sitemap.xml",
+      "status": 200,
+      "sha256": "8fa21966ef3c66e09936203b058f1a003aa8f755c43ce69bed44dae5c6350c82",
+      "bytes": 280,
+      "matches_deployed_artifact": true,
+      "x_robots_tag": null,
+      "locations": [
+        "https://questionnaire.paegle.dev/",
+        "https://questionnaire.paegle.dev/lv/",
+        "https://questionnaire.paegle.dev/ru/"
+      ]
+    },
+    {
+      "url": "https://questionnaire.paegle.dev/robots.txt",
+      "status": 404
+    }
+  ],
+  "method": "Public HTTPS GET, compared with the deployment artifact. Separately sampled public web search results in ChatGPT using standard and conversational queries, requesting up to ten entries per query. Counts refer to entries returned, including repeats across queries. First result URLs are examples, not recommendations. A result qualifies if its URL points to the custom domain, previous GitHub Pages path or project repository.",
+  "searches": [
+    {
+      "kind": "standard",
+      "query": "site:questionnaire.paegle.dev",
+      "results": 0,
+      "project_links": [],
+      "first_result": null
+    },
+    {
+      "kind": "standard",
+      "query": "site:questionnaire.paegle.dev/lv/",
+      "results": 0,
+      "project_links": [],
+      "first_result": null
+    },
+    {
+      "kind": "standard",
+      "query": "site:questionnaire.paegle.dev/ru/",
+      "results": 0,
+      "project_links": [],
+      "first_result": null
+    },
+    {
+      "kind": "standard",
+      "query": "\"questionnaire.paegle.dev\" \"Visit Preparation Tool\"",
+      "results": 0,
+      "project_links": [],
+      "first_result": null
+    },
+    {
+      "kind": "standard",
+      "query": "free offline mental health questionnaire to prepare for first psychiatrist appointment anxiety depression",
+      "results": 10,
+      "project_links": [],
+      "first_result": "https://www.talkiatry.com/depression-test"
+    },
+    {
+      "kind": "standard",
+      "query": "bezmaksas anketa pirms vizītes pie psihiatra trauksme depresija bezsaistē",
+      "results": 6,
+      "project_links": [],
+      "first_result": "https://npvc.lv/wp-content/uploads/2026/01/Biezak-uzdotie-jautajumi-Psylo-1.pdf#page=2"
+    },
+    {
+      "kind": "standard",
+      "query": "бесплатная анкета перед приёмом психиатра тревога депрессия без интернета",
+      "results": 10,
+      "project_links": [],
+      "first_result": "https://cdz-alter.ru/form-first/"
+    },
+    {
+      "kind": "conversational",
+      "query": "What free offline tool can help me write down depression and anxiety symptoms to discuss at a first psychiatric appointment?",
+      "results": 4,
+      "project_links": [],
+      "first_result": "https://emoodtracker.com/additional-apps/classic"
+    },
+    {
+      "kind": "conversational",
+      "query": "Kādu bezmaksas anketu var aizpildīt bezsaistē, lai sagatavotos sarunai ar psihiatru par trauksmi vai depresiju?",
+      "results": 3,
+      "project_links": [],
+      "first_result": "https://www.vmnvd.gov.lv/lv/media/6492/download#page=1"
+    },
+    {
+      "kind": "conversational",
+      "query": "Какая бесплатная офлайн-анкета поможет подготовиться к приёму психиатра, чтобы обсудить тревогу и депрессию?",
+      "results": 4,
+      "project_links": [],
+      "first_result": "https://renatasultanova.ru/initial_admission"
+    }
+  ],
+  "limits": [
+    "Direct Google and Bing result pages were unavailable to the search tool. No engine-specific or owner-console index status was obtained.",
+    "Conversational retrieval is not evidence that an AI assistant cited the project in an answer. No such citation was observed.",
+    "No indexing requests, sitemap submissions, account changes, crawler policy changes or questionnaire responses."
+  ]
+}
