@@ -1,33 +1,32 @@
-# Search indexing status
+# Search indexing and discovery
 
-Search observations checked 15 November 2026; publication parity refreshed 16 November 2026. Published discovery pages:
+Checked 23 December 2026 against [the production deployment](https://github.com/janisp123/mental-health-questionnaire/actions/runs/51307540772). **The three pages are reachable. Search indexing and AI citations are still unconfirmed.**
 
-- [English](https://janisp123.github.io/mental-health-questionnaire/)
-- [Latviešu](https://janisp123.github.io/mental-health-questionnaire/lv/)
-- [Русский](https://janisp123.github.io/mental-health-questionnaire/ru/)
+| Public landing page | HTTP | Canonical declared by the page |
+| --- | --- | --- |
+| [English](https://questionnaire.paegle.dev/) | 200 | https://questionnaire.paegle.dev/ |
+| [Latviešu](https://questionnaire.paegle.dev/lv/) | 200 | https://questionnaire.paegle.dev/lv/ |
+| [Русский](https://questionnaire.paegle.dev/ru/) | 200 | https://questionnaire.paegle.dev/ru/ |
 
-The same verified downloadable questionnaire is also available at [Open questionnaire](https://janisp123.github.io/mental-health-questionnaire/questionnaire/); current website readback is recorded in [v0.2.19 hosted delivery evidence](../review/checks/2026-11-16-usage-update-information-live.json). This publication does not establish indexing.
+Direct HTTPS reads of these pages and the [sitemap](https://questionnaire.paegle.dev/sitemap.xml) matched the deployment artifact byte for byte. All three pages link to each other in English, Latvian and Russian, set English as the default, and offer one link to the same Drive folder. The sitemap lists exactly these three landing pages. No robots meta tag or X-Robots-Tag was present. The origin’s [robots.txt](https://questionnaire.paegle.dev/robots.txt) returned 404. These checks cover what the website serves. A search engine may select a different canonical or omit a URL.
 
-All are publicly reachable with no observed indexing block. Google/Bing indexed status, selected canonicals, actual crawler visits and AI-search recommendations remain **unverified**. No ownership verification or indexing request was submitted. [Current deployment/readback evidence](../review/checks/2026-11-16-usage-update-information-live.json).
+The [questionnaire](https://questionnaire.paegle.dev/questionnaire/) itself also supports Ukrainian. There is no separate Ukrainian landing page in this sitemap.
 
-## Verified publicly
+## What public search returned
 
-- Manual Pages run 43706924365 successfully deployed source dc6b46d8ea5a0a68e181ff5aacf7777513300372.
-- Each localized page and sitemap returned HTTPS 200 and exactly match the tested builder output.
-- Localized visible content, titles/descriptions, self-canonicals, reciprocal en/lv/ru/x-default links, visible language navigation and sitemap entries are present without JavaScript. Each page has one Drive-folder download action.
-- No meta/header noindex observed. Origin robots.txt returned 404, so there is no robots-file disallow at that origin. Bot/training policy was not changed.
-- Simulated Googlebot/bingbot/OAI-SearchBot requests returned identical 200 content for every locale. These are user-agent simulations, not evidence of visits from actual crawlers or published crawler IP ranges.
-- Firecrawl retrieved the live Latvian/Russian content and matching native metadata. Direct URL retrieval does not prove search-index inclusion.
+The [query record](../review/checks/2026-12-23-search-discovery.json) includes the exact prompts, counts, sample result URLs and page hashes. The public web search available in ChatGPT returned no project links in the following samples.
 
-## Search observations and limits
+| Query type | English | Latvian | Russian |
+| --- | ---: | ---: | ---: |
+| Appointment preparation, depression and anxiety keywords | 0 of 10 | 0 of 6 | 0 of 10 |
+| Conversational requests for an offline appointment tool | 0 of 4 | 0 of 3 | 0 of 4 |
 
-Earlier limited public searches did not establish indexing; see [14 November evidence](../review/checks/2026-11-14-search-indexing.json). They do not prove universal absence, a penalty or permanent undiscoverability. No fresh ranking claim is made immediately after deploying the localized pages. Actual AI citations and stable recommendations are unmeasured.
+Three site-restricted searches and one quoted domain and title search also returned no results. The absence of a match in this small sample cannot establish non-indexing. Direct Google and Bing results were unavailable to the search tool. No verified crawler visit, search ranking, generated recommendation or AI citation was established.
 
-## Next owner-account steps
+## Remaining verification
 
-1. Open [Google Search Console](https://search.google.com/search-console/) and verify the URL-prefix property for https://janisp123.github.io/mental-health-questionnaire/ if needed. An HTML verification tag/file can be added through a reviewed change; no password, cookies or sign-in codes are needed.
-2. Inspect each localized URL, record indexed status and selected canonical, run a live test and request indexing if appropriate. Submit https://janisp123.github.io/mental-health-questionnaire/sitemap.xml if useful.
-3. Open [Bing Webmaster Tools](https://www.bing.com/webmasters/), import a verified Search Console property if offered or verify separately. Inspect/submit the localized URLs and sitemap; record actual results.
-4. After indexing is confirmed, test realistic appointment/depression/anxiety queries in English, Latvian and Russian, recording actual links/citations without treating one response as stable ranking or endorsement.
+1. In [Google Search Console](https://search.google.com/search-console/) and [Bing Webmaster Tools](https://www.bing.com/webmasters/), use an authorized property covering **https://questionnaire.paegle.dev/**. The historical GitHub Pages property is a different host.
+2. Inspect each URL in the table. Record the date, indexed status, selected canonical and any reported issue for each engine. Leave unavailable fields unknown. Keep account details and access credentials private.
+3. If indexing is confirmed, repeat the recorded queries in each language. Record actual project links and any citation shown in a generated answer separately. A direct visit to a known URL does not demonstrate discovery.
 
-Official [Google localization guidance](https://developers.google.com/search/docs/specialty/international/localized-versions), [Google AI-feature eligibility](https://developers.google.com/search/docs/appearance/ai-features) and [OpenAI crawler guidance](https://developers.openai.com/api/docs/bots) informed this update. Eligibility and useful native content help discovery; indexing, rankings and AI recommendations are not guaranteed.
+No ownership, sitemap, indexing or bot-policy changes were made. [Earlier checks from November](../review/checks/2026-11-14-search-indexing.json) describe the previous hostname.
