@@ -302,6 +302,9 @@ function warnings(parent,which){
  for(const w of which)alert.append(el('p','',t(w)));
  parent.append(alert);
 }
+function usesPeriod(key){
+ return !shortTimes.has(key)&&!['attempt','post','postChange','past'].includes(key);
+}
 function question(main){
  const key=current,when=key.startsWith('@'),row=by.get(when?key.slice(1):key);
  const card=el('section','panel');card.dataset.question=key;
@@ -320,7 +323,7 @@ function question(main){
  if(key==='gender')card.append(el('p','hint',t('genderHint')));
  if(key==='contact'&&years()===null)card.append(el('p','hint',t('ageMissing')));
  if(key==='danger'&&years()!==null&&years()<8)card.append(el('p','hint',t('worryChild')));
- if(row&&!when&&!shortTimes.has(key)&&key!=='attempt'&&key!=='post'&&key!=='postChange'&&key!=='past')card.append(el('p','hint',t('period')));
+ if(row&&!when&&usesPeriod(key))card.append(el('p','hint',t('period')));
  if(active.length&&answers[prev]==='seen'&&(!p[i-1]?.startsWith('@')||prev==='attempt'&&answers['@attempt']==='today')&&['medical','emergency','suicide','young','urgent','protect','child'].includes(by.get(prev)?.[3]))warnings(card,active.filter(k=>k!=='check'));
  let finish=()=>record(picked,true);
  if(key==='age')finish=ageControl(card);
@@ -354,16 +357,36 @@ function value(id){
  }
  return t(a);
 }
-// Both forms export only the visible article, never drafts, browser storage or the current URL.
-window.VisitReportActions=function(article,copy){
+// Reports on screen include private guidance. Only the named answer rows and
+// their context belong in the mail draft, copy fallback and printed report.
+window.VisitReportActions=function(article,copy,rows,{partial,observer,period}){
+ const header=[observer?copy.observerHeader:copy.selfHeader];
+ if(partial)header.push(copy.partialHeader);
+ if(period)header.push(copy.periodHeader);
+ const title=header.join(' · ');
+ const printout=el('div','visit-print');
+ article.classList.add('visit-report');
+ article.append(printout);
+ if(rows.length){
+  printout.append(el('h2','',title));
+  for(const row of rows){
+   if(observer)printout.append(el('p','',row.plain));
+   else {
+    // Reuse the escaped report entry so reviewed answer emphasis survives printing.
+    const entry=el('div');entry.innerHTML=row.html;
+    printout.append(entry.firstChild);
+   }
+  }
+ }
  const panel=el('div','report-actions noprint');
  const controls=el('div','report-buttons');
  const send=el('button','primary',copy.send), print=el('button','secondary',copy.print);
  send.type=print.type='button';
  send.dataset.act='send';print.dataset.act='print';
+ send.disabled=print.disabled=!rows.length;
  print.onclick=()=>window.print();
  send.onclick=()=>{
-  const text=copy.brand+'\nhttps://questionnaire.paegle.dev/questionnaire/\n\n'+article.innerText.trim();
+  const text=[title,...rows.map(row=>row.plain)].join('\n');
   // Mail handlers may be missing or shorten long drafts. Keep the entire text available.
   const fallback=el('details','report-copy'), field=el('textarea');
   field.readOnly=true;field.autocomplete='off';field.spellcheck=false;
@@ -389,7 +412,7 @@ window.VisitReportActions=function(article,copy){
   link.href='mailto:?subject='+encodeURIComponent(copy.mailSubject)+'&body='+encodeURIComponent(body);
   link.click();
  };
- const note=el('p','muted',copy.sendHint);
+ const note=el('p','muted',rows.length?copy.sendHint:copy.noEntries);
  controls.append(send,print);
  panel.append(controls,note);
  return panel;
@@ -399,13 +422,20 @@ function report(main){
  const article=el('article','summary');
  article.append(el('p','eyebrow',t('brand')),el('h1','',t('heading')),el('p','',t('source')));
  if(partialAt)article.append(el('p','partial-note',t('partialNote')));
+ const rows=[];
  const show=(label,items)=>{
   if(!items.length)return;
   const dl=el('dl');
   for(const id of items){
    const row=el('div');row.dataset.entry=id;
-   row.append(el('dt','',t(id)),el('dd','',value(id)));
-   if(answers['@'+id])row.append(el('dt','',t(id==='attempt'?'attemptLabel':'when')),el('dd','',value('@'+id)));
+   const parts=[];
+   const add=(label,answer)=>{
+    row.append(el('dt','',label),el('dd','',answer));
+    parts.push(label+' '+answer);
+   };
+   add(t(id),value(id));
+   if(answers['@'+id])add(t(id==='attempt'?'attemptLabel':'when'),value('@'+id));
+   rows.push({plain:parts.join(' · ')});
    dl.append(row);
   }
   article.append(el('h2','',t(label)),dl);
@@ -426,7 +456,8 @@ function report(main){
  article.append(el('p','muted',t('screenOnly')),el('p','muted',t('limits')),el('p','notice',t('now')));
  const actions=put(el('div','actions noprint'),button('edit','secondary',()=>{screen='edit';render()}),button('reset','link',()=>{confirm=true;render()}));
  if(partialAt&&path().includes(partialAt))actions.prepend(button('resumeEarly','secondary',()=>go(partialAt)));
- main.append(window.VisitReportActions(article,strings[lang]),article,actions);
+ const period=observations.some(usesPeriod);
+ main.append(window.VisitReportActions(article,strings[lang],rows,{partial:partialAt,observer:true,period}),article,actions);
 }
 function edit(main){
  main.append(el('h1','',t('edit')),put(el('div','actions'),button('report','primary',()=>go(null))));

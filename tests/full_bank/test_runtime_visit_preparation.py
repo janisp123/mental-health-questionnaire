@@ -21,14 +21,39 @@ DELIVERY = r"""
   window.checkDelivery = app => {
     const buttons = app.querySelectorAll('.report-buttons button');
     if (buttons.length !== 2 || draft || prints) throw Error('unexpected report action');
-    const article = app.querySelector('article').innerText.trim();
+    const article = app.querySelector('article');
+    const data = JSON.parse(document.getElementById('questionnaire-data').textContent);
+    const lang = document.documentElement.lang, tr = data.observer.strings[lang];
+    const self = app.id === 'guided-app';
+    const rows = self ? [...article.querySelectorAll('hr ~ p')].map(p => p.innerText) :
+      [...article.querySelectorAll('[data-entry]')].map(row =>
+        [...row.querySelectorAll('dt')].map(dt => dt.textContent + ' ' + dt.nextElementSibling.textContent).join(' · '));
+    if (!rows.length) throw Error('missing test answers');
     buttons[0].click();
     const url = new URL(draft);
     const text = url.searchParams.get('body').replace(/\r\n/g, '\n');
     if (url.protocol !== 'mailto:' || url.pathname || !url.searchParams.get('subject') ||
         [...url.searchParams.keys()].join() !== 'subject,body' ||
-        text.slice(text.indexOf('\n')) !== '\nhttps://questionnaire.paegle.dev/questionnaire/\n\n' + article ||
         app.querySelector('.report-copy textarea').value !== text) throw Error('incomplete or misdirected draft');
+    const ui = data.ui[lang];
+    for (const blocked of ['https://',tr.brand,tr.now,tr.guide,tr.source,tr.period,tr.empty,tr.limits,
+         tr.partialNote,tr.screenOnly,tr.emergency,tr.safetyHelp,tr.warningTitle,
+         ui.doctorDisclaimer,ui.omissionNote,ui.reportOrderNote]) {
+      if (blocked && text.includes(blocked)) throw Error('screen content leaked to draft');
+    }
+    const header = [self ? tr.selfHeader : tr.observerHeader];
+    if (article.querySelector('.partial-note')) header.push(tr.partialHeader);
+    if (!self) header.push(tr.periodHeader);
+    const lines = text.split('\n');
+    if (lines.shift() !== header.join(' · ') || lines.length !== rows.length)
+      throw Error('incorrect answer count or source');
+    if (self) {
+      const q = data.groups.flatMap(g=>g.questions).find(q=>q.id==='M19_08').translations[lang];
+      if (!text.includes(q.title.split('?')[0]+'?') || !text.includes(q.time.split('. ')[0]) ||
+          text.includes(q.title) || text.includes(q.time) || !text.includes(q.choices.K))
+        throw Error('question instructions or missing answer');
+    } else if (lines.some((line,i)=>line!==rows[i])) throw Error('incorrect observation');
+    window.lastDraft = text;
     buttons[1].click();
     if (prints !== 1) throw Error('missing print');
     draft = ''; prints = 0;
@@ -164,6 +189,10 @@ lang => {
     return route;
   }
 
+  click('other');
+  click('finishEarly');
+  check(find('[data-act=send]').disabled && find('[data-act=print]').disabled, 'empty export');
+  reset();
   start(23, 'child', 'months');
   finish({}, ['babySafe','babyeat','loss'], ['school','work','youngDeath','active','example']);
   dismiss(null);
@@ -183,6 +212,7 @@ lang => {
   dismiss(null);
   check(notices.join()==='passive', 'missing immediate reminder '+notices);
   check(route.indexOf('immediate') === route.indexOf('@passive') + 1, 'delayed follow-up');
+  window.checkDelivery(app);
   check(!row('plan') && reportHas('uncertain') && reportHas('declined'), 'skipped or declined');
   reset();
 
@@ -211,6 +241,7 @@ lang => {
   check(notices.join()==='active,immediate,attempt,@attempt', 'missing immediate reminder '+notices);
   check(reportHas('emergency') && !reportHas('pastHelp') &&
         row('attempt').querySelectorAll('dd')[1].textContent === tr.today, 'event timing edit');
+  window.checkDelivery(app);
   edit('withdraw');
   click('refuse');
   dismiss(null);
@@ -269,7 +300,7 @@ lang => {
   const lines = [...app.querySelectorAll('article hr ~ p')].map(p => p.textContent);
   for (const key of Object.keys(facts)) {
     const pair = expected.get(key);
-    if (!pair || !lines.some(line => line.startsWith(pair[0]) && line.endsWith(pair[1])))
+    if (!pair || !window.lastDraft.includes(pair[1]) || !lines.some(line => line.startsWith(pair[0]) && line.endsWith(pair[1])))
       throw Error(lang + ' self report missing ' + key);
   }
   if (lines.length !== expected.size || app.textContent.includes('Visit fixture'))
@@ -308,6 +339,8 @@ def main():
             page.click("#observe [data-act=me]")
             page.evaluate(SELF, lang)
             assert not errors, (lang, errors)
+            page.emulate_media(media="print")
+            assert page.inner_text("body").split() == page.evaluate("window.lastDraft").split()
             page.close()
             print(f"PASS visit preparation {lang} ({mode})", flush=True)
         browser.close()

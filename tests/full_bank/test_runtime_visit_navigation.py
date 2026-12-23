@@ -26,6 +26,26 @@ def main():
         click = lambda selector: page.locator(selector).first.evaluate("e => e.click()")
         act = lambda name: click(f'#observe [data-act="{name}"]')
         step = lambda: page.locator("section:visible").evaluate("el=>el.dataset.question || el.dataset.step")
+        def check_partial(export_title):
+            page.evaluate("""() => {
+              HTMLAnchorElement.prototype.click = function() { window.draft = this.href; };
+              window.print = () => window.printCalled = true;
+            }""")
+            page.locator("article:visible").evaluate("""article => {
+              const panel=article.parentElement.querySelector('.report-actions');
+              panel.querySelector('[data-act=send]').click();
+              panel.querySelector('[data-act=print]').click();
+            }""")
+            text = page.evaluate("new URL(window.draft).searchParams.get('body')")
+            assert text.splitlines()[0] == export_title + " · Partial report"
+            assert page.evaluate("window.printCalled")
+            assert "https://" not in text and "Please take this seriously" not in text
+            page.emulate_media(media="print")
+            assert page.inner_text("body").split() == text.split()
+            page.emulate_media(media="screen")
+            page.evaluate("window.draft = ''; window.printCalled = false")
+            return text
+
         act("other")
         act("child")
         advance(1200)
@@ -73,6 +93,8 @@ def main():
         act("finishEarly")
         advance(1500)
         assert not popup.count() and page.locator("article [role=status]").count()
+        observer = check_partial("Observer report")
+        assert page.inner_text("[data-entry=poison] dt") in observer
         act("resumeEarly")
         act("absent")
         act("seen")
@@ -113,6 +135,7 @@ def main():
         assert not popup.count() and "Please take this seriously" not in page.inner_text("article")
         assert "reports having had them in the past" in page.inner_text("article")
         assert page.locator("article hr ~ p").count() == 2
+        assert "reports having had them in the past" in check_partial("Self-report")
         click("#guided-app [data-resume-early]")
         assert step() == "M06_02"
         radio("C")

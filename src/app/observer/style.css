@@ -350,3 +350,15 @@
   #visit-safety p {margin:.6rem 0}
 }
 @media print {#visit-safety,#visit-safety::backdrop {display:none!important}}
+
+/* The same answer-only output is used for Print, Save PDF and mail. */
+.visit-print {display:none}
+@media print {
+  #guided-app [data-resume-early] {display:none!important}
+  :is(#observe,#guided-app) article.visit-report > :not(.visit-print) {display:none!important}
+  :is(#observe,#guided-app) article.visit-report .visit-print {display:block;color:black;background:white}
+  :is(#observe,#guided-app) article.visit-report .visit-print h2 {font:600 12pt/1.3 sans-serif;margin:0 0 8pt;break-after:avoid}
+  :is(#observe,#guided-app) article.visit-report .visit-print p {
+    margin:0 0 5pt;font:10pt/1.35 sans-serif;break-inside:avoid;white-space:pre-wrap;overflow-wrap:anywhere
+  }
+}
