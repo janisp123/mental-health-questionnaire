@@ -2,8 +2,8 @@
 
 ## Current state
 
-- **VISIT-SAFETY-002 · In review.** Work (cw), fix/visit-immediate-reminder from 1071a734edaf63dc36d3cb7d59d8ebb692752cc1. v0.2.34 shows the private reminder at selection in the short self-report and observer forms. Dismiss once or mute for the remaining questionnaire. Auto-continue waits. Preserve the existing safety values and guidance. No typed-note analysis, alerts or stored mute preference.
-- **Verified so far.** Focused Chromium checks with synthetic answers passed in all four languages using the previous release with updated JS, CSS and observer strings. Navigation, early reports, reset, delivery isolation and old and new storage paths passed. Require the complete CI build, independent review and file checks before distribution. No clinical, human translation or physical phone sign-off.
+- **VISIT-EXPORT-001 · In review.** Work (cw), fix/visit-answer-exports from eefd90f49cd7529cf48b8dcd331fc4fad8e476bd. VISIT-SAFETY-002 merged in [#123](https://github.com/janisp123/mental-health-questionnaire/pull/123) after four successful checks. v0.2.34 combines immediate on-screen reminders with concise answer-only exports for both forms. Keep clinical context and omit private UI guidance in email, copy, print and PDF.
+- **Verified so far.** Offline synthetic Chromium checks passed in four languages, including early reports, timing and reset, selection and display, mail drafts, copy fallback, print content and hosted storage simulation. Require combined CI and readback. No clinical, human translation or physical phone sign-off.
 - **Current distribution.** [v0.2.33 pair](review/checks/2026-12-22-visit-safety-drive-sync.json) and [Pages](https://github.com/janisp123/mental-health-questionnaire/actions/runs/51137218668). Keep [#110](https://github.com/janisp123/mental-health-questionnaire/pull/110) separate and on hold.
 - **Next.** Verify the checked v0.2.34 package from the merged source, preserve the old pair, synchronize both existing Drive IDs, record readback and deploy the matching hosted build.
 

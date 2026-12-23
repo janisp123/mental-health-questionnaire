@@ -20,6 +20,26 @@ function guidedBank(data){
  };
  return {...data.guided.policy,ui:data.ui,groups:data.groups.map(g=>({...g,questions:g.questions.map(apply)}))};
 }
+// A few source labels also contain instructions. Condense those labels
+// only for delivery. Never search or rewrite a respondent's text or choices.
+const timeOnly=new Set([
+ "M01_17","M10_13","M14_02","M14_03","M14_04","M15_15","M15_16","M15_17","M15_19","M15_20",
+ "M18_13","M18_16","M18_18","M19_08","M19_13","M19_14","M19_15","M19_16","M19_19",
+ "M21_14","M30_17","M32_31","M32_32","M32_33","M32_34"
+]);
+function deliveryQuestion(q,lang,copy){
+ const source=q.translations[lang];
+ let {title,time}=source;
+ if(timeOnly.has(q.id))time=time.split(". ")[0]+".";
+ if(/^M05_(0[2-9]|11)$/.test(q.id))time=copy.episodeTime;
+ if(q.id==="M06_26")time=copy.occasionTime;
+ if(q.id==="M04_01")time=copy.lifetimeTime;
+ if(q.id==="M32_33")title=title.split("? ")[0]+"? "+copy.singleEvent;
+ if(q.id==="M10_01"||q.translations.en.title.endsWith(" Select all that apply.")){
+  title=title.replace(/\? .+$/,"?");
+ }
+ return {...q,translations:{...q.translations,[lang]:{...source,title,time}}};
+}
 function mount(host,bank,reportAssets,guided,initialLanguage){
 const E=GuidedEngine;
 const finishInvitation={
@@ -203,7 +223,7 @@ function render(){
  const section=n("section"),label=(str,cls)=>n("p",str,{class:cls??"sub"});
  const end=n("details");end.append(n("summary",L[lang].help),label(ui.emergencyBody),label(ui.supportBody));main.append(section,end);
  const head=(text)=>{const h=n("h1",text,{tabindex:"-1"});section.append(h);return h;};
- let reminder=false;
+ let reminder=false,rows=[];
  function makeReport(){
   const {questions,answers,presentation}=GuidedReleaseReport.make(E,bank,reportAssets,state,lang);
   // A resumed file can contain answers never shown in this session.
@@ -213,6 +233,8 @@ function render(){
     reminder=true;notified.add(id);
    }
   }
+  if(visit)rows=QuestionnaireReports.entries(
+   questions.map(q=>deliveryQuestion(q,lang,visit)),answers,lang,presentation,reportAssets.ui[lang].medicine);
   const output=n("article");output.innerHTML=QuestionnaireReports.doctorMarkup(questions,answers,lang,reportAssets.ui[lang],presentation);
   return output;
  }
@@ -240,12 +262,12 @@ function render(){
   if(visit){
    const output=makeReport();
    section.classList.add("visit-finished");
-   section.append(root.VisitReportActions(output,visit),invitation,output,summary);
+   section.append(root.VisitReportActions(output,visit,rows,{partial:false}),invitation,output,summary);
   }else section.append(summary,invitation,button(previewReportLabels[lang],()=>{screen="report";render();},true));
   section.append(button(L[lang].edit,()=>select(path().find(x=>x.kind==="depth")?.id??path().at(-1)?.id)),button(L[lang].back,()=>{screen="home";render();}));
  }else if(screen==="report"){
   const output=makeReport();
-  if(visit)section.append(root.VisitReportActions(output,visit));
+  if(visit)section.append(root.VisitReportActions(output,visit,rows,{partial:earlyReport}));
   if(earlyReport){
    output.prepend(n("p",visit.partialNote,{class:"partial-note",tabindex:"-1"}));
    const resume=button(visit.resumeEarly,()=>{earlyReport=false;screen="flow";render();},true);

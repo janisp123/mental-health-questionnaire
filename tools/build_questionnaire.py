@@ -613,9 +613,9 @@ def build_visit_bundle():
         ui["project"] = ui["shareTitle"] = copy["brand"]
         for field, updates in (("notesHistory", ("warningNote", "sendNote", "navNote", "themeNote", "baseNote")),
                                ("notesBriefHistory", ("warningBrief", "sendBrief", "navBrief", "themeBrief", "brief"))):
-            latest = "immediateNote" if field == "notesHistory" else "immediateBrief"
-            ui[field] = (["23.12.2026 — " + copy[latest]] +
-                         ["22.12.2026 — " + copy[k] for k in updates] + ui[field][:4])
+            latest = ("exportNote", "immediateNote") if field == "notesHistory" else ("exportBrief", "immediateBrief")
+            ui[field] = (["23.12.2026 — " + copy[k] for k in latest] +
+                         ["22.12.2026 — " + copy[k] for k in updates] + ui[field][:3])
     data["observer"] = observer
     return data
 
