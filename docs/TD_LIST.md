@@ -1,5 +1,11 @@
 # TD list — pending tasks for Codex
 
+## Current inventory — 2027-01-01
+
+Main `6ce8860372767b4f2479577e038eabd481c9c10b`; private Visit Preparation hobby tool. Five existing unchecked tasks below remain deferred: no clinical, translation, collection, report, distribution or live work selected. Source v0.2.34 publication and previous verified Drive evidence retained; do not infer new live verification. #114 archive draft closed unmerged; #110 Guided remains held. Actual open PRs: #110, #103, #97, #89, #86, #82, #78, #47 (8), all separately held/needs exact head and owner authorization if selected. Zero open issues. No unauthorized opening of the app, patient records or distribution; no clinical validity claim. Original text preserved for future review.
+
+## Prior record — historical (preserved verbatim)
+
 ## Current index — 2026-12-23
 
 - Source: `janisp123/mental-health-questionnaire`, canonical `main` (not develop); website https://questionnaire.paegle.dev/questionnaire/. Verify hosted and distributed package evidence separately.

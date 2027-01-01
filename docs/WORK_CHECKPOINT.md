@@ -1,5 +1,11 @@
 # Current working checkpoint
 
+## Current checkpoint — 2027-01-01
+
+Main `6ce8860372767b4f2479577e038eabd481c9c10b`; no active implementation or clinical review selected. Eight open PRs (#110/#103/#97/#89/#86/#82/#78/#47), five deferred TD items. #114 closed unmerged, not pending PR. Keep verified v0.2.34 publication/Drive evidence and limits distinct; clinical/human fluency/physical-device/discovery checks remain unproven unless separately verified. Owner's protected project, no runtime, patient data, app navigation, sharing or distribution changes in this docs-only reconciliation. No approval inferred.
+
+## Prior record — historical (preserved verbatim)
+
 ## Current state
 
 - **VISIT-SAFETY-002 and VISIT-EXPORT-001 · v0.2.34.** Work (cw). [#123](https://github.com/janisp123/mental-health-questionnaire/pull/123) and [#124](https://github.com/janisp123/mental-health-questionnaire/pull/124) merged. Verified the combined source on main at `b61559e6106e770faf757573a82196942fac5c8d` against the checked build from `231a3ce8c8ed8615dd53c4c5eaefc64716260f27` with identical source tree. Private reminders appear at selection. Email, copy, print and PDF share answers and relevant context. The screen retains guidance.
